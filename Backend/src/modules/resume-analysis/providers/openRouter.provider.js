@@ -1,12 +1,5 @@
 import axios from "axios";
 
-/**
- * Parses response text from AI to extract JSON safely.
- * Handles cases where response is wrapped in markdown code blocks.
- * 
- * @param {string} content - Raw AI output string.
- * @returns {object} Parsed JSON object.
- */
 const parseJsonResponse = (content) => {
   let cleaned = content.trim();
   
@@ -24,13 +17,7 @@ const parseJsonResponse = (content) => {
   return JSON.parse(cleaned.trim());
 };
 
-/**
- * Call OpenRouter API with a prompt and model.
- * 
- * @param {string} prompt - The prompt text.
- * @param {string} model - The model identifier, defaults to 'google/gemini-2.5-flash'.
- * @returns {Promise<object>} Parsed JSON response.
- */
+
 export const generateCompletion = async (prompt, model = "google/gemini-2.5-flash") => {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {

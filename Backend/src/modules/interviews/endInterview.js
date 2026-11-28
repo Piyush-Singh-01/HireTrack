@@ -1,8 +1,5 @@
 import Application from '../applications/applicantSchema.js';
 
-/**
- * End Interview Controller (tenant-safe)
- */
 const endInterview = async (req, res) => {
   try {
     const companyCode = req.user?.companyCode;

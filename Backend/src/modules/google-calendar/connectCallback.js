@@ -38,7 +38,7 @@ const oauth2Client = createGoogleOAuthClient({
 
     const { tokens } = await oauth2Client.getToken(code);
 
-    // ✅ Preserve refresh token if not returned
+    // Preserve refresh token if not returned
     user.googleCalendar.accessToken = tokens.access_token;
 
     if (tokens.refresh_token) {
@@ -51,7 +51,7 @@ const oauth2Client = createGoogleOAuthClient({
 
     oauth2Client.setCredentials(tokens);
 
-    // ✅ Get user email
+    // Get user email
     const oauth2 = google.oauth2({
       auth: oauth2Client,
       version: "v2",

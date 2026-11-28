@@ -1,5 +1,3 @@
-// src/utils/templateDesigns.js
-// Color-aware template generation for all 3 layouts x 5 color themes.
 import fs from 'fs';
 import path from 'path';
 
@@ -245,10 +243,7 @@ const wrapDoc = (cssVars, extraCss, body) => `<!DOCTYPE html>
 </html>`;
 
 
-// =============================================================================
 // DEFAULT TEMPLATE
-// Top: diagonal chevrons (right side) | Logo: top-right | Footer: bottom bar
-// =============================================================================
 export const getDefaultHtml = (data) => {
   const p  = getPalette(data.selectedColor);
   const gs = p.gradientStart, ge = p.gradientEnd;
@@ -364,11 +359,7 @@ export const getCustomize1Html = (data) => {
   return wrapDoc(buildCssVars(p), extraCss, body);
 };
 
-
-// =============================================================================
 // CUSTOMIZE 2 TEMPLATE
-// Top: right-side arrow/chevron block | Logo: top-left | Footer: thin bar
-// =============================================================================
 export const getCustomize2Html = (data) => {
   const p  = getPalette(data.selectedColor);
   const gs = p.gradientStart, ge = p.gradientEnd;

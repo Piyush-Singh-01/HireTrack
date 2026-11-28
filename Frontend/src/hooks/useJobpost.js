@@ -67,7 +67,7 @@ export const useJobpost = (activeFilter = "All", options = {}) => {
     staleTime: 0,
   });
 
-  /* ------------------ ANALYTICS QUERY ------------------ */
+  //  ANALYTICS QUERY 
   const analyticsQuery = useQuery({
     queryKey: ["analytics-overview"],
     queryFn: async () => {
@@ -92,7 +92,7 @@ export const useJobpost = (activeFilter = "All", options = {}) => {
     AvgTimetoHire: metrics.averageTimeToHire ?? "0 days",
   };
 
-  /* ------------------ KPI CALCULATIONS ------------------ */
+  // KPI CALCULATIONS
   const totalThisMonth = displayJob.filter((p) => isSameMonth(p.createdAt)).length;
   const totalLastMonth = displayJob.filter((p) => isLastMonth(p.createdAt)).length;
   const totalDiff = totalThisMonth - totalLastMonth;

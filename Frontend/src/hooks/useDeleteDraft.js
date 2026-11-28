@@ -16,7 +16,7 @@ export const useDeleteDraft = () => {
     mutationFn: deleteDraftApi,
 
     onSuccess: (data, id) => {
-      // 🔄 invalidate relevant queries
+      //  invalidate relevant queries
       queryClient.invalidateQueries(["jobs"]);
       queryClient.invalidateQueries(["draftJobs"]);
 

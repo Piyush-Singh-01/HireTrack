@@ -1,5 +1,4 @@
 import UserAndRole from "./userandroleSchema.js";
-// import Profile from "../../model/profileModel.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import userModel from "./user.model.js";

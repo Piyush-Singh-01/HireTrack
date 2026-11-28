@@ -13,17 +13,7 @@ import {
 import { useSchedules } from "../../hooks/useSchedule";
 import InterviewDetailModal from "../../component/calender/InterviewDetailModal";
 
-/**
- * CalendarPage (Route: /calendar)
- * 
- * Main page controller for the Interview Calendar.
- * Responsibilities:
- * 1. Fetches candidate interview schedules for the logged-in user.
- * 2. Manages calendar views (Month, Week, Day) and responsive screen size adaptation.
- * 3. Provides live status filters (All, Scheduled, Completed).
- * 4. Displays real-time interview summary statistics in the hero banner.
- * 5. Controls the FullCalendar interactive grid and clicked interview detail modal.
- */
+
 const CalendarPage = () => {
   const calendarRef = useRef(null);
   const today = new Date();

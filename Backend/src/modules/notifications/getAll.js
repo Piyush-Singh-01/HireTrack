@@ -18,22 +18,20 @@ const getNotifications = async (req, res) => {
       });
     }
 
-    // 🔹 Base filter (ONLY company)
+    // Base filter (ONLY company)
     let filter = { companyCode };
 
-    // 🔹 Apply type filter ONLY if given
+    //  Apply type filter ONLY if given
     if (type && type !== "all") {
       filter.type = type; // reminder | applicant
     }
 
-    // 🔹 Apply favourite filter (independent)
+    // Apply favourite filter (independent)
     if (isFavourite === "true") {
       filter.isFavourite = true;
     }
 
-    // -------------------------
-    // 🔸 Get Single Notification
-    // -------------------------
+    //  Get Single Notification
     if (id) {
       if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(400).json({
@@ -68,9 +66,7 @@ const getNotifications = async (req, res) => {
       });
     }
 
-    // -------------------------
-    // 🔸 Get All Notifications
-    // -------------------------
+    //  Get All Notifications
     const notifications = await notification.find(filter)
       .populate({
         path: "applicantId",

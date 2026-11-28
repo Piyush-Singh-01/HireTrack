@@ -64,7 +64,7 @@ export const postGDScheduleByJob = async (req, res) => {
       });
     }
 
-    /* ================= VERIFY JOB OWNERSHIP ================= */
+    /*  VERIFY JOB OWNERSHIP  */
     const job = await Job.findOne({ _id: jobId, companyCode, }).populate({ path:"hiringManager.userId" });
 
     const businessEmail = job.hiringManager?.userId?.businessEmail || "support@company.com";
@@ -74,11 +74,11 @@ export const postGDScheduleByJob = async (req, res) => {
       });
     }
 
-    /* ================= VERIFY APPLICATIONS ================= */
+    /*  VERIFY APPLICATIONS  */
     const candidates = await Application.find({
       _id: { $in: candidateIds },
       jobId,
-      companyCode,                // ✅ Tenant enforcement
+      companyCode,          
     });
 
     if (candidates.length !== candidateIds.length) {
@@ -94,7 +94,7 @@ export const postGDScheduleByJob = async (req, res) => {
       startDateTime.getTime() + durationMinutes * 60000
     );
 
-    /* ================= DUPLICATE SLOT CHECK ================= */
+    /*  DUPLICATE SLOT CHECK  */
     const existingGDSchedule = await InterviewSchedule.findOne({
       jobId,
       companyCode,                // ✅ Tenant enforcement
@@ -159,9 +159,9 @@ export const postGDScheduleByJob = async (req, res) => {
           description: `Group Discussion for ${job.jobTitle}`,
           start: startDateTime.toISOString(),
           end: endDateTime.toISOString(),
-          interviewerEmails, // ✅ PASS INTERVIEWER EMAILS
+          interviewerEmails, 
 
-          // ✅ FIX: use DB tokens (NOT env)
+          //  use DB tokens (NOT env)
           accessToken: googleData.accessToken,
           refreshToken: googleData.refreshToken,
         });
@@ -189,10 +189,10 @@ export const postGDScheduleByJob = async (req, res) => {
       meetingLink = "https://meet.google.com/new";
     }
 
-    /* ================= CREATE SCHEDULE ================= */
+    /*  CREATE SCHEDULE  */
     const schedule = await InterviewSchedule.create({
       jobId,
-      companyCode,               // ✅ Tenant enforcement
+      companyCode,               
       candidateIds,
       candidateNames: candidates.map((c) =>
         c.answers?.name || `${c.answers?.firstName || ""} ${c.answers?.lastName || ""}`

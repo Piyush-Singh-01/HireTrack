@@ -10,14 +10,7 @@ import { generateCompletion } from "../providers/openRouter.provider.js";
 import { validateAiResponse } from "../validators/aiResponse.validator.js";
 
 class ResumeAnalysisService {
-  /**
-   * Run the ATS resume analysis for a given application.
-   * 
-   * @param {object} params - The parameter object.
-   * @param {string} params.applicationId - The Mongoose ObjectId of the Application.
-   * @param {object} params.user - The request user object containing tenant context.
-   * @returns {Promise<object>} The completed ResumeAnalysis document.
-   */
+
   async analyzeResume({ applicationId, user }) {
     let analysis = null;
 

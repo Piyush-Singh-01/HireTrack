@@ -5,9 +5,7 @@ import { getCloudinary } from "../../common/utils/cloudinary.js";
 
 const updateProfile = async (req, res) => {
   try {
-    // -------------------------------
-    // Auth Check
-    // -------------------------------
+
     if (!req.user) {
       return res.status(401).json({
         success: false,
@@ -37,9 +35,7 @@ const updateProfile = async (req, res) => {
       organizationName,
     } = req.body;
 
-    // -------------------------------
-    // Get User
-    // -------------------------------
+
     let userData;
 
     if (role === "SuperAdmin") {
@@ -55,9 +51,7 @@ const updateProfile = async (req, res) => {
       });
     }
 
-    // -------------------------------
-    // Password Validation (optional)
-    // -------------------------------
+
     if (password) {
       const isMatch = await bcrypt.compare(
         password,
@@ -72,14 +66,12 @@ const updateProfile = async (req, res) => {
       }
     }
 
-    // -------------------------------
-    // Duplicate Email Check (FIXED)
-    // -------------------------------
+
     if (businessEmail) {
       const existingUser = await User.findOne({
         businessEmail,
         companyCode,
-        _id: { $ne: userId }, // ✅ exclude current user
+        _id: { $ne: userId },
       });
 
       if (existingUser) {
@@ -90,9 +82,7 @@ const updateProfile = async (req, res) => {
       }
     }
 
-    // -------------------------------
-    // Get Company Cloud Config
-    // -------------------------------
+
     const companyCloudUser = await User.findOne({
       companyCode,
       role: "SuperAdmin",
@@ -107,9 +97,6 @@ const updateProfile = async (req, res) => {
 
     let companyCloud = companyCloudUser?.cloudinary;
 
-    // ===============================
-    // SUPER ADMIN UPDATE
-    // ===============================
     if (role === "SuperAdmin") {
       // Cloudinary update (only update if all three are provided and non-empty)
       if (cloudName?.trim() && apiKey?.trim() && apiSecret?.trim()) {
@@ -180,9 +167,6 @@ const updateProfile = async (req, res) => {
         }
       }
 
-      // -------------------------------
-      // Build Update Data
-      // -------------------------------
       const updateData = {};
 
       if (name) updateData.userName = name;
@@ -212,9 +196,6 @@ const updateProfile = async (req, res) => {
       });
     }
 
-    // ===============================
-    // NORMAL USER UPDATE
-    // ===============================
     else {
       let profilePhoto;
 

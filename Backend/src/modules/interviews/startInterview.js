@@ -10,9 +10,7 @@ const isValidMeetLink = (url) => {
   return url.startsWith('http://') || url.startsWith('https://');
 };
 
-/**
- * Start Interview Controller (tenant-safe)
- */
+  // Start Interview Controller (tenant-safe)
 const startInterview = async (req, res) => {
   try {
     const companyCode = req.user?.companyCode;
@@ -38,7 +36,7 @@ const startInterview = async (req, res) => {
       });
     }
 
-    // ✅ Find applicant with companyCode
+    //  Find applicant with companyCode
     const applicant = await Application.findOne({ _id: applicantId, companyCode }).populate('jobId');
     if (!applicant) {
       return res.status(404).json({ 
@@ -88,7 +86,7 @@ const startInterview = async (req, res) => {
       });
     }
 
-    // ✅ Check for existing schedule for this applicant (today first, then any active)
+    //  Check for existing schedule for this applicant (today first, then any active)
     const startOfDay = new Date();
     startOfDay.setHours(0, 0, 0, 0);
     const endOfDay = new Date();
@@ -205,7 +203,7 @@ const startInterview = async (req, res) => {
       ? interviewRound 
       : (applicant.interviewDetails?.interviewRound || "Initial Screening");
 
-    // ✅ Update applicant safely
+    //  Update applicant safely
     applicant.interviewDetails = {
       interviewStarted: true,
       interviewStartedAt: new Date(),
@@ -225,7 +223,7 @@ const startInterview = async (req, res) => {
     const applicantFullName = `${applicant.answers?.firstName || ''} ${applicant.answers?.lastName || ''}`.trim() || 'Candidate';
 
     if (!existingSchedule) {
-      // ✅ Include companyCode in interview schedule
+      //  Include companyCode in interview schedule
       const interviewScheduleData = {
         companyCode, 
         candidateIds: [applicantId],

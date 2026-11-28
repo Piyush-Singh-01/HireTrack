@@ -7,11 +7,9 @@ import Application from "../applications/applicantSchema.js";
 const getUsersAndRoles = async (req, res) => {
   try {
     const companyCode = req.user.companyCode;
-    const { id } = req.query; // 👈 ONLY ONE ENTRY POINT
+    const { id } = req.query; 
 
-    // =========================
     // SINGLE USER
-    // =========================
     if (id) {
       const user = await UserAndRole.findOne({ _id: id, companyCode });
 
@@ -88,9 +86,7 @@ const getUsersAndRoles = async (req, res) => {
       });
     }
 
-    // =========================
     // ALL USERS
-    // =========================
     const users = await UserAndRole.find({ companyCode }).sort({ createdAt: -1 });
 
     return res.status(200).json({

@@ -6,7 +6,7 @@ const deleteUserAndRole = async (req, res) => {
     const companyCode = req.user.companyCode;
     const loggedInRole = req.user.Role;
 
-    // 1️⃣ Fetch the user in the same company
+    // 1️. Fetch the user in the same company
     const userToDelete = await UserAndRole.findOne({ _id: id, companyCode });
     if (!userToDelete) {
       return res.status(404).json({ success: false, message: "User not found" });
@@ -14,7 +14,7 @@ const deleteUserAndRole = async (req, res) => {
 
     const targetRole = userToDelete.Role;
 
-    // 2️⃣ Permission rules
+    // 2️. Permission rules
     if (
       (loggedInRole === "Admin" && targetRole === "SuperAdmin") ||
       (loggedInRole === "SuperAdmin" && targetRole === "SuperAdmin")
@@ -25,7 +25,7 @@ const deleteUserAndRole = async (req, res) => {
       });
     }
 
-    // 3️⃣ Delete user
+    // 3️. Delete user
     await UserAndRole.findOneAndDelete({ _id: id, companyCode });
 
     return res.status(200).json({

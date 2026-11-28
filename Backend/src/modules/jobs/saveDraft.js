@@ -1,18 +1,13 @@
 import mongoose from "mongoose";
 import Job from "./job.model.js";
 
-/**
- * Save Job as Draft (tenant-safe)
- * POST /api/jobs/saveDraft
- */
+
 const saveDraft = async (req, res) => {
   try {
     const { draftId, ...payload } = req.body;
     const companyCode = req.user.companyCode; // tenant isolation
 
-    // -------------------------
     // Fields allowed in draft
-    // -------------------------
       const allowedFields = [
         "jobTitle",
         "jobRole",
@@ -52,9 +47,7 @@ const saveDraft = async (req, res) => {
 
     let draft;
 
-    // -------------------------
     // Update existing draft
-    // -------------------------
     if (draftId) {
       if (!mongoose.Types.ObjectId.isValid(draftId)) {
         return res.status(400).json({
@@ -75,9 +68,7 @@ const saveDraft = async (req, res) => {
       Object.assign(draft, updateData);
       await draft.save();
     } 
-    // -------------------------
     // Create new draft
-    // -------------------------
     else {
       draft = new Job(updateData);
       await draft.save();

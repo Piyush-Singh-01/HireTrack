@@ -94,9 +94,7 @@ const getInterviewSchedules = async (
         ? -1
         : 1;
 
-    // =====================================================
     // MODE 1 : MAIN INTERVIEW SCHEDULE COLLECTION
-    // =====================================================
 
     if (
       scheduleType ===
@@ -154,11 +152,8 @@ const getInterviewSchedules = async (
         $match: match,
       });
 
-      // ----------------------------------
       // relative date filter
-      // ----------------------------------
       if (type) {
-        // Use IST (GMT+5:30) for date calculation to match server/user context
         const now = new Date();
         const istOffset = 5.5 * 60 * 60 * 1000;
         const istNow = new Date(now.getTime() + istOffset);
@@ -205,7 +200,6 @@ const getInterviewSchedules = async (
           });
         }
 
-        // Convert IST-calculated dates back to UTC strings for matching with DB storage (which is midnight UTC)
         const startStr = startDate.toISOString().split("T")[0];
         const endStr = endDate.toISOString().split("T")[0];
 
@@ -219,9 +213,7 @@ const getInterviewSchedules = async (
         });
       }
 
-      // ----------------------------------
       // range filter
-      // ----------------------------------
       if (
         fromDate ||
         toDate
@@ -245,9 +237,7 @@ const getInterviewSchedules = async (
         });
       }
 
-      // ----------------------------------
       // status filter
-      // ----------------------------------
       if (status && status !== "All Status") {
         const interviewStatusMap = {
           schedule: ["Scheduled", "Start Interview"],
@@ -272,7 +262,6 @@ const getInterviewSchedules = async (
           pipeline.push({
             $match: {
               status: Array.isArray(val) ? { $in: val } : val,
-              // Only show as "Scheduled" if the application isn't already in a final state
               "applicationsData.profileStatus": {
                 $nin: ["hired", "rejected", "onhold"],
               },
@@ -294,9 +283,7 @@ const getInterviewSchedules = async (
         }
       }
 
-      // ----------------------------------
       // position filter
-      // ----------------------------------
       if (
         position &&
         position !==
@@ -315,9 +302,7 @@ const getInterviewSchedules = async (
         });
       }
 
-      // ----------------------------------
       // dynamic sort
-      // ----------------------------------
       const sortMap =
         {
           date:
@@ -464,9 +449,7 @@ const getInterviewSchedules = async (
         });
     }
 
-    // =====================================================
     // MODE 2 / MODE 3 : candidateDetails
-    // =====================================================
 
     const matchStage =
       {

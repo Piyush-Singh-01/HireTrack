@@ -2,9 +2,7 @@ import mongoose from "mongoose";
 
 const ApplicationSchema = new mongoose.Schema(
   {
-    /* ===============================
-       IDENTITY & LINKAGE
-    =============================== */
+    //  IDENTITY & LINKAGE
     jobId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Job",
@@ -32,18 +30,13 @@ const ApplicationSchema = new mongoose.Schema(
     },
 
 
-    /* ===============================
-       USER FILLED DATA (DYNAMIC)
-       fieldId → value
-    =============================== */
+    //  USER FILLED DATA (DYNAMIC)
     answers: {
       type: mongoose.Schema.Types.Mixed,
       required: true,
     },
 
-    /* ===============================
-       APPLICATION WORKFLOW
-    =============================== */
+    //  APPLICATION WORKFLOW
     profileStatus: {
       type: String,
       enum: [
@@ -65,10 +58,7 @@ const ApplicationSchema = new mongoose.Schema(
       index: true,
     },
 
-    /* ===============================
-       🔍 SCREENING RESULT (NEW)
-       auto + manual evaluation
-    =============================== */
+    // SCREENING RESULT (NEW)
     screeningResult: {
       totalScore: { type: Number, default: 0 },
       maxScore: { type: Number, default: 0 },
@@ -82,7 +72,7 @@ const ApplicationSchema = new mongoose.Schema(
 
       evaluatedAt: { type: Date, default: null },
     },
-// ==================== candidate feedback ==============
+   //  candidate feedback 
 
     candidateFeedback: {
       communication: {
@@ -112,9 +102,7 @@ const ApplicationSchema = new mongoose.Schema(
     },
 
 
-    /* ===============================
-       HR / INTERNAL (NOT FORM DATA)
-    =============================== */
+    //  HR / INTERNAL (NOT FORM DATA)
     candidateRating: {
       type: String,
       enum: ["Good fit", "Not a fit", "Maybe"],
@@ -169,10 +157,5 @@ const ApplicationSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
-/* ===============================
-   PREVENT DUPLICATE APPLY
-=============================== */
-
 
 export default mongoose.model("Application", ApplicationSchema);

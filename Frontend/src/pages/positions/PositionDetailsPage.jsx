@@ -5,13 +5,7 @@ import { useViewDetails } from "../../hooks/useViewDetails";
 import { useGetOfferLetterTemplate } from "../../hooks/useOfferLetterTemplate";
 import ViewDetials from "../../component/position/candidatePage/ViewDetials";
 
-/**
- * PositionDetailsPage Controller
- * Route: /viewdetails
- * Manages position configuration data fetching, Redux auth role permissions,
- * shareable application link copying, onboarding instructions modal flow,
- * and page routing delegates.
- */
+
 const PositionDetailsPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -66,7 +60,7 @@ const PositionDetailsPage = (props) => {
     );
   }, [isInterviewer, jobDescription, authUserId]);
 
-  /* ---------- Link formatting and copying ---------- */
+  //  Link formatting and copying 
   const getFullApplicationLink = (link) => {
     if (!link) return "";
     if (link.startsWith("http://") || link.startsWith("https://")) return link;
@@ -90,7 +84,7 @@ const PositionDetailsPage = (props) => {
     return dateObj.toLocaleString(undefined, { month: "long", year: "numeric" });
   };
 
-  /* ---------- Navigation & Action Delegates ---------- */
+  //  Navigation & Action Delegates 
   const handleBack = () => {
     navigate("/positions");
   };

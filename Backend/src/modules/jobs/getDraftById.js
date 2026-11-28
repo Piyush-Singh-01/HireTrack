@@ -1,17 +1,12 @@
 import mongoose from "mongoose";
 import Job from "./job.model.js";
 
-/**
- * Get Single Draft by ID (SaaS multi-tenant)
- * GET /api/jobs/draft/:id
- * Returns a specific draft for editing
- */
 const getDraftById = async (req, res) => {
   try {
     const { id } = req.params;
     const companyCode = req.user.companyCode; // tenant isolation
 
-    // 1️⃣ Validate ObjectId
+    // 1️. Validate ObjectId
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -19,7 +14,7 @@ const getDraftById = async (req, res) => {
       });
     }
 
-    // 2️⃣ Fetch draft + linked form (if any)
+    // 2️. Fetch draft + linked form (if any)
     const draft = await Job.findOne({ _id: id, isDraft: true, companyCode })
       .populate("formId") // important for dynamic form editing
       .lean();

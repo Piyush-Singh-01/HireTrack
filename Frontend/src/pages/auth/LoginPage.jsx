@@ -5,15 +5,7 @@ import useAuth from "../../hooks/useAuth";
 import Login from "../../component/login/Login";
 import { Sparkles } from "lucide-react";
 
-/**
- * LoginPage Component (Route: "/")
- *
- * Page Controller for User Authentication:
- * - Redirects authenticated users with tokens to /dashboard
- * - Sets document title & manages route transition curtains
- * - Coordinates authentication submission with the useAuth hook
- * - Houses the layout shell and renders the Login component
- */
+
 const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();

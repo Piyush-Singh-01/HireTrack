@@ -2,11 +2,7 @@ import React, { useEffect } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import FilterResults from "../../component/schedule/FilterResults";
 
-/**
- * FilterResultsPage Controller
- * Route: /schedule/filters
- * Displays filtered interviews by date range and position/status filters.
- */
+
 const FilterResultsPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();

@@ -3,12 +3,7 @@ import Notification from "../../component/notification/Notification";
 import { useNotifications } from "../../hooks/useNotifications";
 import { mapNotification } from "../../component/notification/notificationUtils";
 
-/**
- * NotificationPage Controller
- * Manages the Notifications Hub (/notify).
- * Coordinates notifications querying, filtering tabs, unread toggles, search queries,
- * mutations (mark read, star, delete), and document title.
- */
+
 const NotificationPage = () => {
   const [activeTab, setActiveTab] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");

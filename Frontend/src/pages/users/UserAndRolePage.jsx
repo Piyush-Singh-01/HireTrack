@@ -26,17 +26,7 @@ import SchedulePopup from "../../component/userAndRole/SchedulePopup";
 import DeactivatePopUp from "../../component/userAndRole/DeactivatePopUp";
 import { useDeleteUser, useGetAllUsers } from "../../hooks/useUserAndRole";
 
-/**
- * UserAndRolePage (Route: /userAndRole)
- * 
- * Main page controller for User Directory & Access Roles.
- * Responsibilities:
- * 1. Restricts access to authorized roles (Admin, SuperAdmin).
- * 2. Fetches company team members and user directories.
- * 3. Provides live search (by name, role, position) and position dropdown filter.
- * 4. Displays real-time summary metrics (Total, Active, Disabled users).
- * 5. Controls modal popups for adding, editing, viewing, scheduling, deleting, and deactivating users.
- */
+
 const UserAndRolePage = () => {
   // Authorization check
   const role = useSelector(

@@ -8,7 +8,6 @@ const router = express.Router();
 
 router.post("/change-password", protect, allAccess, changePassword);
 
-// ===== 2FA =====
 router.post("/enable-2fa", protect, allAccess, enable2FA);
 router.post("/verify-2fa", protect, allAccess, verify2FA);
 router.post("/disable-2fa", protect, allAccess, disable2FA);

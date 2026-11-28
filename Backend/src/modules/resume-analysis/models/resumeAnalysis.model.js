@@ -41,9 +41,6 @@ const ResumeScoreSchema = new mongoose.Schema({
 )
 
 const ResumeAnalysisSchema = new mongoose.Schema({
-    // ==============================
-    // Identity Information
-    // ==============================
     applicationId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Application",
@@ -64,9 +61,7 @@ const ResumeAnalysisSchema = new mongoose.Schema({
         required: true,
         trim: true,
     },
-    // ==============================
     // AI Analysis Result
-    // ==============================
     score: {
         type: ResumeScoreSchema,
         default: () => ({})

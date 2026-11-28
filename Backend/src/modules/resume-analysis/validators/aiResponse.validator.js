@@ -1,12 +1,5 @@
 import { RECOMMENDATION } from "../constants/resumeAnalysis.constants.js";
 
-/**
- * Validates the AI response structure and limits.
- * Throws descriptive errors if validation fails.
- * 
- * @param {object} data - Parsed JSON object from the AI completion.
- * @returns {boolean} True if validation passes.
- */
 export const validateAiResponse = (data) => {
   if (!data || typeof data !== "object") {
     throw new Error("AI response must be a valid JSON object.");

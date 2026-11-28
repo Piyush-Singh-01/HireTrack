@@ -3,16 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import SelectTemplate from "../../component/offerletter/SelectTemplate";
 import { useViewDetails } from "../../hooks/useViewDetails";
 
-/**
- * SelectTemplatePage Controller
- * Step 1 of the Offer Letter workflow (/selecttemplate).
- * Manages:
- * - Data fetching for job position details (useViewDetails)
- * - Template design ('default', 'customize1', 'customize2') and theme color selection
- * - Template preview modal state (open, image, title)
- * - Candidate info formatting (initials, date, time)
- * - Navigation to candidate details configuration (Step 2: /offerletter) or back to applicants
- */
+
 const SelectTemplatePage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();

@@ -4,24 +4,8 @@ import Job from "./job.model.js";
 // Get all published jobs for the logged-in user's company
 const getJob = async (req, res) => {
   try {
-    const companyCode = req.user.companyCode; 
-
-    // const today = new Date();
-    // today.setHours(23, 59, 59, 999);
-    
-    // await Job.updateMany(
-    //   {
-    //     companyCode,
-    //     closingDate: { $lte: today },
-    //     jobStatus: { $ne: "Closed" },
-    //     isDraft: false,
-    //   },
-    //   {
-    //     $set: { jobStatus: "Closed" },
-    //   }
-    // );
-
-    
+    const companyCode = req.user.companyCode;
+ 
     let { page = 1, limit = 10 } = req.query;
     page = Math.max(parseInt(page), 1);
     limit = Math.min(Math.max(parseInt(limit), 1), 50);
@@ -61,23 +45,6 @@ const getJob = async (req, res) => {
 const getJobBySlug = async (req, res) => {
   try {
     const { slug } = req.params;
-    // const companyCode = req.user.companyCode;
-
-    // const today = new Date();
-    // today.setHours(23, 59, 59, 999);
-    
-    // await Job.updateMany(
-    //   {
-        
-    //     closingDate: { $lte: today },
-    //     jobStatus: { $ne: "Closed" },
-    //     isDraft: false,
-    //   },
-    //   {
-    //     $set: { jobStatus: "Closed" },
-    //   }
-    // );
-
 
     if (!slug) {
       return res.status(400).json({ success: false, message: "Slug is required" });
@@ -113,20 +80,6 @@ const getJobById = async (req, res) => {
     const { id } = req.params;
     const companyCode = req.user.companyCode;
 
-    // const today = new Date();
-    // today.setHours(23, 59, 59, 999);
-    
-    // await Job.updateMany(
-    //   {
-    //     companyCode,
-    //     closingDate: { $lte: today },
-    //     jobStatus: { $ne: "Closed" },
-    //     isDraft: false,
-    //   },
-    //   {
-    //     $set: { jobStatus: "Closed" },
-    //   }
-    // );
     
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ success: false, message: "Invalid job id" });
@@ -153,20 +106,6 @@ const getJobByCode = async (req, res) => {
     const { code } = req.params;
     const companyCode = req.user.companyCode;
 
-    // const today = new Date();
-    // today.setHours(23, 59, 59, 999);
-    
-    // await Job.updateMany(
-    //   {
-    //     companyCode,
-    //     closingDate: { $lte: today },
-    //     jobStatus: { $ne: "Closed" },
-    //     isDraft: false,
-    //   },
-    //   {
-    //     $set: { jobStatus: "Closed" },
-    //   }
-    // );
 
     if (!code) return res.status(400).json({ success: false, message: "Job code is required" });
 

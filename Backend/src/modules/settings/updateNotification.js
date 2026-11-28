@@ -21,7 +21,7 @@ const updateNotification = async (req, res) => {
       });
     }
 
-    /* ✅ TENANT SAFE UPDATE */
+    /* TENANT SAFE UPDATE */
     const updatedSettings = await notificationSettings.findOneAndUpdate(
       { userId, companyCode },
       { $set: req.body },

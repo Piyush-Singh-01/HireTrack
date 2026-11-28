@@ -71,7 +71,6 @@ export const getDashboardAnalytics = async (req, res) => {
       Application.find({
         companyCode,
         profileStatus: {
-       // $in: [/^interview$/i, /^rescheduled$/i],
           $in: ["interview", "Interview", "Rescheduled", "rescheduled"],
         },
         ...(isInterviewer ? { jobId: { $in: interviewerJobIds } } : {}),
@@ -81,7 +80,6 @@ export const getDashboardAnalytics = async (req, res) => {
       Application.find({
         companyCode,
         profileStatus: {
-       // $in: [/^hired$/i, /^rejected$/i, /^onhold$/i],
           $in: ["hired", "rejected", "Rejected", "onhold"],
         },
         ...(isInterviewer ? { jobId: { $in: interviewerJobIds } } : {}),
@@ -118,12 +116,7 @@ export const getDashboardAnalytics = async (req, res) => {
       Application.countDocuments({
         companyCode,
         profileStatus: {
-          //           $in: [
-          //   /^applied$/i,
-          //   /^rescheduled$/i,
-          //   /^onhold$/i,
-          //   /^interview$/i,
-          // ],
+
           $in: ["applied", "Applied", "Rescheduled", "rescheduled", "onhold", "interview", "Interview"],
         },
         ...(isInterviewer ? { jobId: { $in: interviewerJobIds } } : {}),

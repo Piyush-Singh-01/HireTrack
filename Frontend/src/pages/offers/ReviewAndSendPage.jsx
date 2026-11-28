@@ -4,16 +4,7 @@ import Reviewandsend from "../../component/offerletter/Reviewandsend";
 import { useSendOfferLetter } from "../../hooks/useOfferLetterTemplate";
 import { useToast } from "../../utils/ToastContext";
 
-/**
- * ReviewAndSendPage Controller
- * Step 3 of the Offer Letter workflow (/reviewandsend).
- * Manages:
- * - Route state validation (formData, jobId, candidate)
- * - Sending mutation execution (useSendOfferLetter)
- * - Pre-flight validations (required fields, company logo, signature)
- * - Success modal state management
- * - Step navigation back to configuration (/offerletter) or completion to candidate list (/viewApplicants)
- */
+
 const ReviewAndSendPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();

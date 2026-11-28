@@ -1,23 +1,16 @@
 import mongoose from "mongoose";
 import Job from "./job.model.js";
 
-/**
- * Update Published Job (SaaS multi-tenant)
- * PUT /api/jobs/:id
- */
+
 const updateJob = async (req, res) => {
   try {
     const { id } = req.params;
     const companyCode = req.user.companyCode;
 
-    // -------------------------
     // Security: Ignore jobCode from payload
-    // -------------------------
     delete req.body.jobCode;
 
-    // -------------------------
     // Validate ObjectId
-    // -------------------------
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -25,9 +18,7 @@ const updateJob = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Allowed fields
-    // -------------------------
     const allowedFields = [
       "jobTitle",
       "jobRole",
@@ -151,9 +142,6 @@ const updateJob = async (req, res) => {
       });
     }
 
-    // -------------------------
-    // Fetch job (tenant-safe)
-    // -------------------------
     const job = await Job.findOne({ _id: id, companyCode });
     if (!job) {
       return res.status(404).json({
@@ -162,20 +150,14 @@ const updateJob = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Apply updates
-    // -------------------------
     Object.assign(job, updateData);
 
-    // -------------------------
     // Publish logic
-    // -------------------------
     job.isDraft = false;
     job.publishedAt = new Date();
 
-    // -------------------------
     // Save with retry (handles duplicate jobCode)
-    // -------------------------
     let saved = false;
 
     while (!saved) {
@@ -223,9 +205,7 @@ const updateJob = async (req, res) => {
 
 export default updateJob;
 
-/**
- * Generate unique jobCode per company
- */
+//   Generate unique jobCode per company
 const generateUniqueJobCode = async (companyCode) => {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   let code;

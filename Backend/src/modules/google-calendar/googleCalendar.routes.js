@@ -8,12 +8,9 @@ import googleCalendarCallback from "./connectCallback.js";
 const router = express.Router();
 
 router.put("/google/add-credentials", addCredentials);
-router.get(
-  "/google/connect-calendar",
-  protect,
-  allAccess,
-  connectGoogleCalendar,
-);
+
+router.get("/google/connect-calendar", protect, allAccess, connectGoogleCalendar);
+
 router.get("/google/callback", googleCalendarCallback);
 
 export default router;

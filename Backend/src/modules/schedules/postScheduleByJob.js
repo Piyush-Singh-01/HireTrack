@@ -11,7 +11,6 @@ import { createScheduleNotification } from "../../common/utils/notifications.js"
 import { MailTemplates } from "../../common/utils/mailTemaplate.js";
 import userModel from "../users/user.model.js";
 import UserAndRole from "../users/userandroleSchema.js";
-/* ================= HELPERS ================= */
 
 const normalizeTime = (time) => {
   if (!time) return "00:00";
@@ -31,7 +30,6 @@ const normalizeTime = (time) => {
   return `${h}:${min}`;
 };
 
-/* ================= CONTROLLER ================= */
 
 const postScheduleByJob = async (req, res) => {
   try {
@@ -63,8 +61,6 @@ const postScheduleByJob = async (req, res) => {
       return res.status(400).json({ error: "Invalid candidateId" });
     }
 
-    /* ===== FETCH DATA ===== */
-
     const job = await Job.findOne({ _id: jobId, companyCode })
       .populate("hiringManager.userId")
       .populate("hiringManagers.userId");
@@ -81,7 +77,6 @@ const postScheduleByJob = async (req, res) => {
       });
     }
 
-    /* ===== FULL NAME ===== */
     const candidateFullName = 
       `${candidate.answers?.firstName || ""} ${candidate.answers?.middleName || ""} ${candidate.answers?.lastName || ""}`.replace(/\s+/g, ' ').trim() || 
       candidate.answers?.full_name || 
@@ -97,7 +92,6 @@ const postScheduleByJob = async (req, res) => {
       });
     }
 
-    /* ===== TIME ===== */
 
     const time24 = normalizeTime(interviewTime);
 
@@ -119,7 +113,7 @@ const postScheduleByJob = async (req, res) => {
 
     const end = new Date(start.getTime() + durationMinutes * 60000);
 
-    /* ===== GOOGLE CALENDAR (BOUNDED, NON-FATAL) ===== */
+    /*  GOOGLE CALENDAR (BOUNDED, NON-FATAL)  */
 
     let meetingLink = null;
     let calendarEventId = null;
@@ -177,12 +171,12 @@ const postScheduleByJob = async (req, res) => {
       }
     }
 
-    // 🔥 Online Interview Fallback: Ensure a valid Google Meet link is always provided
+    //  Online Interview Fallback: Ensure a valid Google Meet link is always provided
     if ((meetingMode === "Online" || !meetingMode) && !meetingLink) {
       meetingLink = "https://meet.google.com/new";
     }
 
-    /* ===== CREATE SCHEDULE AFTER MEET ===== */
+    /*  CREATE SCHEDULE AFTER MEET  */
 
     const finalRecruiterName = (recruiterName && recruiterName !== "Unknown") 
       ? recruiterName 
@@ -206,7 +200,7 @@ const postScheduleByJob = async (req, res) => {
       status: "Start Interview",
     });
 
-    /* ===== UPDATE APPLICATION ===== */
+    /*  UPDATE APPLICATION  */
 
     await Application.updateOne(
       { _id: candidateId, companyCode },
@@ -237,7 +231,7 @@ const postScheduleByJob = async (req, res) => {
       { upsert: true }
     );
 
-    /* ===== NOTIFICATION ===== */
+    /*  NOTIFICATION  */
     try {
       const notificationData = {
         name: candidateFullName,
@@ -255,7 +249,7 @@ const postScheduleByJob = async (req, res) => {
       console.error("Notification Error:", notifErr.message);
     }
 
-    /* ===== EMAIL (NON-BLOCKING) ===== */
+    /*  EMAIL (NON-BLOCKING) */
     const candidateEmail =
       candidate.answers?.email ||
       candidate.answers?.Email ||

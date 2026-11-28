@@ -6,12 +6,7 @@ import { axiosInstance } from "../../utils/AxiosInstance.js";
 import { ApiRoutes } from "../../utils/ApiRoutes.js";
 import Position from "../../component/position/Position";
 
-/**
- * PositionsPage Controller
- * Route: /positions
- * Manages position overview, data fetching, tab synchronization,
- * role/status filtering, job deletion API, and route navigation.
- */
+
 const PositionsPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -82,7 +77,7 @@ const PositionsPage = (props) => {
     kpiAnalytics.closedPositions,
   ];
 
-  /* ---------- Toast Notification Helper ---------- */
+  //  Toast Notification Helper 
   const showToast = (type, message) => {
     setToast({ show: true, type, message });
     setTimeout(() => {
@@ -94,7 +89,7 @@ const PositionsPage = (props) => {
     setToast((prev) => ({ ...prev, show: false }));
   };
 
-  /* ---------- Closing Date Status Helper ---------- */
+  // Closing Date Status Helper 
   const computeStatusFromClosingDate = (closingDate) => {
     if (!closingDate) return null;
     const date = new Date(closingDate);
@@ -107,7 +102,7 @@ const PositionsPage = (props) => {
     return todayOnly > closingOnly ? "Closed" : "Open";
   };
 
-  /* ---------- Normalize & Filter Positions ---------- */
+  //  Normalize & Filter Positions 
   const rawPositions = Array.isArray(positions) ? positions : [];
 
   const normalizedPositions = rawPositions
@@ -184,7 +179,7 @@ const PositionsPage = (props) => {
     ),
   ];
 
-  /* ---------- Delete Job Modal Handlers ---------- */
+  //  Delete Job Modal Handlers 
   const openDeletePopup = (jobId, jobTitle) => {
     setJobToDelete({ id: jobId, title: jobTitle });
     setDeletePopupOpen(true);
@@ -237,7 +232,7 @@ const PositionsPage = (props) => {
     }
   };
 
-  /* ---------- Navigation Actions ---------- */
+  //  Navigation Actions 
   const handleNavigateJobPost = () => {
     navigate("/jobpost");
   };

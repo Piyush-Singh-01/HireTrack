@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axiosInstance from "../utils/AxiosInstance";
 import ApiRoutes from '../utils/ApiRoutes'
 
-/* ------------------ DATE HELPERS ------------------ */
+//  DATE HELPERS 
 
 const isSameMonth = (date) => {
   if (!date || date === "-") return false;
@@ -34,7 +34,7 @@ const isWithinLastDays = (date, days) => {
 export const usePositions = (filter = "All") => {
   const queryClient = useQueryClient();
 
-  /* ------------------ POSITIONS QUERY ------------------ */
+  //  POSITIONS QUERY 
   const positionsQuery = useQuery({
     queryKey: ["positions", filter],
     queryFn: async () => {
@@ -55,7 +55,7 @@ export const usePositions = (filter = "All") => {
   });
 
 
-  /* ------------------ ANALYTICS QUERY ------------------ */
+  //  ANALYTICS QUERY 
   const analyticsQuery = useQuery({
     queryKey: ["analytics-overview"],
     queryFn: async () => {
@@ -70,7 +70,7 @@ export const usePositions = (filter = "All") => {
   const summary = overviewData.summary || {};
   const metrics = overviewData.metrics || {};
 
-  /* ------------------ DERIVED KPI ANALYTICS ------------------ */
+  //  DERIVED KPI ANALYTICS 
 
   const allPositionsQuery = useQuery({
     queryKey: ["positions", "all"],

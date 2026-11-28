@@ -7,13 +7,7 @@ import { useViewDetails } from "../../hooks/useViewDetails";
 import { getDisplayName } from "../../utils/getDisplayName";
 import ViewApplicants from "../../component/position/candidatePage/ViewApplicants";
 
-/**
- * ViewApplicantsPage Controller
- * Route: /viewApplicants
- * Manages applicants pipeline stages (Applied, Selected, Interview, On-Hold, Hired, Rejected),
- * candidate data normalization, interview scheduling, group discussions, auto-scheduling,
- * stage transition mutations, and modal state management.
- */
+
 const ViewApplicantsPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -73,7 +67,7 @@ const ViewApplicantsPage = (props) => {
     setTimeout(() => setToast(null), 3000);
   };
 
-  /* ---------- Page Title & Session Initialization ---------- */
+  //  Page Title & Session Initialization 
   useEffect(() => {
     document.title = "Candidate Pipeline | Talent OS";
 
@@ -101,7 +95,7 @@ const ViewApplicantsPage = (props) => {
     }
   }, [initialTab, status]);
 
-  /* ---------- Data Fetching Hooks ---------- */
+  //  Data Fetching Hooks 
   const {
     data,
     loading,
@@ -120,7 +114,7 @@ const ViewApplicantsPage = (props) => {
     refetch: refetchJobDetails,
   } = useViewDetails(jobId);
 
-  /* ---------- Redux Auth & Role Check ---------- */
+  // Redux Auth & Role Check 
   const { username, role, userId, user } = useSelector((s) => s.auth);
   const authUserId = userId || user?.id || user?._id || "";
   const authRole = role || user?.role || user?.Role || "";
@@ -147,7 +141,7 @@ const ViewApplicantsPage = (props) => {
     );
   }, [isInterviewer, jobDescription, authUserId]);
 
-  /* ---------- Candidate Pipeline Lists Normalization ---------- */
+  // Candidate Pipeline Lists Normalization
   const applied = useMemo(
     () => (Array.isArray(data?.applied) ? data.applied : []),
     [data?.applied]
@@ -288,7 +282,7 @@ const ViewApplicantsPage = (props) => {
     }
   };
 
-  /* ---------- Reject Candidate Action ---------- */
+  //  Reject Candidate Action 
   const handleRejectCandidate = async () => {
     setShowRejectModel(false);
 
@@ -321,7 +315,7 @@ const ViewApplicantsPage = (props) => {
     }
   };
 
-  /* ---------- Schedule Single Interview Action ---------- */
+  // Schedule Single Interview Action 
   const handleScheduleSubmit = async () => {
     if (!selectedApplicant || !jobId) {
       showToast("Missing candidate or job", "error");
@@ -357,7 +351,7 @@ const ViewApplicantsPage = (props) => {
     }
   };
 
-  /* ---------- Schedule GD Action ---------- */
+  //  Schedule GD Action 
   const handleScheduleGDSubmit = async () => {
     try {
       const res = await scheduleGD.mutateAsync({
@@ -388,7 +382,7 @@ const ViewApplicantsPage = (props) => {
     }
   };
 
-  /* ---------- Auto-Schedule Action ---------- */
+  // Auto-Schedule Action 
   const handleAutoScheduleSubmit = async () => {
     try {
       setIsAutoScheduling(true);
@@ -465,7 +459,7 @@ const ViewApplicantsPage = (props) => {
     }
   };
 
-  /* ---------- Extend Date Action ---------- */
+  //  Extend Date Action 
   const handleExtendDateSubmit = async () => {
     if (!jobId || !selectedDate) {
       showToast("Missing job or date", "error");
@@ -483,7 +477,7 @@ const ViewApplicantsPage = (props) => {
     }
   };
 
-  /* ---------- Close Job Action ---------- */
+  //  Close Job Action 
   const handleCloseJobSubmit = async () => {
     if (!jobId) {
       showToast("Missing jobId", "error");
@@ -499,7 +493,7 @@ const ViewApplicantsPage = (props) => {
     }
   };
 
-  /* ---------- Navigation Actions ---------- */
+  // Navigation Actions 
   const handleBack = () => {
     navigate("/positions");
   };

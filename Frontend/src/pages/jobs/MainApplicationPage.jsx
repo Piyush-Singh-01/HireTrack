@@ -6,14 +6,7 @@ import CreateApplicationPage2 from "./CreateApplicationPage2";
 import ScreeningPage from "./ScreeningPage";
 import Review from "../../component/jobPost/Application/Review";
 
-/**
- * MainApplicationPage
- * Wizard controller for setting up candidate application forms across 4 steps:
- * 1. Personal & Education info fields (CreateApplicationPage)
- * 2. Experience, skills & attachments (CreateApplicationPage2)
- * 3. Screening questions (ScreeningPage - if selected)
- * 4. Final Review & application link generation (Review)
- */
+
 const MainApplicationPage = () => {
   const [step, setStep] = useState(1);
   const location = useLocation();

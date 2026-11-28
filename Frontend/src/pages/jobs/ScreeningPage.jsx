@@ -20,16 +20,7 @@ const DEFAULT_FILE_CONFIG = {
   allowedFileTypes: ["pdf", "doc", "docx", "jpg", "jpeg", "png"],
 };
 
-/**
- * ScreeningPage
- * Page Controller for Step 3 of Application Form Builder (Screening Questions).
- * Manages:
- * - Application modules context sync (formData)
- * - State for creating new screening questions (short, paragraph, choice, multiple choice)
- * - State for question options and correct answer configuration
- * - State for custom questions editing and deletion modal
- * - Navigation to final review step or previous step
- */
+
 const ScreeningPage = (props) => {
   const navigate = useNavigate();
   const location = useLocation();

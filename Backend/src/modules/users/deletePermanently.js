@@ -5,17 +5,17 @@ const deletePermanentlyAccount = async (req, res) => {
     const { id } = req.params;
     const { businessEmail } = req.body;
 
-    // 1️⃣ Role check
+    // 1️. Role check
     if (!["SuperAdmin", "Admin"].includes(req.user.role)) {
       return res.status(403).json({ success: false, message: "Access denied" });
     }
 
-    // 2️⃣ Validate ID
+    // 2️. Validate ID
     if (!id || !businessEmail) {
       return res.status(400).json({ success: false, message: "User ID and email are required" });
     }
 
-    // 3️⃣ Delete user with tenant check
+    // 3️. Delete user with tenant check
     const deletedUser = await userModel.findOneAndDelete({
       _id: id,
       businessEmail,

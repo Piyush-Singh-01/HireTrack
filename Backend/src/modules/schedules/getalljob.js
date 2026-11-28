@@ -35,10 +35,10 @@ const getJobCandidatesAndSchedules = async (req, res) => {
     const pageNum = Math.max(Number(page), 1);
     const limitNum = Math.min(Math.max(Number(limit), 1), 50);
 
-    /* ================= VERIFY JOB OWNERSHIP ================= */
+    // VERIFY JOB OWNERSHIP 
     const job = await Job.findOne({
       _id: jobObjectId,
-      companyCode,              // âœ… Tenant enforcement
+      companyCode,              
     }).lean();
 
     if (!job) {
@@ -48,7 +48,7 @@ const getJobCandidatesAndSchedules = async (req, res) => {
       });
     }
 
-    /* ================= CANDIDATES ================= */
+    //  CANDIDATES 
     if (type === "candidates") {
       const allowedStatuses = [
         "applied",
@@ -60,7 +60,7 @@ const getJobCandidatesAndSchedules = async (req, res) => {
       ];
 
       const filter = {
-        companyCode,           // âœ… CRITICAL FIX
+        companyCode,        
         jobId: jobObjectId,
       };
 
@@ -165,10 +165,10 @@ const getJobCandidatesAndSchedules = async (req, res) => {
       });
     }
 
-    /* ================= SCHEDULES ================= */
+    //  SCHEDULES 
     if (type === "schedules") {
       const scheduleQuery = {
-        companyCode,          // âœ… CRITICAL FIX
+        companyCode,         
         jobId: jobObjectId,
       };
 

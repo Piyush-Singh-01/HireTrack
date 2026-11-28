@@ -7,9 +7,7 @@ const getAllForms = async (req, res) => {
 
     const { id, jobId } = req.query;
 
-    /* --------------------------------
-       SINGLE FORM (by id)
-    -------------------------------- */
+    //  SINGLE FORM (by id)
     if (id) {
       if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(400).json({
@@ -37,9 +35,7 @@ const getAllForms = async (req, res) => {
       });
     }
 
-    /* --------------------------------
-       MULTIPLE FORMS (list + filter)
-    -------------------------------- */
+    //  MULTIPLE FORMS (list + filter)
     const query = {
       companyCode,
       isActive: true,

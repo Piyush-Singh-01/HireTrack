@@ -9,7 +9,6 @@ import { createScheduleNotification } from "../../common/utils/notifications.js"
 import { MailTemplates } from "../../common/utils/mailTemaplate.js";
 import userModel from "../users/user.model.js";
 import UserAndRole from "../users/userandroleSchema.js";
-/* ================= HELPERS ================= */
 
 const normalizeTime = (time) => {
   if (!time) return "00:00";
@@ -35,7 +34,6 @@ const normalizeDatePart = (date) => {
 const buildDateTime = (date, time) =>
   new Date(`${normalizeDatePart(date)}T${time}:00+05:30`);
 
-/* ================= CONTROLLER ================= */
 
 const putRescheduleByJob = async (req, res) => {
   try {
@@ -60,8 +58,6 @@ const putRescheduleByJob = async (req, res) => {
       sendNotification = true,
     } = req.body;
 
-    /* ===== VALIDATION ===== */
-
     if (
       !mongoose.Types.ObjectId.isValid(jobId) ||
       !mongoose.Types.ObjectId.isValid(scheduleId)
@@ -75,7 +71,6 @@ const putRescheduleByJob = async (req, res) => {
       });
     }
 
-    /* ===== FETCH DATA ===== */
 
     const job = await Job.findOne({ _id: jobId, companyCode })
       .populate({
@@ -97,7 +92,6 @@ const putRescheduleByJob = async (req, res) => {
       });
     }
 
-    // Try finding by ID first
     let candidateDetails = null;
     if (mongoose.Types.ObjectId.isValid(candidateDetailsId)) {
       candidateDetails = await CandidateDetails.findOne({
@@ -121,8 +115,6 @@ const putRescheduleByJob = async (req, res) => {
       console.warn("Candidate Details not found (Sync error) - Proceeding anyway");
     }
 
-    /* ===== TIME ===== */
-
     const datePart = normalizeDatePart(newDate);
     const time24 = normalizeTime(newTime);
     const startDate = buildDateTime(datePart, time24);
@@ -142,7 +134,6 @@ const putRescheduleByJob = async (req, res) => {
     const duration = durationMinutes || schedule.durationMinutes || 30;
     const endDate = new Date(startDate.getTime() + duration * 60000);
 
-    /* ===== CONFLICT CHECK ===== */
 
     const conflict = await InterviewSchedule.findOne({
       _id: { $ne: scheduleId },
@@ -161,17 +152,11 @@ const putRescheduleByJob = async (req, res) => {
       });
     }
 
-    /* ===== FETCH CANDIDATES ===== */
     const candidates = await Application.find({
       _id: { $in: schedule.candidateIds },
       companyCode,
     }).populate("candidateId", "name email");
 
-    /* ===== GOOGLE CALENDAR UPDATE ===== */
-
-/* ===== GOOGLE CALENDAR (FIXED) ===== */
-
-     /* ===== GOOGLE CALENDAR (FINAL FIX) ===== */
 
     let meetingLink = schedule.meetingLink || null;
     let newEventId = schedule.calendarEventId || null;
@@ -183,8 +168,8 @@ const putRescheduleByJob = async (req, res) => {
 
     const googleData = adminUserGoogle?.googleCalendar;
 
-    console.log("📌 calendarEventId:", schedule.calendarEventId);
-    console.log("📌 Google Connected:", googleData?.isConnected);
+    console.log(" calendarEventId:", schedule.calendarEventId);
+    console.log(" Google Connected:", googleData?.isConnected);
 
     let eventResponse = null;
 
@@ -221,7 +206,7 @@ const putRescheduleByJob = async (req, res) => {
 
       try {
         if (schedule.calendarEventId) {
-          console.log("🔄 Updating event...");
+          console.log(" Updating event...");
 
           eventResponse = await updateCalendarEvent(schedule.calendarEventId, {
             description: `Interview Rescheduled for ${schedule.position}`,
@@ -229,13 +214,13 @@ const putRescheduleByJob = async (req, res) => {
             end: endDate.toISOString(),
             interviewerEmails,
 
-            // 🔥 PASS TOKENS HERE
+            //  PASS TOKENS HERE
             accessToken: googleData.accessToken,
             refreshToken: googleData.refreshToken,
           });
 
         } else {
-          console.log("🆕 Creating event...");
+          console.log(" Creating event...");
 
           eventResponse = await createCalendarEvent({
             description: `Interview Scheduled for ${schedule.position}`,
@@ -243,13 +228,13 @@ const putRescheduleByJob = async (req, res) => {
             end: endDate.toISOString(),
             interviewerEmails,
 
-            // 🔥 PASS TOKENS HERE
+            //  PASS TOKENS HERE
             accessToken: googleData.accessToken,
             refreshToken: googleData.refreshToken,
           });
         }
 
-        /* ===== EXTRACT MEETING LINK ===== */
+        /*  EXTRACT MEETING LINK  */
 
         let extractedLink = null;
 
@@ -265,14 +250,14 @@ const putRescheduleByJob = async (req, res) => {
         }
 
         if (!extractedLink) {
-          console.log("⚠️ No Meet link → fallback");
+          console.log(" No Meet link → fallback");
           extractedLink = "https://meet.google.com/new";
         }
 
         meetingLink = extractedLink;
         newEventId = eventResponse?.id;
 
-        console.log("✅ FINAL MEETING LINK:", meetingLink);
+        console.log(" FINAL MEETING LINK:", meetingLink);
       } catch (calError) {
         console.error("⚠️ Google Calendar sync failed during reschedule:", calError.message);
         if (!meetingLink) {
@@ -280,7 +265,7 @@ const putRescheduleByJob = async (req, res) => {
         }
       }
     } else {
-      console.log("❌ Google Calendar not connected → skipping");
+      console.log("Google Calendar not connected → skipping");
     }
 
     if (!meetingLink && (schedule.meetingMode === "Online" || !schedule.meetingMode)) {
@@ -305,7 +290,7 @@ const putRescheduleByJob = async (req, res) => {
 
     await schedule.save();
 
-    /* ===== UPDATE CANDIDATE DETAILS ===== */
+    /*  UPDATE CANDIDATE DETAILS  */
 
     const primaryCandidate = candidates[0];
     const primaryCandidateName = primaryCandidate
@@ -340,7 +325,7 @@ const putRescheduleByJob = async (req, res) => {
       { upsert: true }
     );
 
-    /* ===== UPDATE APPLICATIONS + EMAIL ===== */
+    /*  UPDATE APPLICATIONS + EMAIL  */
 
     const isGD = schedule.isGroupDiscussion || schedule.scheduleType === "Group Interview";
     let gdCandidateNames = [];
@@ -396,7 +381,6 @@ const putRescheduleByJob = async (req, res) => {
           gdCandidateEmails.push(gdEmail);
         }
       } else if (sendNotification !== false) {
-        /* ===== QUEUE NON-BLOCKING EMAIL FOR SINGLE INTERVIEW ===== */
         const candidateEmail =
           candidate.answers?.email ||
           candidate.answers?.Email ||
@@ -409,7 +393,7 @@ const putRescheduleByJob = async (req, res) => {
       }
     }
 
-    /* ===== DISPATCH EMAILS IN BACKGROUND (NON-BLOCKING) ===== */
+    /*  DISPATCH EMAILS IN BACKGROUND (NON-BLOCKING)  */
     if (sendNotification !== false && (singleEmailJobs.length > 0 || (isGD && gdCandidateEmails.length > 0))) {
       void (async () => {
         try {

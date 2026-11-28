@@ -1,9 +1,6 @@
-// src/common/utils/mailTemaplate.js
-// Ultra-Modern, Executive & Stylish Email Design System for HireTrack
 
-export const DEFAULT_BRAND_LOGO =
-  "https://res.cloudinary.com/dpdsjujvp/image/upload/v1793713754/hiretrack_branding/hiretrack_logo.png";
-
+export const DEFAULT_BRAND_LOGO = "https://res.cloudinary.com/dpdsjujvp/image/upload/v1793713754/hiretrack_branding/hiretrack_logo.png";
+ 
 const getCurrentYear = () => new Date().getFullYear();
 
 const formatToAMPM = (time) => {
@@ -36,9 +33,7 @@ const parseDateParts = (dateStr) => {
   return { month, day, weekday };
 };
 
-/**
- * Master Responsive Email Container with Executive Design System
- */
+
 const renderMasterTemplate = ({
   theme = "blue", // "blue", "emerald", "amber", "slate"
   badgeText,
@@ -394,9 +389,7 @@ const renderMasterTemplate = ({
 };
 
 export const MailTemplates = {
-  // ==========================================
   // 1. CANDIDATE SELECTED / OFFER ANNOUNCEMENT
-  // ==========================================
   selected: ({
     candidateName,
     job,
@@ -459,9 +452,7 @@ export const MailTemplates = {
     };
   },
 
-  // ==========================================
   // 2. APPLICATION REJECTION / UPDATE
-  // ==========================================
   rejection: ({ candidateName, job, organizationName, businessEmail, logo }) => {
     const org = organizationName || "HireTrack";
     const jobTitle = job?.jobTitle || "Applied Role";
@@ -496,9 +487,7 @@ export const MailTemplates = {
     };
   },
 
-  // ==========================================
   // 3. CANDIDATE SHORTLISTED
-  // ==========================================
   shortlisted: ({
     candidateName,
     job,
@@ -634,9 +623,7 @@ export const MailTemplates = {
     };
   },
 
-  // ==========================================
   // 5. INTERVIEW RESCHEDULED
-  // ==========================================
   interviewRescheduled: ({
     candidateName,
     job,
@@ -709,9 +696,7 @@ export const MailTemplates = {
     };
   },
 
-  // ==========================================
   // 6. FORMAL OFFER LETTER EMAIL
-  // ==========================================
   offerLetter: ({
     selectedTemplate,
     candidateName,
@@ -796,9 +781,7 @@ export const MailTemplates = {
     };
   },
 
-  // ==========================================
   // 7. GROUP DISCUSSION (GD) SCHEDULED
-  // ==========================================
   gdScheduled: ({
     candidateName,
     jobTitle,
@@ -874,9 +857,7 @@ export const MailTemplates = {
     };
   },
 
-  // ==========================================
   // 8. GROUP DISCUSSION (GD) RESCHEDULED
-  // ==========================================
   gdRescheduled: ({
     candidateName,
     jobTitle,

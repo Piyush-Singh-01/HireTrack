@@ -1,9 +1,5 @@
 import Job from "./job.model.js";
 
-/**
- * Get All Drafts (SaaS multi-tenant)
- * GET /api/jobs/drafts
- */
 const getDrafts = async (req, res) => {
   try {
     let { page = 1, limit = 10, sortBy = "draftSavedAt", order = "desc" } = req.query;

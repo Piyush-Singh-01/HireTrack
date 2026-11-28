@@ -20,9 +20,7 @@ const getProfile = async (req, res) => {
 
     let data;
 
-    /* =========================
-       SUPER ADMIN PROFILE
-    ========================= */
+      //  SUPER ADMIN PROFILE
 
     if (role === "SuperAdmin") {
       const user = await User.findOne({
@@ -56,9 +54,7 @@ const getProfile = async (req, res) => {
       };
     }
 
-    /* =========================
-       USERANDROLE PROFILE
-    ========================= */
+      //  USERANDROLE PROFILE
 
     else {
       const userRole = await UserandRole.findOne({

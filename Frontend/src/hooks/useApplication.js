@@ -13,13 +13,13 @@ export const useApplication = () => {
   const dispatch = useDispatch();
   const queryClient = useQueryClient();
 
-  // ✅ Get single application
+  //  Get single application
   const getApp = async (id) => {
     const res = await axiosInstance.get(ApiRoutes.APPLICATION.GET_APP(id));
     return res.data;
   };
 
-  // ✅ Create new application
+  //  Create new application
   const createApp = useMutation({
     mutationFn: async (newApp) => {
       const res = await axiosInstance.post(
@@ -34,7 +34,7 @@ export const useApplication = () => {
     },
   });
 
-  // ✅ Update application
+  //  Update application
   const editApp = useMutation({
     mutationFn: async ({ id, updates }) => {
       const res = await axiosInstance.put(
@@ -49,7 +49,7 @@ export const useApplication = () => {
     },
   });
 
-  // ✅ Delete application
+  //  Delete application
   const removeApp = useMutation({
     mutationFn: async (id) => {
       await axiosInstance.delete(ApiRoutes.APPLICATION.DELETE_APP(id));

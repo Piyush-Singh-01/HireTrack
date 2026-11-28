@@ -21,7 +21,7 @@ const withTimeout = (promise, ms = CALENDAR_TIMEOUT_MS, label = "Google Calendar
     ),
   ]);
 
-/* ================= AUTH ================= */
+//  AUTH 
 
 export const getAuthUrl = () => {
   const oauth2Client = createOAuthClient();
@@ -42,7 +42,7 @@ export const getTokens = async (code) => {
   return tokens;
 };
 
-/* ================= AUTH ================= */
+//  AUTH 
 
 export const getCalendarClient = ({ accessToken, refreshToken }) => {
   if (!refreshToken) {
@@ -55,9 +55,9 @@ export const getCalendarClient = ({ accessToken, refreshToken }) => {
     refresh_token: refreshToken,
   });
 
-  // 🔥 AUTO HANDLE TOKEN REFRESH
+  //  AUTO HANDLE TOKEN REFRESH
   oauth2Client.on("tokens", (tokens) => {
-    console.log("🔄 NEW TOKENS RECEIVED:", tokens);
+    console.log(" NEW TOKENS RECEIVED:", tokens);
   });
 
   return google.calendar({
@@ -76,7 +76,7 @@ export const extractMeetingLink = (event) => {
   return event?.hangoutLink || null;
 };
 
-/* ================= CREATE EVENT ================= */
+//  CREATE EVENT 
 
 export const createCalendarEvent = async (data) => {
   const calendar = getCalendarClient({
@@ -132,7 +132,7 @@ export const createCalendarEvent = async (data) => {
   return response.data;
 };
 
-/* ================= UPDATE EVENT ================= */
+//  UPDATE EVENT  
 
 export const updateCalendarEvent = async (eventId, data) => {
   const calendar = getCalendarClient({

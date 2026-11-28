@@ -6,11 +6,6 @@ import { getDashboardAnalytics } from "./dashboardController.js";
 
 const router = express.Router();
 
-router.get(
-  "/summary-schedule-analytics",
-  protect,
-  allAccess,
-  getDashboardAnalytics
-);
+router.get("/summary-schedule-analytics", protect, allAccess, getDashboardAnalytics);
 
 export default router;

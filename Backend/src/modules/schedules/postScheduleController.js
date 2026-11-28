@@ -25,7 +25,6 @@ const postSchedule = async (req, res) => {
       Reschedule,
     } = req.body;
 
-    /* ================= VALIDATION ================= */
 
     if (
       !jobId ||
@@ -77,13 +76,11 @@ const postSchedule = async (req, res) => {
       });
     }
 
-    /* ================= NORMALIZATION ================= */
 
     const normalizedPosition = String(Position).trim();
     const normalizedDate = String(Date).trim();
     const normalizedTime = String(Time).trim();
 
-    /* ================= DUPLICATE CHECK ================= */
 
     const existingSchedule = await candidateDetails.findOne({
       jobId,
@@ -100,7 +97,6 @@ const postSchedule = async (req, res) => {
       });
     }
 
-    /* ================= CREATE ================= */
 
     const newSchedule = await candidateDetails.create({
       jobId,
@@ -116,7 +112,6 @@ const postSchedule = async (req, res) => {
       Reschedule,
     });
 
-    /* ================= RESPONSE ================= */
 
     res.status(201).json({
       success: true,

@@ -7,9 +7,6 @@ import {
 } from "../../hooks/settings/useNotification";
 import { useToast } from "../../utils/ToastContext";
 
-/**
- * Clean SVG Icon helper for notification channels
- */
 const Icon = ({ name, className = "h-5 w-5" }) => {
   const common = {
     className,
@@ -59,9 +56,9 @@ const Icon = ({ name, className = "h-5 w-5" }) => {
   return <svg {...common}>{paths[name] || paths.bell}</svg>;
 };
 
-/**
- * Reusable toggle switch for enabling/disabling notifications
- */
+
+  // Reusable toggle switch for enabling/disabling notifications
+ 
 const ToggleSwitch = ({ checked, onChange, label }) => (
   <label className="inline-flex cursor-pointer items-center" aria-label={label}>
     <input
@@ -86,9 +83,9 @@ const ToggleSwitch = ({ checked, onChange, label }) => (
   </label>
 );
 
-/**
- * SettingCard for individual notification channels (Email, Calendar)
- */
+
+//  SettingCard for individual notification channels (Email, Calendar)
+ 
 const SettingCard = ({
   icon,
   iconTone,
@@ -128,9 +125,7 @@ const SettingCard = ({
   </div>
 );
 
-/**
- * Dropdown selector for interview reminder timing
- */
+  // Dropdown selector for interview reminder timing
 const ReminderSelect = ({ label, value, onChange, options, hint }) => (
   <div className="rounded-2xl border border-slate-200 bg-white p-4 transition-colors duration-200 hover:border-indigo-200 sm:p-5">
     <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
@@ -154,16 +149,7 @@ const ReminderSelect = ({ label, value, onChange, options, hint }) => (
   </div>
 );
 
-/**
- * NotificationsPage (Route: /notification)
- * 
- * Main page controller for user Notification Preferences.
- * Responsibilities:
- * 1. Fetches user notification configuration from backend.
- * 2. Manages email and interview alert toggles.
- * 3. Manages first and second reminder intervals.
- * 4. Saves or updates notification preferences.
- */
+
 const NotificationsPage = () => {
   const userId = localStorage.getItem("userId") || "No user found!";
   const { showToast } = useToast();

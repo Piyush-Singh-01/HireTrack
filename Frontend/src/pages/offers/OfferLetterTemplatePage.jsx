@@ -6,17 +6,7 @@ import { useGetProfile } from "../../hooks/settings/useGetProfile";
 import { useViewDetails } from "../../hooks/useViewDetails";
 import { useToast } from "../../utils/ToastContext";
 
-/**
- * OfferLetterTemplatePage Controller
- * Manages job position default offer letter template configuration (/offerlettertemplate).
- * Manages:
- * - Data fetching for saved templates, profile info, and position details
- * - Form state for template inputs (company, salutation, terms, compensation, notes, color theme)
- * - File state for template logo, signature, and agreement PDF
- * - Saving template mutation (useSaveOfferLetterTemplate) with toast notifications
- * - Joining instructions verification & modal trigger
- * - Return navigation
- */
+
 const OfferLetterTemplatePage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();

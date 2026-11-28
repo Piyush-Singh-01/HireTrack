@@ -20,7 +20,7 @@ const deleteNotification = async (req, res) => {
       });
     }
 
-    /* ✅ TENANT SAFE DELETE */
+    /*  TENANT SAFE DELETE */
     const deleted = await notificationSettings.findOneAndDelete({
       userId,
       companyCode,

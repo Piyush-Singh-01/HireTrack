@@ -175,12 +175,12 @@ export function useViewApplicants() {
     },
   });
 
-  /*=====================get all schedule====================*/
+  // get all schedule
   const allSchedulesApiCall = useQueries({
     queries: [
       {
         queryKey: ["all-schedules", userId],
-        enabled: !!userId, // 🔴 important
+        enabled: !!userId, //  important
         queryFn: async () => {
           const res = await axiosInstance.get(ApiRoutes.SCHEDULE.GET(userId));
 
@@ -549,7 +549,7 @@ export function useViewApplicants() {
       meetingMode,
       sendNotification = true,
     }) => {
-      // ✅ AUTO GET FROM localStorage IF NOT PASSED
+      //  AUTO GET FROM localStorage IF NOT PASSED
       if (!recruiterName) {
         try {
           const user = JSON.parse(localStorage.getItem("user"));
@@ -564,7 +564,7 @@ export function useViewApplicants() {
         ApiRoutes.POSITION.SCHEDULEGD(jobId),
         {
           candidateIds,
-          recruiterName, // ✅ guaranteed now
+          recruiterName, // guaranteed now
           interviewDate,
           interviewTime,
           durationMinutes,

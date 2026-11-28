@@ -12,16 +12,7 @@ import {
   Info,
 } from "lucide-react";
 
-/**
- * PrivacySecurityPage (Route: /privacy)
- * 
- * Main page controller for Privacy & Account Security.
- * Responsibilities:
- * 1. Manages current, new, and confirm password state.
- * 2. Validates fields and triggers password update via useChangePassword.
- * 3. Handles discard confirmation dialog via DiscardPass modal.
- * 4. Logs user out upon successful password reset.
- */
+
 const PrivacySecurityPage = () => {
   const { showToast } = useToast();
   const navigate = useNavigate();

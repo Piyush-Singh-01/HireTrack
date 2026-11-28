@@ -32,7 +32,7 @@ const getScheduleByStatus = async (req, res) => {
     }
 
     const pipeline = [
-      /* 1️⃣ Tenant-safe schedule filter */
+      /* 1️. Tenant-safe schedule filter */
       {
         $match: {
           Status: status,
@@ -40,7 +40,7 @@ const getScheduleByStatus = async (req, res) => {
         },
       },
 
-      /* 2️⃣ Join job */
+      /* 2️. Join job */
       {
         $lookup: {
           from: "jobs",
@@ -51,7 +51,7 @@ const getScheduleByStatus = async (req, res) => {
       },
       { $unwind: "$job" },
 
-      /* 3️⃣ Hiring manager filter */
+      /* 3️. Hiring manager filter */
       {
         $match: {
           "job.hiringManager.userId": userId, // ✅ STRING comparison (correct)
@@ -59,7 +59,7 @@ const getScheduleByStatus = async (req, res) => {
         },
       },
 
-      /* 4️⃣ Sort */
+      /* 4️. Sort */
       {
         $sort: { createdAt: -1 },
       },

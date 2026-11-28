@@ -6,13 +6,7 @@ import { useToast } from "../../utils/ToastContext";
 import ResetPasswordForm from "../../component/login/ResetPasswordForm";
 import { Sparkles } from "lucide-react";
 
-/**
- * ResetPasswordFormPage Component (Route: "/resetPasswordForm")
- *
- * Page Controller for Reset Password Form:
- * - Coordinates token extraction and new password submission
- * - Matches executive UI/UX design language of Login, Signup, and Forgot Password views
- */
+
 const ResetPasswordFormPage = () => {
   const { token } = useParams();
   const location = useLocation();

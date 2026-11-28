@@ -1,16 +1,12 @@
 import mongoose from "mongoose";
 import Job from "./job.model.js";
 
-/**
- * Delete Draft
- * DELETE /api/jobs/deleteDraft/:id
- */
 const deleteDraft = async (req, res) => {
   try {
     const { id } = req.params;
     const companyCode = req.user?.companyCode;
 
-    // 1️⃣ Validate ObjectId
+    // 1️. Validate ObjectId
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -18,7 +14,7 @@ const deleteDraft = async (req, res) => {
       });
     }
 
-    // 2️⃣ Ensure companyCode exists
+    // 2️. Ensure companyCode exists
     if (!companyCode) {
       return res.status(401).json({
         success: false,
@@ -26,7 +22,7 @@ const deleteDraft = async (req, res) => {
       });
     }
 
-    // 3️⃣ Find & delete draft with tenant isolation
+    // 3️. Find & delete draft with tenant isolation
     const draft = await Job.findOneAndDelete({
       _id: id,
       isDraft: true,

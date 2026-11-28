@@ -2,11 +2,6 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Schedule_Feedback_Get from "../../component/schedule/Schedule_Feedback_Get";
 
-/**
- * ScheduleFeedbackGetPage Controller
- * Route: /schedule_Feedback_Get
- * Manages viewing previously submitted interview evaluation scores and decision records.
- */
 const ScheduleFeedbackGetPage = (props) => {
   const navigate = useNavigate();
 

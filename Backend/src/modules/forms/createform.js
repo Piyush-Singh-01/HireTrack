@@ -14,9 +14,7 @@ const createForm = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Validate required fields
-    // -------------------------
     if (!jobId || !Array.isArray(fields) || fields.length === 0) {
       return res.status(400).json({
         success: false,
@@ -31,9 +29,7 @@ const createForm = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Check job exists and belongs to tenant
-    // -------------------------
     const jobExists = await Job.findOne({ _id: jobId, companyCode });
     if (!jobExists) {
       return res.status(404).json({
@@ -42,9 +38,7 @@ const createForm = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Prevent multiple active forms per job
-    // -------------------------
     const existingForm = await Form.findOne({ jobId, isActive: true, companyCode });
     if (existingForm) {
       return res.status(200).json({
@@ -54,9 +48,7 @@ const createForm = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Create form
-    // -------------------------
     const form = await Form.create({
       jobId,
       title: title || "Untitled Form",

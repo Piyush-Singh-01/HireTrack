@@ -9,7 +9,7 @@ import { allAccess } from "../../common/middleware/role.js";
 
 const router = express.Router();
 
-/* ================= AUTH ================= */
+//  AUTH 
 
 router.get("/google/auth", (req, res) => {
   const url = getAuthUrl();
@@ -33,7 +33,7 @@ router.get("/google/callback", async (req, res) => {
   }
 });
 
-/* ================= CRUD ROUTES ================= */
+// CRUD ROUTES  
 
 router.get("/google/calendar/event/:eventId", protect, allAccess, getCalendarEvents);
 router.get("/google/calendar/:userId", protect, allAccess, getCalendarEvents);

@@ -2,11 +2,9 @@ import User from "../users/user.model.js";
 import crypto from "crypto";
 import { sendEmail } from "../../common/utils/emailService.js";
 
-// ================= ENABLE 2FA =================
 export const enable2FA = async (req, res) => {
   try {
-    const companyCode = req.user?.companyCode;   // ✅ ADD THIS
-
+    const companyCode = req.user?.companyCode;  
     if (!companyCode) {
       return res.status(401).json({ message: "Company context missing" });
     }
@@ -18,7 +16,7 @@ export const enable2FA = async (req, res) => {
 
     const user = await User.findOne({
       businessEmail: email.toLowerCase(),
-      companyCode,                               // ✅ ADD THIS
+      companyCode,
     });
 
     if (!user)
@@ -53,10 +51,9 @@ export const enable2FA = async (req, res) => {
   }
 };
 
-// ================= VERIFY 2FA =================
 export const verify2FA = async (req, res) => {
   try {
-    const companyCode = req.user?.companyCode;   // ✅ ADD THIS
+    const companyCode = req.user?.companyCode;   
 
     if (!companyCode) {
       return res.status(401).json({ message: "Company context missing" });
@@ -66,7 +63,7 @@ export const verify2FA = async (req, res) => {
 
     const user = await User.findOne({
       businessEmail: email.toLowerCase(),
-      companyCode,                               // ✅ ADD THIS
+      companyCode,                              
     });
 
     if (!user)
@@ -94,10 +91,9 @@ export const verify2FA = async (req, res) => {
   }
 };
 
-// ================= DISABLE 2FA =================
 export const disable2FA = async (req, res) => {
   try {
-    const companyCode = req.user?.companyCode;   // ✅ ADD THIS
+    const companyCode = req.user?.companyCode;   
 
     if (!companyCode) {
       return res.status(401).json({ message: "Company context missing" });
@@ -107,7 +103,7 @@ export const disable2FA = async (req, res) => {
 
     const user = await User.findOne({
       businessEmail: email.toLowerCase(),
-      companyCode,                               // ✅ ADD THIS
+      companyCode,                              
     });
 
     if (!user)

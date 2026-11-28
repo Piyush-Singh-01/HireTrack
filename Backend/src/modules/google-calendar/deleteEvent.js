@@ -14,7 +14,7 @@ const deleteCalendarEvent = async (req, res) => {
       });
     }
 
-    // 🔹 Get user
+    // Get user
     const user = await User.findOne({
       _id: userId,
       companyCode,
@@ -27,10 +27,10 @@ const deleteCalendarEvent = async (req, res) => {
       });
     }
 
-    // 🔹 Get calendar client (auto refresh handled)
+    //  Get calendar client (auto refresh handled)
     const calendar = await getCalendarClient(user);
 
-    // 🔥 Delete event
+    //  Delete event
     await calendar.events.delete({
       calendarId: "primary",
       eventId,

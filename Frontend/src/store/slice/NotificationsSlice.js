@@ -11,7 +11,7 @@ const notificationsSlice = createSlice({
   name: "notifications",
   initialState,
   reducers: {
-    // ---------------- Setters ----------------
+    // Setters 
     setApplicants: (state, action) => {
       state.applicants = action.payload;
     },
@@ -22,7 +22,7 @@ const notificationsSlice = createSlice({
       state.reminders = action.payload;
     },
 
-    // ---------------- Applicant Actions ----------------
+    //  Applicant Actions 
     markApplicantSeen: (state, action) => {
       state.applicants = state.applicants.map((applicant) =>
         applicant.applicantId === action.payload
@@ -36,7 +36,7 @@ const notificationsSlice = createSlice({
       );
     },
 
-    // ---------------- Favourite Actions ----------------
+    //  Favourite Actions 
     addFavourite: (state, action) => {
       state.favourites.push(action.payload);
     },
@@ -51,7 +51,7 @@ const notificationsSlice = createSlice({
       );
     },
 
-    // ---------------- Reminder Actions ----------------
+    //  Reminder Actions 
     addReminder: (state, action) => {
       state.reminders.push(action.payload);
     },

@@ -11,8 +11,6 @@ import getApplicationResume from "./getApplicationResume.js";
 
 const router = express.Router();
 
-
-
 //  Application Handling
 router.post("/",createApplication);       
 router.delete("/:id",protect, allAccess, deleteApplication);

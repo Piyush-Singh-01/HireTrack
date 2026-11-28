@@ -1,8 +1,5 @@
 import Application from '../applications/applicantSchema.js';
 
-/**
- * Get All Interviews Controller (tenant-safe)
- */
 const getAllInterviews = async (req, res) => {
   try {
     const companyCode = req.user?.companyCode;
@@ -23,7 +20,7 @@ const getAllInterviews = async (req, res) => {
     } = req.query;
 
     // Build query filter
-    const filter = { companyCode }; // ✅ Add companyCode filter
+    const filter = { companyCode };
     
     if (status) {
       filter['interviewDetails.interviewStatus'] = status;

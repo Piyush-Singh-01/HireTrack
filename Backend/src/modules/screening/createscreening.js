@@ -15,7 +15,7 @@ const createScreening = async (req, res) => {
 
     const { jobId, screen, ratingThresholds } = req.body;
 
-    /* ===== VALIDATION ===== */
+    /*  VALIDATION  */
 
     if (!jobId || !Array.isArray(screen) || screen.length === 0) {
       return res.status(400).json({
@@ -31,7 +31,7 @@ const createScreening = async (req, res) => {
       });
     }
 
-    /* ===== TENANT SAFE JOB LOOKUP ===== */
+    /*  TENANT SAFE JOB LOOKUP  */
 
     const job = await Job.findOne({
       _id: jobId,
@@ -45,7 +45,7 @@ const createScreening = async (req, res) => {
       });
     }
 
-    /* ===== PREVENT DUPLICATE SCREENING ===== */
+    /*  PREVENT DUPLICATE SCREENING  */
 
     const existingScreening = await Screening.findOne({
       jobId,
@@ -73,16 +73,16 @@ const createScreening = async (req, res) => {
       });
     }
 
-    /* ===== CREATE SCREENING ===== */
+    /*  CREATE SCREENING  */
 
     const screening = await Screening.create({
       jobId,
-      companyCode,               // ✅ tenant isolation
+      companyCode,               
       screen,
       ratingThresholds: ratingThresholds || undefined,
     });
 
-    /* ===== SAFE JOB UPDATE ===== */
+    /*  SAFE JOB UPDATE  */
 
     await Job.updateOne(
       { _id: jobId, companyCode },

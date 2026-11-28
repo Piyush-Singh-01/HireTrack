@@ -21,7 +21,7 @@ const getNotification = async (req, res) => {
       });
     }
 
-    /* ✅ TENANT SAFE QUERY */
+    /* TENANT SAFE QUERY */
     const settings = await notificationSettings.findOne({
       userId,
       companyCode,

@@ -11,12 +11,12 @@ const deactivateAccount = async (req, res) => {
     const role = req.user.role || req.user.Role;
     const companyCode = req.user.companyCode;
 
-    // ✅ Role check
+    //  Role check
     if (!["SuperAdmin"].includes(req.user.role)) {
       return res.status(403).json({ success: false, message: "Access denied" });
     }
 
-    // ✅ Find user under tenant
+    // Find user under tenant
     const user = await userModel.findOne({
       businessEmail,
       companyCode,
@@ -26,7 +26,7 @@ const deactivateAccount = async (req, res) => {
       return res.status(404).json({ success: false, message: "User not found" });
     }
 
-    // ✅ Deactivate
+    //  Deactivate
     user.isDeactivated = true;
     await user.save();
 

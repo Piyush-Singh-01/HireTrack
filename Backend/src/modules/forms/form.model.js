@@ -1,12 +1,9 @@
 import mongoose from "mongoose";
 
-/**
- * Field definition for dynamic application forms
- * Stable key: fieldId (NEVER change once live)
- */
+
 const FormFieldSchema = new mongoose.Schema(
   {
-    /* ---------------- CORE IDENTITY ---------------- */
+    //  CORE IDENTITY  
     fieldId: {
       type: String,
       required: true,
@@ -19,7 +16,7 @@ const FormFieldSchema = new mongoose.Schema(
       trim: true,
     },
 
-    /* ---------------- INPUT TYPE ---------------- */
+    //  INPUT TYPE 
     type: {
       type: String,
       required: true,
@@ -37,7 +34,7 @@ const FormFieldSchema = new mongoose.Schema(
       ],
     },
 
-    /* ---------------- UI BEHAVIOR ---------------- */
+    //  UI BEHAVIOR 
     required: {
       type: Boolean,
       default: false,
@@ -57,16 +54,15 @@ const FormFieldSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
     },
 
-    /**
-     * UI / UX metadata (frontend use only)
-     */
+      // UI / UX metadata (frontend use only)
+
     meta: {
       type: mongoose.Schema.Types.Mixed,
       default: {
         hidden: false,
         rows: 3,
 
-        /* ---------- SCREENING CONFIG ---------- */
+        //  SCREENING CONFIG  
         isScreening: false,        // is this a screening question?
         autoEvaluate: false,      // system evaluates answer
         score: 0,                 // marks for this question
@@ -75,13 +71,7 @@ const FormFieldSchema = new mongoose.Schema(
       },
     },
 
-    /**
-     * Validation rules (runtime checked)
-     * Examples:
-     * { min: 2, max: 50 }
-     * { regex: "^[0-9]{10}$" }
-     * { allowedValues: ["A","B","C"] }
-     */
+
     validation: {
       type: mongoose.Schema.Types.Mixed,
       default: {},
@@ -90,20 +80,16 @@ const FormFieldSchema = new mongoose.Schema(
   { _id: false }
 );
 
-/**
- * Complete Form Model
- * Links to Job and contains dynamic fields including screening questions
- */
 const FormSchema = new mongoose.Schema(
   {
-    /* ---------------- JOB LINKAGE ---------------- */
+    //  JOB LINKAGE  
     jobId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Job",
       required: true,
       index: true,
     },
-    /* ---------------- TENANT AWARE ---------------- */
+    //  TENANT AWARE 
     companyCode: {
       type: String,
       required: true,
@@ -111,7 +97,7 @@ const FormSchema = new mongoose.Schema(
       trim: true,
     },
 
-    /* ---------------- FORM METADATA ---------------- */
+    //  FORM METADATA 
     title: {
       type: String,
       required: true,
@@ -135,7 +121,7 @@ const FormSchema = new mongoose.Schema(
     },
 
 
-    /* ---------------- DYNAMIC FIELDS ---------------- */
+    //  DYNAMIC FIELDS  
     fields: {
       type: [FormFieldSchema],
       required: true,
@@ -147,7 +133,7 @@ const FormSchema = new mongoose.Schema(
       },
     },
 
-    /* ---------------- STATUS & VERSION ---------------- */
+    //  STATUS & VERSION  
     isActive: {
       type: Boolean,
       default: true,
@@ -161,9 +147,9 @@ const FormSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-/* ---------------- INDEXES ---------------- */
+//  INDEXES 
 
-/* ---------------- VIRTUAL PROPERTIES ---------------- */
+//  VIRTUAL PROPERTIES 
 FormSchema.virtual("totalFields").get(function () {
   return this.fields.length;
 });
@@ -178,7 +164,7 @@ FormSchema.virtual("maxScreeningScore").get(function () {
     .reduce((sum, f) => sum + (Number(f.meta?.score) || 0), 0);
 });
 
-/* ---------------- ENABLE VIRTUALS IN JSON ---------------- */
+//  ENABLE VIRTUALS IN JSON 
 FormSchema.set("toJSON", { virtuals: true });
 FormSchema.set("toObject", { virtuals: true });
 

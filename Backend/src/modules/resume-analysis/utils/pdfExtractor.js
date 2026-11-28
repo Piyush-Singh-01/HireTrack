@@ -11,13 +11,6 @@ if (typeof global.DOMMatrix === 'undefined') {
 
 const { PDFParse } = require("pdf-parse");
 
-/**
- * Extracts plain text from a PDF file buffer.
- * Cleans up the text by removing duplicate/redundant whitespace and newlines.
- * 
- * @param {Buffer} pdfBuffer - The raw binary buffer of the PDF file.
- * @returns {Promise<string>} The cleaned plain text content.
- */
 export const extractTextFromPdf = async (pdfBuffer) => {
   if (!Buffer.isBuffer(pdfBuffer)) {
     throw new Error("Invalid input: Expected a Buffer containing PDF data.");

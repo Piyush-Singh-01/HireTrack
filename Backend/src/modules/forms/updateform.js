@@ -7,9 +7,7 @@ const updateForm = async (req, res) => {
     const updateData = { ...req.body };
     const companyCode = req.user.companyCode; // tenant isolation
 
-    // -------------------------
     // Validate formId
-    // -------------------------
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -22,9 +20,7 @@ const updateForm = async (req, res) => {
     delete updateData.jobId;
     delete updateData.companyCode;
 
-    // -------------------------
     // Find & update form
-    // -------------------------
     const updatedForm = await Form.findOneAndUpdate(
       { _id: id, companyCode },
       updateData,

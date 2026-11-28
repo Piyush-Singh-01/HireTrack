@@ -15,7 +15,7 @@ const getallInterview = async (req, res) => {
     const { type, status, position } = req.query;
     const { userId } = req.params;
 
-    // ✅ ALWAYS VALIDATE
+    // ALWAYS VALIDATE
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       return res.status(400).json({
         success: false,
@@ -25,7 +25,7 @@ const getallInterview = async (req, res) => {
 
     const pipeline = [];
 
-    /* ================= LOOKUP JOB ================= */
+    //  LOOKUP JOB 
     pipeline.push({
       $lookup: {
         from: "jobs",
@@ -37,16 +37,16 @@ const getallInterview = async (req, res) => {
 
     pipeline.push({ $unwind: "$job" });
 
-    /* ================= HIRING MANAGER FILTER ================= */
+    //  HIRING MANAGER FILTER 
     pipeline.push({
       $match: {
-        "job.hiringManager.userId": userId, // ✅ STRING compare
-        "job.companyCode": companyCode,      // ✅ TENANT SAFETY
-        companyCode,                         // ✅ schedule tenant safety
+        "job.hiringManager.userId": userId, // STRING compare
+        "job.companyCode": companyCode,      // TENANT SAFETY
+        companyCode,                         // schedule tenant safety
       },
     });
 
-    /* ================= DATE FILTER ================= */
+    //  DATE FILTER 
     if (type) {
       const now = new Date();
       let targetDate = new Date();
@@ -68,12 +68,12 @@ const getallInterview = async (req, res) => {
 
       pipeline.push({
         $match: {
-          interviewDate: dateStr, // ✅ exact match safest for string dates
+          interviewDate: dateStr, // exact match safest for string dates
         },
       });
     }
 
-    /* ================= STATUS FILTER ================= */
+    //  STATUS FILTER 
     if (status && status !== "All Status") {
       const statusMap = {
         Completed: "Completed",
@@ -92,7 +92,7 @@ const getallInterview = async (req, res) => {
       });
     }
 
-    /* ================= POSITION FILTER ================= */
+    //  POSITION FILTER 
     if (position && position !== "All Position") {
       pipeline.push({
         $match: {
@@ -101,7 +101,7 @@ const getallInterview = async (req, res) => {
       });
     }
 
-    /* ================= SORT ================= */
+    //  SORT 
     pipeline.push({
       $sort: {
         interviewDate: 1,
@@ -111,7 +111,7 @@ const getallInterview = async (req, res) => {
 
     const schedules = await InterviewSchedule.aggregate(pipeline);
 
-    /* ================= FRONTEND TRANSFORM ================= */
+    // FRONTEND TRANSFORM 
     const transformedData = schedules.map((schedule) => {
       const uiStatusMap = {
         Scheduled: "Upcoming",

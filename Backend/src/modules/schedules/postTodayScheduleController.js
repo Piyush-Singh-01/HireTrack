@@ -28,7 +28,6 @@ const getTodaySchedules = async (req, res) => {
   try {
     const companyCode = req.user?.companyCode;
 
-    /* ===== COMPANY CONTEXT CHECK ===== */
     if (!companyCode) {
       return res.status(401).json({
         success: false,
@@ -36,16 +35,14 @@ const getTodaySchedules = async (req, res) => {
       });
     }
 
-    /* ===== TODAY RANGE ===== */
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
 
     const todayEnd = new Date();
     todayEnd.setHours(23, 59, 59, 999);
 
-    /* ===== TENANT SAFE QUERY ===== */
     const schedules = await candidateDetails.find({
-      companyCode, // ✅ CRITICAL TENANT FILTER
+      companyCode,
       Date: { $gte: todayStart, $lte: todayEnd },
     });
 

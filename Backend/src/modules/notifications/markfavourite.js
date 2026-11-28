@@ -20,7 +20,7 @@ const toggleFavourite = async (req, res) => {
       });
     }
 
-    // 🔹 Step 1: Find existing notification
+    //  Step 1: Find existing notification
     const notification = await notifications.findOne({
       _id: id,
       companyCode,
@@ -33,7 +33,7 @@ const toggleFavourite = async (req, res) => {
       });
     }
 
-    // 🔹 Step 2: Toggle value
+    // Step 2: Toggle value
     notification.isFavourite = !notification.isFavourite;
 
     await notification.save();

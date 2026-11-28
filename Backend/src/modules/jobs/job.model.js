@@ -116,10 +116,7 @@ const jobSchema = new mongoose.Schema(
 // Compound indexes
 // jobSchema.pre("save", function (next) {
 jobSchema.pre("save", function (options) {
-  // Generate slug if applicationSlug is missing OR if we want to ensure it's always in the correct format
-  // For now, we'll focus on ensuring it's generated when missing or when we want to enforce the format.
-  // The user specifically mentioned Drafts (saveDraft, updateDraft, publishDraft) were missing companyCode.
-  
+
   const needsSlug = !this.applicationSlug || !this.applicationSlug.endsWith(`-${this.companyCode?.toLowerCase()}`);
 
   if (needsSlug && !this.isDraft) {

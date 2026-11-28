@@ -22,7 +22,7 @@ const updateCalendarEvent = async (req, res) => {
       });
     }
 
-    // 🔹 Get user
+    //  Get user
     const user = await User.findOne({
       _id: userId,
       companyCode,
@@ -35,10 +35,10 @@ const updateCalendarEvent = async (req, res) => {
       });
     }
 
-    // 🔹 Get calendar client
+    // Get calendar client
     const calendar = await getCalendarClient(user);
 
-    // 🔥 Update event
+    //  Update event
     const response = await calendar.events.update({
       calendarId: "primary",
       eventId,

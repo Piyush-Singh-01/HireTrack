@@ -1,16 +1,13 @@
 import mongoose from "mongoose";
 import Job from "./job.model.js";
 
-/**
- * Update Draft (SaaS multi-tenant)
- * PUT /api/jobs/updateDraft/:id
- */
+
 const updateDraft = async (req, res) => {
   try {
     const { id } = req.params;
     const companyCode = req.user.companyCode; // tenant isolation
 
-    // 1️⃣ Validate ObjectId
+    // 1️. Validate ObjectId
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -18,7 +15,7 @@ const updateDraft = async (req, res) => {
       });
     }
 
-    // 2️⃣ Allowed draft fields
+    // 2️. Allowed draft fields
     const allowedFields = [
       "jobTitle",
       "jobRole",
@@ -64,7 +61,7 @@ const updateDraft = async (req, res) => {
     updateData.draftSavedAt = new Date();
     updateData.publishedAt = null;
 
-    // 3️⃣ Tenant-safe update
+    // 3️. Tenant-safe update
     const draft = await Job.findOne({ _id: id, isDraft: true, companyCode });
 
     if (!draft) {

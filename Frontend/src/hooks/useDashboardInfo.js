@@ -4,11 +4,7 @@ import ApiRoutes from "../utils/ApiRoutes";
 import { useMemo } from "react";
 import { normalizeScheduleRecord } from "./useNormalizedSchedules";
 
-/**
- * Consolidated Dashboard Hook
- * Fetches all analytics in a single request to improve performance and consistency.
- * Resolves 404 errors from legacy individual endpoints.
- */
+
 export const useDashboardInfo = (position, filterType = "today") => {
   const userId = localStorage.getItem("userId");
 
@@ -26,10 +22,7 @@ export const useDashboardInfo = (position, filterType = "today") => {
 
   const data = summaryQuery.data;
 
-  // ==========================================
   // COMPATIBILITY LAYER FOR Dashboard.jsx
-  // ==========================================
-
   const upcomingInterviewsQuery = {
     ...summaryQuery,
     data: { 

@@ -2,19 +2,13 @@ import mongoose from "mongoose";
 import Job from "./job.model.js";
 import Form from "../forms/form.model.js";
 
-/**
- * Publish Draft
- * POST /api/jobs/publishDraft/:id
- */
 const publishDraft = async (req, res) => {
   try {
     const { id } = req.params;
     const additionalData = req.body || {};
     const companyCode = req.user.companyCode;
 
-    // -------------------------
     // Validate ObjectId
-    // -------------------------
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -22,9 +16,7 @@ const publishDraft = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Find tenant-safe draft
-    // -------------------------
     const draft = await Job.findOne({ _id: id, isDraft: true, companyCode });
 
     if (!draft) {
@@ -34,9 +26,7 @@ const publishDraft = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Merge allowed fields only
-    // -------------------------
     const allowedUpdates = [
       "jobTitle",
       "jobRole",
@@ -69,9 +59,7 @@ const publishDraft = async (req, res) => {
       }
     });
 
-    // -------------------------
     // Validate required fields
-    // -------------------------
     const requiredFields = [
       "jobTitle",
       "jobRole",
@@ -100,9 +88,7 @@ const publishDraft = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Validate dynamic form
-    // -------------------------
     if (!draft.formId) {
       return res.status(400).json({
         success: false,
@@ -123,9 +109,7 @@ const publishDraft = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Publish job
-    // -------------------------
     draft.isDraft = false;
     draft.draftSavedAt = null;
     draft.publishedAt = new Date();

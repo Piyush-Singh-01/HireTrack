@@ -3,17 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import CreateApplicationPage2Component from "../../component/jobPost/Application/CreateApplicationPage2";
 import { useApplicationModules } from "../../utils/AppModulesContext";
 
-/**
- * CreateApplicationPage2
- * Page Controller for Step 2 of Application Form Builder (Experience, Skills, Attachments).
- * Manages:
- * - Application modules context sync (formData, selectedModules)
- * - State for dynamic experience entries (add, remove, edit)
- * - State for skill chips (add, remove)
- * - State for attachments (add, remove)
- * - State for custom questions editing and deletion modal
- * - Navigation to add inputs (/screeningPerModule), back navigation, and next step progression
- */
+
 const CreateApplicationPage2 = (props) => {
   const navigate = useNavigate();
   const location = useLocation();

@@ -3,7 +3,7 @@ import { axiosInstance } from "../utils/AxiosInstance";
 import ApiRoutes from "../utils/ApiRoutes";
 
 export const UseNotificationSettings = (userId) => {
-  // ================= GET =================
+  //  GET 
   const getQuery = useQuery({
     queryKey: ["notifications-settings", userId],
     queryFn: async () => {
@@ -22,7 +22,7 @@ export const UseNotificationSettings = (userId) => {
     enabled: !!userId,
   });
 
-  // ================= CREATE =================
+  //  CREATE 
   const createProfile = useMutation({
     mutationFn: async (data) => {
       const res = await axiosInstance.post(
@@ -36,7 +36,7 @@ export const UseNotificationSettings = (userId) => {
     },
   });
 
-  // ================= UPDATE =================
+  //  UPDATE 
   const updateProfile = useMutation({
     mutationFn: async (data) => {
       const res = await axiosInstance.put(
@@ -50,7 +50,7 @@ export const UseNotificationSettings = (userId) => {
     },
   });
 
-  // ================= DELETE =================
+  //  DELETE 
   const deleteProfile = useMutation({
     mutationFn: async () => {
       const res = await axiosInstance.delete(

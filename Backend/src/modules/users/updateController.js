@@ -6,7 +6,7 @@ const updateUserAndRole = async (req, res) => {
     const { id } = req.params;
     const { Name, Position, ContactNumber, Email, Role, password } = req.body;
 
-    // ✅ Auth check
+    // Auth check
     if (!req.user) {
       return res.status(401).json({
         success: false,
@@ -17,7 +17,7 @@ const updateUserAndRole = async (req, res) => {
     const loggedInRole = req.user.Role;
     const companyCode = req.user.companyCode;
 
-    // ✅ Find user
+    //  Find user
     const user = await UserAndRole.findOne({ _id: id, companyCode });
     if (!user) {
       return res.status(404).json({
@@ -26,11 +26,11 @@ const updateUserAndRole = async (req, res) => {
       });
     }
 
-    // ✅ Normalize email
+    // Normalize email
     const normalizedEmail = Email?.trim().toLowerCase();
     const currentEmail = user.Email?.trim().toLowerCase();
 
-    // ✅ Role permission check
+    // Role permission check
     if (Role && Role !== user.Role) {
       const rolePermissions = {
         SuperAdmin: ["Admin", "HR", "Interviewer"],
@@ -52,7 +52,7 @@ const updateUserAndRole = async (req, res) => {
       }
     }
 
-    // ✅ Email uniqueness
+    //  Email uniqueness
     if (normalizedEmail && normalizedEmail !== currentEmail) {
       const emailExists = await UserAndRole.findOne({
         Email: normalizedEmail,
@@ -68,7 +68,7 @@ const updateUserAndRole = async (req, res) => {
       }
     }
 
-    // ✅ Contact uniqueness
+    // Contact uniqueness
     if (ContactNumber && ContactNumber !== user.ContactNumber) {
       const contactExists = await UserAndRole.findOne({
         ContactNumber,
@@ -84,7 +84,7 @@ const updateUserAndRole = async (req, res) => {
       }
     }
 
-    // ✅ Update fields
+    // Update fields
     if (Name) user.Name = Name;
     if (Position) user.Position = Position;
     if (ContactNumber) user.ContactNumber = ContactNumber;
@@ -94,7 +94,7 @@ const updateUserAndRole = async (req, res) => {
       user.password = await bcrypt.hash(password, 10);
     }
 
-    // ✅ Save with duplicate safeguard
+    // Save with duplicate safeguard
     try {
       await user.save();
     } catch (err) {
@@ -108,7 +108,6 @@ const updateUserAndRole = async (req, res) => {
       throw err;
     }
 
-    // ✅ Response
     return res.status(200).json({
       success: true,
       message: "User updated successfully",

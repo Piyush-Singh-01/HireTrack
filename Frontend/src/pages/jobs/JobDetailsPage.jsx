@@ -7,11 +7,7 @@ import { IoArrowBack } from "react-icons/io5";
 import { RxCrossCircled } from "react-icons/rx";
 import { FaRegCheckCircle } from "react-icons/fa";
 
-/**
- * JobDetailsPage
- * Main page for viewing full job details, specifications, poster visuals,
- * copying public application link, and publishing the job post.
- */
+
 const JobDetailsPage = () => {
   const { jobId } = useParams();
   const navigate = useNavigate();

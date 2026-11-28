@@ -1,9 +1,6 @@
 import mongoose from "mongoose";
 import InterviewSchedule from "../interviews/interview.model.js";
 
-/**
- * GET /schedules
- */
 const getInterviewSchedules = async (req, res) => {
   try {
     const companyCode = req.user?.companyCode;
@@ -19,7 +16,6 @@ const getInterviewSchedules = async (req, res) => {
 
     const query = { companyCode };
 
-    /* ================= STATUS FILTER ================= */
 
     if (status && status !== "All Status") {
       const statusMap = {
@@ -39,7 +35,7 @@ const getInterviewSchedules = async (req, res) => {
       query.status = statusMap[status];
     }
 
-    /* ================= JOB FILTER ================= */
+    /*  JOB FILTER  */
 
     if (jobId) {
       if (!mongoose.Types.ObjectId.isValid(jobId)) {
@@ -52,7 +48,7 @@ const getInterviewSchedules = async (req, res) => {
       query.jobId = jobId;
     }
 
-    /* ================= DATE FILTER (STRING SAFE) ================= */
+    /*  DATE FILTER (STRING SAFE)  */
 
     if (fromDate || toDate) {
       query.interviewDate = {};
@@ -61,7 +57,7 @@ const getInterviewSchedules = async (req, res) => {
       if (toDate) query.interviewDate.$lte = toDate;
     }
 
-    /* ================= FETCH ================= */
+    /*  FETCH  */
 
     const schedules = await InterviewSchedule.find(query)
       .populate({
@@ -74,7 +70,7 @@ const getInterviewSchedules = async (req, res) => {
       .sort({ interviewDate: 1, interviewTime: 1 })
       .lean();
 
-    /* ================= POSITION FILTER (DB SAFE) ================= */
+    /*  POSITION FILTER (DB SAFE)  */
 
     let filtered = schedules;
 
@@ -86,7 +82,7 @@ const getInterviewSchedules = async (req, res) => {
       );
     }
 
-    /* ================= TRANSFORM ================= */
+    /*  TRANSFORM  */
 
     const data = filtered.map((s) => {
       const uiStatusMap = {

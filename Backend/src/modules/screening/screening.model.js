@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-// Import Application to ensure it's registered
 import Application from "../applications/applicantSchema.js";
 
 // Schema for individual screening question
@@ -66,7 +65,7 @@ screeningSchema.methods.validateAnswersAndRate = function (userAnswers) {
       scoredCount += 1;
 
       if (question.type === "checkbox" || question.type === "multipleChoice") {
-        // --- PARTIAL SCORING for multiple-choice ---
+        //  PARTIAL SCORING for multiple-choice 
         const expected = Array.isArray(question.correctAnswer)
           ? question.correctAnswer
           : [question.correctAnswer];

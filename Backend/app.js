@@ -38,16 +38,9 @@ app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(cookieParser());
 dns.setServers(["8.8.8.8"]);
-const rawAllowedOrigins = [
-  "https://hire-track-delta-three.vercel.app",
-  "http://localhost:5173",
-  process.env.FRONTEND_URL,
-  process.env.CLIENT_URL,
-];
+const rawAllowedOrigins = ["https://hire-track-delta-three.vercel.app", "http://localhost:5173"];
 
-const allowedOrigins = rawAllowedOrigins
-  .filter(Boolean)
-  .map((origin) => origin.replace(/\/+$/, ""));
+const allowedOrigins = rawAllowedOrigins.filter(Boolean).map((origin) => origin.replace(/\/+$/, ""));
 
 app.use(
   cors({

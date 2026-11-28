@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FiPlus } from "react-icons/fi";
 
-/**
- * CreateTaskPage
- * Assessment task creation page (/createtask).
- * Allows recruiters to configure aptitude questions, design, coding, or case study tasks.
- */
 const CreateTaskPage = () => {
   const steps = ["Aptitude", "Design", "Coding", "Case Study"];
   const [active, setActive] = useState(0);

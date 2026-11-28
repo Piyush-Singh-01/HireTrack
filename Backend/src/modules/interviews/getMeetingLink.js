@@ -1,9 +1,7 @@
 import InterviewSchedule from './interview.model.js';
 import Application from '../applications/applicantSchema.js';
 
-/**
- * Get Meeting Link Controller (tenant-safe)
- */
+
 const getMeetingLink = async (req, res) => {
   try {
     const companyCode = req.user?.companyCode;

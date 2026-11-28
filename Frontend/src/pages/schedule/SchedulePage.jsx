@@ -2,11 +2,6 @@ import React, { useEffect } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import Schedule from "../../component/schedule/Schedule";
 
-/**
- * SchedulePage Controller
- * Route: /schedule
- * Manages daily and historical interview schedules, status tabs, date switching, and modals.
- */
 const SchedulePage = (props) => {
   const location = useLocation();
   const [searchParams] = useSearchParams();

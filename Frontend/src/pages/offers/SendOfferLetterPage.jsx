@@ -7,19 +7,7 @@ import { useViewApplicants } from "../../hooks/useViewApplicants";
 import { useGetProfile } from "../../hooks/settings/useGetProfile";
 import { useToast } from "../../utils/ToastContext";
 
-/**
- * SendOfferLetterPage Controller
- * Direct/Batch Offer Letter Dispatch (/sendofferletter).
- * Manages:
- * - Data fetching: useGetOfferLetterTemplate, useViewDetails, useViewApplicants, useGetProfile
- * - Multi-candidate selection state & candidate names concatenation
- * - Form state for offer letter details (company, role, dates, terms, compensation, notes)
- * - File upload state (logo, signature, agreement PDF)
- * - Pre-flight validations
- * - Sequential/Batch sending loop with progress tracking (isSending, sentCount, totalCount)
- * - Success modal state management
- * - Navigation delegates
- */
+
 const SendOfferLetterPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();

@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const candidateDetailsSchema = new mongoose.Schema(
   {
-    // ---SINGLE CANDIDATE INTERVIEW -----
+    // SINGLE CANDIDATE INTERVIEW 
     candidateId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Application",
@@ -30,7 +30,7 @@ const candidateDetailsSchema = new mongoose.Schema(
       }
     },
 
-  //------GROUP INTERVIEW -----
+  // GROUP INTERVIEW 
     candidateIds: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: "Application",

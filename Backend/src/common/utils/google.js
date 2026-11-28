@@ -1,6 +1,6 @@
 import { google } from "googleapis";
 
-/* ================= CREATE OAUTH CLIENT ================= */
+//  CREATE OAUTH CLIENT 
 
 export const createGoogleOAuthClient = ({
   clientId,
@@ -29,7 +29,7 @@ export const createGoogleOAuthClient = ({
   return oauth2Client;
 };
 
-/* ================= AUTH URL ================= */
+//  AUTH URL  
 
 export const getAuthUrl = () => {
   const oauth2Client = createGoogleOAuthClient({
@@ -39,8 +39,8 @@ export const getAuthUrl = () => {
   });
 
   return oauth2Client.generateAuthUrl({
-    access_type: "offline", // 🔥 required for refresh_token
-    prompt: "consent",      // 🔥 ensures refresh_token every time
+    access_type: "offline", // required for refresh_token
+    prompt: "consent",      // ensures refresh_token every time
     scope: [
       "https://www.googleapis.com/auth/calendar",
       "https://www.googleapis.com/auth/calendar.events",
@@ -48,7 +48,7 @@ export const getAuthUrl = () => {
   });
 };
 
-/* ================= GET TOKENS ================= */
+//  GET TOKENS  
 
 export const getTokens = async (code) => {
   const oauth2Client = createGoogleOAuthClient({
@@ -62,7 +62,7 @@ export const getTokens = async (code) => {
   return tokens;
 };
 
-/* ================= REFRESH TOKEN HANDLER ================= */
+//  REFRESH TOKEN HANDLER 
 
 export const getValidAccessToken = async (userToken) => {
   const oauth2Client = createGoogleOAuthClient({
@@ -90,10 +90,7 @@ export const getValidAccessToken = async (userToken) => {
   };
 };
 
-/* ================= CALENDAR CLIENT ================= */
-
-
-
+//  CALENDAR CLIENT  
 export const getCalendarClient = async (user) => {
   const oauth2Client = new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
@@ -105,7 +102,7 @@ export const getCalendarClient = async (user) => {
     refresh_token: user.googleCalendar.refreshToken,
   });
 
-  // ✅ auto refresh
+  //  auto refresh
   oauth2Client.on("tokens", async (tokens) => {
     if (tokens.access_token) {
       user.googleCalendar.accessToken = tokens.access_token;

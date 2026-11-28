@@ -13,11 +13,11 @@ const verifyEmail = async (req, res) => {
       });
     }
 
-    // ✅ Decode token (only contains user ID)
+    //  Decode token (only contains user ID)
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const { id } = decoded; // remove companyCode
 
-    /* ================= Check in Users ================= */
+    //  Check in Users
     const user = await User.findById(id);
 
     if (user) {
@@ -38,7 +38,7 @@ const verifyEmail = async (req, res) => {
       });
     }
 
-    /* ================= Check in Employees ================= */
+    //  Check in Employees  
     const employee = await UserAndRole.findById(id);
 
     if (employee) {
@@ -60,7 +60,7 @@ const verifyEmail = async (req, res) => {
       });
     }
 
-    /* ================= NOT FOUND ================= */
+    //  NOT FOUND 
     return res.status(404).json({
       success: false,
       message: "User not found",

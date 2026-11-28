@@ -25,9 +25,7 @@ const getDraftJobs = async (
       order = "desc",
     } = req.query;
 
-    // =====================================
     // MODE 1 -> GET SINGLE DRAFT
-    // =====================================
     if (id) {
       if (
         !mongoose.Types.ObjectId.isValid(
@@ -68,9 +66,7 @@ const getDraftJobs = async (
       });
     }
 
-    // =====================================
     // MODE 2 -> GET ALL DRAFTS
-    // =====================================
 
     const currentPage =
       Math.max(

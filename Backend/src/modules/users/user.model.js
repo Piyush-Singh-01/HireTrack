@@ -2,9 +2,7 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
-    // -------------------------------
     // Basic User Info
-    // -------------------------------
     userName: { type: String, required: true },
     businessEmail: { type: String, required: true },
     organizationName: { type: String },
@@ -21,9 +19,7 @@ const userSchema = new mongoose.Schema(
     department: { type: String },
     noOfEmployees: { type: String },
 
-    // -------------------------------
     // Tenant Isolation
-    // -------------------------------
     companyCode: {
       type: String,
       required: true,
@@ -31,27 +27,21 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
 
-    // -------------------------------
     // Account Status
-    // -------------------------------
     isVerified: { type: Boolean, default: false },
     lastActivity: { type: Date, default: Date.now },
 
     profilePhoto: { type: String },
     companyLogo: { type: String },
 
-    // -------------------------------
     // Cloudinary (Optional)
-    // -------------------------------
     cloudinary: {
       cloudName: String,
       apiKey: String,
       apiSecret: String,
     },
 
-    // -------------------------------
     // Subscription
-    // -------------------------------
     subscription: {
       plan: {
         type: String,
@@ -65,9 +55,7 @@ const userSchema = new mongoose.Schema(
       trialUsed: { type: Boolean, default: false },
     },
 
-    // -------------------------------
     // Email Configuration
-    // -------------------------------
     emailConfig: {
       provider: {
         type: String,
@@ -82,9 +70,7 @@ const userSchema = new mongoose.Schema(
       smtpSecure: { type: Boolean, default: false },
     },
 
-    // -------------------------------
     // Google Calendar Integration
-    // -------------------------------
     googleCalendar: {
       isConnected: { type: Boolean, default: false },
 
@@ -110,17 +96,13 @@ const userSchema = new mongoose.Schema(
       lastSyncTime: { type: Date },
     },
 
-    // -------------------------------
     // 2FA
-    // -------------------------------
     is2FAEnabled: { type: Boolean, default: false },
     is2FAVerified: { type: Boolean, default: false },
     twoFACode: { type: String },
     twoFACodeExpiry: { type: Date },
 
-    // -------------------------------
     // Password Reset
-    // -------------------------------
     resetPasswordToken: { type: String },
     resetPasswordExpires: { type: Date },
   },

@@ -270,7 +270,6 @@ const DashboardPage = () => {
       const msg =
         err?.response?.data?.error ||
         err?.response?.data?.message ||
-        err?.message ||
         "Failed to schedule interview";
       showToast(`${msg}`, "error");
     }

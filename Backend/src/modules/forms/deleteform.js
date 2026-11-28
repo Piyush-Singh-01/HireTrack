@@ -6,9 +6,7 @@ const deleteForm = async (req, res) => {
     const { id } = req.params;
     const companyCode = req.user.companyCode; // tenant isolation
 
-    // -------------------------
     // Validate ObjectId
-    // -------------------------
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -16,9 +14,7 @@ const deleteForm = async (req, res) => {
       });
     }
 
-    // -------------------------
     // Soft-delete (deactivate) with tenant check
-    // -------------------------
     const deletedForm = await Form.findOneAndUpdate(
       { _id: id, companyCode },
       { isActive: false },

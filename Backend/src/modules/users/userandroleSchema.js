@@ -2,9 +2,7 @@ import mongoose from "mongoose";
 
 const userandroleSchema = new mongoose.Schema(
   {
-    // -------------------------------
-    // Existing Fields (UNCHANGED)
-    // -------------------------------
+
     Name: {
       type: String,
       required: true,
@@ -25,13 +23,11 @@ const userandroleSchema = new mongoose.Schema(
       required: true,
       lowercase: true,
       trim: true,
-      // ❌ removed unique:true (SaaS fix)
     },
 
     password: {
       type: String,
       required: true,
-      // select: false, // 🔒 hide password
     },
 
     companyCode: {
@@ -63,24 +59,20 @@ const userandroleSchema = new mongoose.Schema(
       default: false,
     },
 
-    // -------------------------------
-    // NEW FIELDS (SAFE ADDITIONS)
-    // -------------------------------
-
-    // 🔗 Link to Admin (important for SaaS ownership)
+    //  Link to Admin (important for SaaS ownership)
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
     },
 
-    // 🔐 Fine-grained access control
+    // Fine-grained access control
     permissions: [
       {
         type: String,
       },
     ],
 
-    // 📊 Activity tracking
+    // Activity tracking
     lastLogin: {
       type: Date,
     },
@@ -90,9 +82,7 @@ const userandroleSchema = new mongoose.Schema(
       default: Date.now,
     },
 
-    // -------------------------------
     // Google Calendar Integration
-    // -------------------------------
     googleCalendar: {
       isConnected: { type: Boolean, default: false },
 
@@ -121,7 +111,6 @@ const userandroleSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// ✅ Correct SaaS uniqueness (per company)
 
 const UserAndRole = mongoose.model("UserAndRole", userandroleSchema);
 export default UserAndRole;

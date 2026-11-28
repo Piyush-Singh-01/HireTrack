@@ -5,7 +5,7 @@ import { sendEmail } from "../../common/utils/emailService.js";
 
 const changePassword = async (req, res) => {
   try {
-    const companyCode = req.user?.companyCode;   // ✅ ADD THIS
+    const companyCode = req.user?.companyCode;   
 
     if (!companyCode) {
       return res.status(401).json({
@@ -21,10 +21,9 @@ const changePassword = async (req, res) => {
       return res.status(400).json({ message: "All fields are required" });
     }
 
-    // ✅ Find user (TENANT SAFE 🔥)
     let user = await User.findOne({
       businessEmail: email,
-      companyCode,                 // ✅ ADD THIS
+      companyCode,             
     });
 
     if (!user) {
@@ -38,23 +37,23 @@ const changePassword = async (req, res) => {
     if (!user)
       return res.status(404).json({ message: "User not found" });
 
-    // ✅ Check current password
+    // Check current password
     const isMatch = await bcrypt.compare(currentPassword, user.password);
     if (!isMatch)
       return res.status(400).json({ message: "Incorrect current password" });
 
-    // ✅ Hash new password
+    // Hash new password
     const hashedPassword = await bcrypt.hash(newPassword, 10);
 
-    // -------- USER MODEL UPDATE --------
+    // USER MODEL UPDATE 
     user.password = hashedPassword;
     user.lastActivity = new Date();
     await user.save();
 
-    // -------- USER & ROLE UPDATE (TENANT SAFE 🔥) --------
+    //  USER & ROLE UPDATE 
     const userRole = await UserAndRole.findOne({
       Email: email,
-      companyCode,                 // ✅ ADD THIS
+      companyCode,                
     });
 
     if (userRole) {
@@ -63,7 +62,7 @@ const changePassword = async (req, res) => {
       await userRole.save();
     }
 
-    // ✅ Email notification
+    // Email notification
     try {
       await sendEmail({
          companyCode:companyCode,

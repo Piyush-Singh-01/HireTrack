@@ -3,7 +3,6 @@ import InterviewSchedule from "../interviews/interview.model.js";
 import Job from "../jobs/job.model.js";
 import mongoose from "mongoose";
 
-// POST /onhold/:jobId
 export const postOnHoldStatusByJob = async (req, res) => {
   try {
     const { jobId } = req.params;
@@ -32,7 +31,6 @@ export const postOnHoldStatusByJob = async (req, res) => {
       });
     }
 
-    // ✅ Tenant-safe job lookup
     const job = await Job.findOne({
       _id: jobId,
       companyCode,
@@ -53,11 +51,6 @@ export const postOnHoldStatusByJob = async (req, res) => {
       },
     };
 
-    /**
-     * ===============================
-     * UPDATE INTERVIEW SCHEDULE
-     * ===============================
-     */
     if (scheduleId) {
       if (!mongoose.Types.ObjectId.isValid(scheduleId)) {
         return res.status(400).json({
@@ -66,7 +59,6 @@ export const postOnHoldStatusByJob = async (req, res) => {
         });
       }
 
-      // ✅ Tenant-safe schedule lookup
       const schedule = await InterviewSchedule.findOne({
         _id: scheduleId,
         jobId,
@@ -97,11 +89,6 @@ export const postOnHoldStatusByJob = async (req, res) => {
       };
     }
 
-    /**
-     * ===============================
-     * UPDATE APPLICATION (CANDIDATE)
-     * ===============================
-     */
     if (candidateId) {
       if (!mongoose.Types.ObjectId.isValid(candidateId)) {
         return res.status(400).json({
@@ -110,7 +97,6 @@ export const postOnHoldStatusByJob = async (req, res) => {
         });
       }
 
-      // ✅ Tenant-safe candidate lookup
       const candidate = await Application.findOne({
         _id: candidateId,
         jobId,

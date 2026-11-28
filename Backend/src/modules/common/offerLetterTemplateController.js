@@ -6,9 +6,7 @@ import { sendEmail } from "../../common/utils/emailService.js";
 import { MailTemplates } from "../../common/utils/mailTemaplate.js";
 import { generateOfferLetterPdf } from "../../common/utils/generateOfferLetterPdf.js";
 
-// @desc    Get offer letter template for the company
-// @route   GET /api/offer-letter-template
-// @access  Private
+
 export const getOfferLetterTemplate = async (req, res) => {
   try {
     const { companyCode } = req.user;
@@ -43,9 +41,7 @@ export const getOfferLetterTemplate = async (req, res) => {
   }
 };
 
-// @desc    Save or update offer letter template
-// @route   POST /api/offer-letter-template
-// @access  Private
+
 export const saveOfferLetterTemplate = async (req, res) => {
   try {
     const { companyCode } = req.user;
@@ -85,9 +81,7 @@ export const saveOfferLetterTemplate = async (req, res) => {
   }
 };
 
-// @desc    Send offer letter email to selected candidates
-// @route   POST /api/offer-letter-template/send
-// @access  Private
+
 export const sendOfferLetter = async (req, res) => {
   try {
     const { companyCode } = req.user;
@@ -277,10 +271,10 @@ export const sendOfferLetter = async (req, res) => {
             content: pdfBuffer,
             contentType: "application/pdf",
           });
-          console.log(`📄 PDF generated for: ${candidateName}`);
+          console.log(` PDF generated for: ${candidateName}`);
         } catch (pdfErr) {
           console.error(
-            `⚠️ PDF generation failed for ${candidateName}:`,
+            ` PDF generation failed for ${candidateName}:`,
             pdfErr.message,
           );
           // Throw error so we DON'T send the email without the PDF
@@ -306,14 +300,14 @@ export const sendOfferLetter = async (req, res) => {
 
         results.sent++;
         console.log(
-          `✅ Offer letter sent to: ${candidateName} (${candidateEmail})`,
+          ` Offer letter sent to: ${candidateName} (${candidateEmail})`,
         );
       } catch (emailError) {
         results.failed++;
         const name = app.answers?.name || "Unknown";
         results.errors.push(`Failed to send to ${name}: ${emailError.message}`);
         console.error(
-          `❌ Failed to send offer letter to ${name}:`,
+          ` Failed to send offer letter to ${name}:`,
           emailError.message,
         );
       }

@@ -93,11 +93,7 @@ const ModuleGroup = ({ label, title, description, children }) => (
   </section>
 );
 
-/**
- * ModuleSelectionPage
- * Page for selecting active sections for the job application form (/selectionModule).
- * Recruiters can toggle Personal Info (required), Education, Experience, Skills, Attachments, and Screening.
- */
+
 const ModuleSelectionPage = () => {
   const location = useLocation();
   const jobDetails = location.state?.jobDetails || {};

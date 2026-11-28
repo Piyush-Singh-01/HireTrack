@@ -4,15 +4,7 @@ import ApiRoutes from "../../utils/ApiRoutes";
 import axiosInstance from "../../utils/AxiosInstance";
 import EmailVerification from "../../component/login/EmailVerification";
 
-/**
- * EmailVerificationPage Component (Route: "/verify-email" and "/verify-email/:token")
- *
- * Page Controller for Email Verification:
- * - Extracts verification token from URL
- * - Coordinates verification API call on page load
- * - Manages verification status lifecycle (verifying, success, error)
- * - Passes state to EmailVerification presentation component
- */
+
 const EmailVerificationPage = () => {
   const { token } = useParams();
   const navigate = useNavigate();

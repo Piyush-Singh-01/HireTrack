@@ -1,8 +1,5 @@
 import { createContext, useContext, useState } from "react";
 
-
-
-
 const AppModulesContext = createContext()
 
 const defaultSelectedModules = {

@@ -6,13 +6,7 @@ import { useViewDetails } from "../../hooks/useViewDetails";
 import { getDisplayName } from "../../utils/getDisplayName";
 import Feedback from "../../component/position/candidatePage/Feedback";
 
-/**
- * FeedbackPage Controller
- * Route: /feedback
- * Manages interview feedback scorecard, competency ratings across skills,
- * qualitative interview notes, candidate decision actions (Hire, On-Wait, Reject),
- * reschedule modal flows, and role-based permissions.
- */
+
 const FeedbackPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -86,7 +80,7 @@ const FeedbackPage = (props) => {
     }, 3000);
   };
 
-  /* ---------- Candidate Display Formatting ---------- */
+  //  Candidate Display Formatting  
   const candidateDisplayName =
     candidate?.name ||
     candidate?.fullName ||
@@ -217,12 +211,12 @@ const FeedbackPage = (props) => {
     ]
   );
 
-  /* Loading states derived from mutations */
+  //  Loading states derived from mutations 
   const isSubmitting = feedbackMutate.isPending;
   const isActionPending =
     feedbackMutate.isPending || reject.isPending || shortlist.isPending;
 
-  /* ---------- Actions & Submissions ---------- */
+  //  Actions & Submissions  
   const handleBack = () => {
     if (showFeedback) {
       navigate("/viewApplicants", {

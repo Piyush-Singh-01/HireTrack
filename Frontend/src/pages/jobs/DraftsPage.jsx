@@ -11,10 +11,7 @@ import {
   setTemplate,
 } from "../../store/slice/Jobpostslice";
 
-/**
- * DraftsPage
- * Main page for viewing, editing, and deleting saved job description drafts.
- */
+
 const DraftsPage = () => {
   const [selectedDraftId, setSelectedDraftId] = useState("");
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);

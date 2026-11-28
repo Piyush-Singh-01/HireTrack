@@ -46,10 +46,7 @@ export const useNotifications = () => {
 
   };
 
-
-
   // Main query that acts as the source of truth
-
   const notificationsQuery = useQuery({
 
     queryKey: ["notifications"],
@@ -74,7 +71,7 @@ export const useNotifications = () => {
 
   const allNotifications = notificationsQuery.data || [];
 
-  console.log("🎯 useNotifications hook RUNNING!", {
+  console.log(" useNotifications hook RUNNING!", {
 
     totalFetched: allNotifications.length,
 
@@ -94,8 +91,6 @@ export const useNotifications = () => {
 
   );
 
-
-
   // 3. Applicants - Show all applicants
 
   const applicantsNotify = (notificationsQuery.data || []).filter(
@@ -104,8 +99,6 @@ export const useNotifications = () => {
 
   );
 
-
-
   // 4. Favourites (type=all, isFavourite=true) - Show all favourite notifications
 
   const favourites = (notificationsQuery.data || []).filter(
@@ -113,8 +106,6 @@ export const useNotifications = () => {
     (n) => n.isFavourite === true,
 
   );
-
-
 
   const markAsReadMutation = useMutation({
 
@@ -145,7 +136,6 @@ export const useNotifications = () => {
     },
 
   });
-
 
 
   const toggleFavouriteMutation = useMutation({
@@ -200,8 +190,6 @@ export const useNotifications = () => {
 
     notificationsQuery,
 
-
-
     // Filtered data for UI
 
     allNotifications,
@@ -225,8 +213,6 @@ export const useNotifications = () => {
     deleteApplicantMutation,
 
     deleteReminderMutation,
-
-
 
     // Manual refresh function
 

@@ -115,9 +115,7 @@ const createJob = async (req, res) => {
         message: `Hiring manager(s) not found or not provided`,
       });
     }
-    //--------------------------------
     // Required fields only if NOT draft
-    // -----------------------------
     if (!isDraft) {
       const requiredFields = [
         jobTitle,
@@ -144,14 +142,10 @@ const createJob = async (req, res) => {
       }
     }
 
-    // -----------------------------
     // Unique jobCode check per company
-    // -----------------------------
-const autoJobCode = await generateUniqueJobCode(companyCode);
+    const autoJobCode = await generateUniqueJobCode(companyCode);
 
-    // -----------------------------
     // Slug generator
-    // -----------------------------
     const slugify = (value) =>
       String(value || "")
         .toLowerCase()
@@ -159,11 +153,9 @@ const autoJobCode = await generateUniqueJobCode(companyCode);
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "");
 
-    // -----------------------------
     // Create Job
-    // -----------------------------
     const newJob = new Job({
-      companyCode, // 🔥 company association
+      companyCode, // company association
       isDraft,
       jobTitle,
       jobRole,

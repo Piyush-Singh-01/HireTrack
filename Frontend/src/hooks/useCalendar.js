@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "../utils/AxiosInstance";
 import ApiRoutes from "../utils/ApiRoutes";
 
-// ================= GET ALL CALENDAR EVENTS =================
+//  GET ALL CALENDAR EVENTS 
 export const useGetAllCalendar = () => {
   return useQuery({
     queryKey: ["calendar-all"],
@@ -13,7 +13,7 @@ export const useGetAllCalendar = () => {
   });
 };
 
-// ================= GET SINGLE CALENDAR =================
+//  GET SINGLE CALENDAR 
 export const useGetCalendarById = (id) => {
   return useQuery({
     queryKey: ["calendar", id],

@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import candidateDetails from "./schedule.model.js";
-// import Job from "../../model/jobSchema.js";
+
+
 const getAllSchedule = async (req, res) => {
   try {
     const companyCode = req.user?.companyCode;
@@ -24,18 +25,16 @@ const getAllSchedule = async (req, res) => {
 
     const now = new Date();
 
-    // ✅ SAFE date helpers (no mutation)
+    //  SAFE date helpers (no mutation)
     const startOfDay = (d) =>
       new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0);
 
     const endOfDay = (d) =>
       new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
 
-    const matchStage = {
-      companyCode, // ✅ TENANT SAFETY
-    };
+    const matchStage = { companyCode };
 
-    /* ================= DATE FILTER ================= */
+    // DATE FILTER
     if (type) {
       let targetDate = new Date();
 
@@ -58,12 +57,12 @@ const getAllSchedule = async (req, res) => {
       };
     }
 
-    /* ================= POSITION FILTER ================= */
+    //  POSITION FILTER 
     if (position && position !== "All Position") {
       matchStage.Position = { $regex: position, $options: "i" };
     }
 
-    /* ================= STATUS FILTER ================= */
+    //  STATUS FILTER  
     if (status && status !== "All Status") {
       const statusMap = {
         Completed: "Completed",
@@ -91,7 +90,6 @@ const getAllSchedule = async (req, res) => {
       },
       { $unwind: "$job" },
 
-      // ✅ CORRECT STRING COMPARISON
       {
         $match: {
           "job.hiringManager.userId": objectUserId,

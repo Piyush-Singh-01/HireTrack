@@ -24,13 +24,13 @@ const deleteJob = async (req, res) => {
       });
     }
 
-    // ✅ Delete all applications for this job (tenant-aware)
+    //  Delete all applications for this job (tenant-aware)
     const deletedApplications = await Application.deleteMany({
       jobId: id,
       companyCode,
     });
 
-    // ✅ Delete the job
+    //  Delete the job
     await Job.findOneAndDelete({ _id: id, companyCode });
 
     return res.status(200).json({

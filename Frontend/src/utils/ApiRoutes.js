@@ -73,13 +73,13 @@ const ApiRoutes = {
       OVERVIEW: "/api/positions/analytics-overview",
     },
 
-    //==========================  Get  ========================/
+      // Get  
     CANDIDATES: (jobId, params = {}) => ({
       url: `/api/positions/${jobId}/all`,
       params,
     }),
 
-    //==========================  Post  ========================/
+      // Post  
     FEEDBACK: (jobId) => `/api/positions/${jobId}/feedback`,
     SHORTLIST: (jobId) => `/api/positions/${jobId}/status`,
     REJECT: (jobId) => `/api/positions/${jobId}/status`,
@@ -89,9 +89,9 @@ const ApiRoutes = {
     RESCHEDULE: (jobId) => `/api/positions/${jobId}/reschedule`,
     SCHEDULE_DETAILS: (jobId) => `/api/positions/${jobId}/`,
 
-    //==========================  Put  ========================/
+      // Put  
     UPDATEJOB: (jobId) => `/api/jobs/updateJob/${jobId}`,
-UPDATEDRAFT: (jobId) => `/api/jobs/updateDraft/${jobId}`,
+    UPDATEDRAFT: (jobId) => `/api/jobs/updateDraft/${jobId}`,
     DELETEJOB: (jobId) => `/api/jobs/deleteJob/${jobId}`,
     SCHEDULEGD: (jobId) => `/api/positions/${jobId}/gd/schedule`,
     STARTINTERVIEW: "api/interview/start",

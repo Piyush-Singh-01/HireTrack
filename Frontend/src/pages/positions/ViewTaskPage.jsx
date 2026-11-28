@@ -2,11 +2,7 @@ import React, { useEffect, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ViewTask from "../../component/position/candidatePage/ViewTask";
 
-/**
- * ViewTaskPage Controller
- * Route: /viewTask
- * Manages applicant task submissions, grading dates, shortlist actions, and route navigation.
- */
+
 const ViewTaskPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();

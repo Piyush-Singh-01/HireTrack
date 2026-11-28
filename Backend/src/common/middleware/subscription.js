@@ -1,4 +1,3 @@
-// middlewares/checkSubscription.js
 import User from "../../modules/users/user.model.js";
 
 const checkSubscription = (requiredPack = null) => {
@@ -14,7 +13,7 @@ const checkSubscription = (requiredPack = null) => {
         });
       }
 
-      // ✅ SuperAdmin bypass
+      // SuperAdmin bypass
       if (currentUser.role === "superadmin") {
         return next();
       }

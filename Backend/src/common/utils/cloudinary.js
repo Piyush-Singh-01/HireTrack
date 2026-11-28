@@ -27,9 +27,7 @@ export const getCloudinary = (config) => {
   return instance;
 };
 
-/**
- * Parses a Cloudinary delivery URL into cloudName, resourceType, deliveryType, publicId, and format.
- */
+//  Parses a Cloudinary delivery URL into cloudName, resourceType, deliveryType, publicId, and format.
 export const parseCloudinaryUrl = (url) => {
   if (!url || typeof url !== "string") return null;
 
@@ -70,10 +68,7 @@ export const parseCloudinaryUrl = (url) => {
   }
 };
 
-/**
- * Fetches a resume file as a Buffer, falling back to Cloudinary's authenticated
- * private_download_url when public CDN delivery returns 401/403 (e.g. PDF ACL restriction).
- */
+
 export const fetchCloudinaryFileBuffer = async ({
   url,
   publicId,

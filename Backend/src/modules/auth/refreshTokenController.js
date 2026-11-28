@@ -71,7 +71,7 @@ const refreshTokenController = async (req, res) => {
       { expiresIn: "7d" }
     );
 
-    // ✅ SET COOKIES
+    //  SET COOKIES
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

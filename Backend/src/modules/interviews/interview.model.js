@@ -33,7 +33,7 @@ const interviewScheduleSchema = new mongoose.Schema(
       default: "Interview",
     },
 
-    // ✅ Multiple candidate names
+    //  Multiple candidate names
     candidateNames: [
       {
         type: String,
@@ -122,4 +122,5 @@ const interviewScheduleSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export default mongoose.model("InterviewSchedule", interviewScheduleSchema);
+export default mongoose.model("InterviewSchedule", interviewScheduleSchema);
+

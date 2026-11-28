@@ -7,7 +7,7 @@ const getCalendarEvents = async (req, res) => {
     const companyCode = req.user.companyCode;
     const { eventId } = req.params;
 
-    // 🔹 Get user
+    // Get user
     const user = await User.findOne({
       _id: userId,
       companyCode,
@@ -20,12 +20,10 @@ const getCalendarEvents = async (req, res) => {
       });
     }
 
-    // 🔹 Get calendar client
+    // Get calendar client
     const calendar = await getCalendarClient(user);
 
-    // =========================
-    // 🔸 GET SINGLE EVENT
-    // =========================
+    // GET SINGLE EVENT
     if (eventId) {
       const event = await calendar.events.get({
         calendarId: "primary",
@@ -39,9 +37,7 @@ const getCalendarEvents = async (req, res) => {
       });
     }
 
-    // =========================
-    // 🔸 GET ALL EVENTS
-    // =========================
+    // GET ALL EVENTS
     const events = await calendar.events.list({
       calendarId: "primary",
       timeMin: new Date().toISOString(), // upcoming events

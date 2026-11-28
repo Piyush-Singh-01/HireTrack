@@ -1,9 +1,4 @@
-/**
- * Combines Job fields into a single formatted job description string.
- * 
- * @param {object} job - The job document from the Job model.
- * @returns {string} The formatted job description string.
- */
+
 export const buildJobDescription = (job) => {
   if (!job) {
     return "";

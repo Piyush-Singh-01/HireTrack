@@ -4,16 +4,7 @@ import CreateApplication from "../../component/jobPost/Application/CreateApplica
 import { useApplicationModules } from "../../utils/AppModulesContext";
 import { useApplication } from "../../hooks/useApplication";
 
-/**
- * CreateApplicationPage
- * Page Controller for Step 1 of Application Form Builder (Personal Information & Education).
- * Manages:
- * - Data fetching via useApplication
- * - Application modules context sync (formData, selectedModules)
- * - State for dynamic education entries (add, remove, edit)
- * - State for custom questions editing and deletion modal
- * - Navigation to add inputs (/screeningPerModule) and step progression
- */
+
 const CreateApplicationPage = (props) => {
   const navigate = useNavigate();
   const location = useLocation();

@@ -18,12 +18,7 @@ import {
   X,
 } from "lucide-react";
 
-/**
- * EditJobPostPage
- * Main page for editing an existing job posting.
- * Manages job details fetching, department/hiring manager dropdowns,
- * bullet point formatting, and saving updates to the backend.
- */
+
 const EditJobPostPage = () => {
   const navigate = useNavigate();
   const location = useLocation();

@@ -16,9 +16,7 @@ import {
   ConfirmationModals,
 } from "../../component/position/candidatePage/viewResume";
 
-/* =========================================================
-   Helpers for filtering & formatting candidate answers
-   ========================================================= */
+  //  Helpers for filtering & formatting candidate answers
 
 const HIDDEN_ANSWER_KEYS = new Set([
   "firstName",
@@ -168,19 +166,7 @@ const buildAddress = (answers) =>
     .filter(Boolean)
     .join(", ");
 
-/**
- * ViewResumePage
- * Route: /viewResume
- *
- * Page controller that manages:
- * - Candidate data fetching & answer formatting
- * - AI resume analysis (fetch + trigger)
- * - Shortlist / Reject stage mutations
- * - Permission checks (hiring manager role)
- * - Navigation & page-level state
- *
- * Composes focused subcomponents for each visual section.
- */
+
 const ViewResumePage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -220,7 +206,7 @@ const ViewResumePage = (props) => {
     }, 3000);
   };
 
-  /* ---------- Redux Auth & Role Check ---------- */
+  //  Redux Auth & Role Check 
   const role = useSelector(
     (s) => s.auth.role || s.auth.user?.role || s.auth.user?.Role || ""
   );
@@ -229,7 +215,7 @@ const ViewResumePage = (props) => {
   );
   const isInterviewer = role === "Interviewer";
 
-  /* ---------- Position Details Hook ---------- */
+  //  Position Details Hook 
   const { jobDescription, error: positionError } = useViewDetails(jobId);
 
   const isHiringManagerForThisJob = useMemo(() => {
@@ -243,7 +229,7 @@ const ViewResumePage = (props) => {
     return isHMArray || isHMSingle;
   }, [jobDescription, isInterviewer, authUserId]);
 
-  /* ---------- Candidate Status & Details Hook ---------- */
+  //  Candidate Status & Details Hook 
   const { shortlistCandidate, rejectCandidate, getCanidatedetail } = useCandidateStatus(
     jobId,
     candidateId
@@ -298,7 +284,7 @@ const ViewResumePage = (props) => {
     }
   }, [isError, positionError]);
 
-  /* ---------- Load Resume Blob via Authenticated Backend Proxy ---------- */
+  //  Load Resume Blob via Authenticated Backend Proxy 
   useEffect(() => {
     let isCancelled = false;
     let createdBlobUrl = null;
@@ -405,7 +391,7 @@ const ViewResumePage = (props) => {
     };
   }, [candidateId, resumeUrl, connectionError, resumeReloadCount]);
 
-  /* ---------- AI Resume Analysis Fetch & Trigger ---------- */
+  //  AI Resume Analysis Fetch & Trigger
   useEffect(() => {
     const fetchAnalysis = async () => {
       if (!candidateId) return;
@@ -453,7 +439,7 @@ const ViewResumePage = (props) => {
     }
   };
 
-  /* ---------- Form Answer Formatting ---------- */
+  //  Form Answer Formatting
   const formFieldLabels = useMemo(() => {
     const fields = candidateDetails?.formId?.fields || [];
     return fields.reduce((acc, field) => {
@@ -533,7 +519,7 @@ const ViewResumePage = (props) => {
     [answers?.skills]
   );
 
-  /* ---------- Shortlist & Reject Mutations ---------- */
+  //  Shortlist & Reject Mutations
   const handleShortlistConfirm = async () => {
     if (!jobId) {
       showToast("Missing job ID. Please navigate from the position page.", "error");
@@ -598,7 +584,7 @@ const ViewResumePage = (props) => {
     }
   };
 
-  /* ---------- Navigation ---------- */
+  //  Navigation 
   const handleBack = () => {
     if (from) {
       navigate(from);
@@ -615,7 +601,7 @@ const ViewResumePage = (props) => {
     }
   };
 
-  /* ---------- Render ---------- */
+  // Render 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-indigo-50/40 to-sky-50/50">
       <div className="max-w-6xl space-y-6 p-4 sm:p-6 lg:p-8">

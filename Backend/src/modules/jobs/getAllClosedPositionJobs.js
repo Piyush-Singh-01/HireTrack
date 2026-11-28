@@ -1,9 +1,6 @@
 import Job from "./job.model.js";
 
-/**
- * Get all closed (published) jobs
- * GET /api/positions/closed
- */
+
 const getAllClosedPositionJobs = async (req, res) => {
   try {
     let {
@@ -13,7 +10,7 @@ const getAllClosedPositionJobs = async (req, res) => {
       sortOrder = "desc",
     } = req.query;
 
-    const companyCode = req.user?.companyCode; // ✅ ADDED
+    const companyCode = req.user?.companyCode; 
 
     page = Math.max(parseInt(page), 1);
     limit = Math.min(Math.max(parseInt(limit), 1), 50);
@@ -21,16 +18,10 @@ const getAllClosedPositionJobs = async (req, res) => {
     const skip = (page - 1) * limit;
     const sort = { [sortBy]: sortOrder === "asc" ? 1 : -1 };
 
-    
-    // const todayOnly = new Date();
-    // todayOnly.setHours(0, 0, 0, 0);
+
     const filter = {
       isDraft: false,
       companyCode,
-      //  $or: [
-      //   { jobStatus: "Closed" },
-      //   { closingDate: { $lt: todayOnly } },
-      // ],
       jobStatus: "Closed",
     };
 

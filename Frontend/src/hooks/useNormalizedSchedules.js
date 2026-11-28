@@ -1,7 +1,7 @@
 import { useMemo, useEffect } from "react";
 import { useSchedules } from "./useSchedule";
 
-// ================= NORMALIZER =================
+//  NORMALIZER 
 export const normalizeScheduleRecord = (rec) => {
   if (!rec) return null;
 

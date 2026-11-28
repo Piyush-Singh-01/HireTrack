@@ -1,26 +1,13 @@
 import { RECOMMENDATION } from "../constants/resumeAnalysis.constants.js";
 
-/**
- * Builds the prompt string for the LLM model to analyze a resume against a job description.
- * 
- * @param {string} resumeText - The parsed plain text of the candidate's resume.
- * @param {string} jobDescription - The formatted job description text.
- * @returns {string} The constructed prompt string.
- */
 export const getResumeAnalysisPrompt = (resumeText, jobDescription) => {
   const validRecommendations = Object.values(RECOMMENDATION).join(", ");
 
   return `You are a professional recruiting assistant and resume parser. Your task is to analyze the candidate's resume text against the provided job description and evaluate how well they match.
 
-Job Description:
-"""
-${jobDescription}
-"""
+Job Description: ${jobDescription}
 
-Candidate Resume Text:
-"""
-${resumeText}
-"""
+Candidate Resume Text: ${resumeText}
 
 You must respond with a single, strictly valid JSON object matching the following structure.
 Do NOT wrap the response in markdown blocks (such as \`\`\`json), and do NOT provide any explanations, notes, preamble, or postamble. Output only raw JSON.

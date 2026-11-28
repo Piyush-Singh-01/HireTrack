@@ -4,7 +4,7 @@ import UserAndRole from "../../modules/users/userandroleSchema.js";
 
 const protect = async (req, res, next) => {
   try {
-    /* ================= TOKEN ================= */
+    //  TOKEN  
 
     const token =
       req.cookies?.token ||
@@ -19,7 +19,7 @@ const protect = async (req, res, next) => {
       });
     }
 
-    /* ================= VERIFY ================= */
+    //  VERIFY 
 
     const decoded = jwt.verify(
       token,
@@ -33,7 +33,7 @@ const protect = async (req, res, next) => {
       });
     }
 
-    /* ================= SUPER ADMIN ================= */
+    //  SUPER ADMIN 
 
     const superAdmin = await User.findById(decoded.id);
 
@@ -45,7 +45,7 @@ const protect = async (req, res, next) => {
         Role: "SuperAdmin",
         companyCode: superAdmin.companyCode,
 
-        // 🔥 ADD THIS (IMPORTANT)
+        //  ADD THIS (IMPORTANT)
         googleCalendar: superAdmin.googleCalendar || null,
       };
 
@@ -53,7 +53,7 @@ const protect = async (req, res, next) => {
       return next();
     }
 
-    /* ================= EMPLOYEE ================= */
+    //  EMPLOYEE 
 
     const employee = await UserAndRole.findById(decoded.id);
 
@@ -83,11 +83,11 @@ const protect = async (req, res, next) => {
       companyCode: employee.companyCode,
       createdBy: employee.createdBy || null,
 
-      // 🔥 OPTIONAL (if employees also have calendar)
+      // OPTIONAL (if employees also have calendar)
       googleCalendar: employee.googleCalendar || null,
     };
 
-    console.log("👤 Employee User:", req.user);
+    console.log(" Employee User:", req.user);
 
     next();
   } catch (error) {

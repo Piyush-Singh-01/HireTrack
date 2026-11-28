@@ -6,16 +6,7 @@ import { useToast } from "../../utils/ToastContext";
 import ResetEmailSent from "../../component/login/ResetEmailSent";
 import { Sparkles } from "lucide-react";
 
-/**
- * ResetEmailSentPage Component (Route: "/resetPasswordEmail" and "/reset-password/:token")
- *
- * Page Controller for Password Reset Flow:
- * - Extracts verification token from URL parameters if available
- * - Handles password update network submission
- * - Tracks password update status and notifies user via toast
- * - Passes data down to ResetEmailSent presentation component
- * - Matches the layout, presentation beam, ambient orbs, and transition curtain UX of Login, Signup & Forgot Password
- */
+
 const ResetEmailSentPage = () => {
   const { token } = useParams();
   const location = useLocation();

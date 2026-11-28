@@ -18,7 +18,7 @@ const resetPassword = async (req, res) => {
     newPassword = newPassword?.trim();
     confirmPassword = confirmPassword?.trim();
 
-    // ================= VALIDATION =================
+    //  VALIDATION 
 
     if (!newPassword || !confirmPassword) {
       return res.status(400).json({
@@ -34,7 +34,7 @@ const resetPassword = async (req, res) => {
       });
     }
 
-    // ================= PASSWORD POLICY =================
+    // PASSWORD POLICY 
 
     const passwordPolicy = {
       minLength: 8,
@@ -83,7 +83,7 @@ const resetPassword = async (req, res) => {
       });
     }
 
-    // ================= VERIFY TOKEN =================
+    //  VERIFY TOKEN 
 
     let decoded;
 
@@ -96,7 +96,7 @@ const resetPassword = async (req, res) => {
       });
     }
 
-    // ================= FIND USER =================
+    //  FIND USER 
 
     const user = await User.findOne({
       _id: decoded.id,
@@ -112,7 +112,7 @@ const resetPassword = async (req, res) => {
       });
     }
 
-    // ================= UPDATE PASSWORD =================
+    //  UPDATE PASSWORD 
 
     const hashed = await bcrypt.hash(newPassword, 10);
 

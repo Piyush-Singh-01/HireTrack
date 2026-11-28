@@ -3,14 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import axiosInstance from "../../utils/AxiosInstance";
 import VerifyEmail from "../../component/login/VerifyEmail";
 
-/**
- * VerifyEmailPage Component (Route: "/verify-email/:token")
- *
- * Page Controller for manual token verification:
- * - Reads token from URL
- * - Coordinates verification API call
- * - Passes verification state to VerifyEmail presentation component
- */
+
 const VerifyEmailPage = () => {
   const { token } = useParams();
   const navigate = useNavigate();

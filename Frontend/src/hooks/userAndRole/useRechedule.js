@@ -21,7 +21,7 @@ export const useRescheduleInterview = () => {
     onSuccess: (data, variables) => {
       showToast("Interview rescheduled successfully ✅", "success");
 
-      // 🔄 Invalidate related queries
+      //  Invalidate related queries
       queryClient.invalidateQueries(["job", variables.jobId]);
       queryClient.invalidateQueries(["interview-schedule"]);
       queryClient.invalidateQueries(["candidates"]);

@@ -27,7 +27,7 @@ export function useFeedback() {
   const showFeedback = Boolean(state.showFeedback);
   const directReject = Boolean(state.directReject);
 
-  /* ---------------- Persist jobId ---------------- */
+  // Persist jobId 
   useEffect(() => {
     if (jobId) sessionStorage.setItem("jobId", jobId);
   }, [jobId]);
@@ -42,7 +42,7 @@ export function useFeedback() {
     staleTime: 30000,
   });
 
-  /* ---------------- Ratings ---------------- */
+  // Ratings 
   const [ratings, setRatings] = useState({
     communication: "Excellent",
     technical: "Excellent",
@@ -73,7 +73,7 @@ export function useFeedback() {
     setRatings((prev) => ({ ...prev, [key]: value }));
   };
 
-  /* ---------------- Comments ---------------- */
+  //  Comments 
   const [comments, setComments] = useState("");
 
   useEffect(() => {
@@ -86,7 +86,7 @@ export function useFeedback() {
   }, [serverFeedback, candidate, directReject]);
   
 
-  /* ---------------- Submit Feedback ---------------- */
+  //  Submit Feedback 
   const feedbackMutate = useMutation({
     mutationKey: ["feedback", jobId, candidateId],
 
@@ -136,7 +136,7 @@ export function useFeedback() {
     }
   })
 
-  /* ---------------- Shortlist ---------------- */
+  // Shortlist 
   const shortlist = useMutation({
     mutationKey: ["candidate-shortlist", jobId, candidateId],
     mutationFn: async () =>
@@ -150,7 +150,7 @@ export function useFeedback() {
     }
   });
 
-  /* ---------------- Reject ---------------- */
+  //  Reject 
   const reject = useMutation({
     mutationKey: ["candidate-reject", jobId, candidateId],
     mutationFn: async (rejectionReason = "") =>
@@ -168,15 +168,7 @@ export function useFeedback() {
     },
   });
 
-  /* ---------------- Public APIs ---------------- */
-  // const submitFeedback = async (newStatus) => {
-  //   const candidateFeedback = {
-  //     ...ratings,
-  //     comments,
-  //   };
 
-  //   return feedbackMutate.mutateAsync({ candidateFeedback, newStatus });
-  // };
   const submitFeedback = async ({ candidateFeedback, newStatus }) => {
     return feedbackMutate.mutateAsync({ candidateFeedback, newStatus });
   };

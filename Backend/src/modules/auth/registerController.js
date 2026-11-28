@@ -18,9 +18,9 @@ const registerController = async (req, res) => {
       confirmNewPassword,
     } = req.body;
 
-    const role = "SuperAdmin"; // ✅ fixed role
+    const role = "SuperAdmin";
 
-    /* ================= VALIDATION ================= */
+    //  VALIDATION  
 
     if (
       !userName ||
@@ -52,7 +52,7 @@ const registerController = async (req, res) => {
       });
     }
 
-    /* ================= CHECK COMPANY ================= */
+    //  CHECK COMPANY 
 
     // const companyExists = await User.findOne({
     //   organizationName,

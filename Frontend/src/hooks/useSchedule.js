@@ -2,14 +2,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { axiosInstance } from "../utils/AxiosInstance";
 import ApiRoutes from "../utils/ApiRoutes";
 
-// ================= Query Keys =================
+//  Query Keys 
 export const scheduleQueryKeys = {
   all: ["schedules"],
   lists: () => [...scheduleQueryKeys.all, "list"],
   list: (filters) => [...scheduleQueryKeys.lists(), filters],
 };
 
-// ================= In-Memory Cache =================
+//  In-Memory Cache 
 const scheduleDetailsCache = new Map();
 
 const fetchScheduleDetailsByJobId = async (jobId) => {
@@ -41,9 +41,9 @@ const fetchScheduleDetailsByJobId = async (jobId) => {
   scheduleDetailsCache.set(`__job__${jobId}`, true);
 };
 
-// ================= API Layer =================
+//  API Layer 
 const scheduleApi = {
-  // ================= GET ALL SCHEDULES =================
+  //  GET ALL SCHEDULES 
   fetchSchedules: async ({userId, filters = {}}) => {
     const params = {};
 
@@ -103,7 +103,7 @@ const scheduleApi = {
     }
   },
 
-  // ================= GET BY STATUS =================
+  //  GET BY STATUS 
   fetchSchedulesByStatus: async (status) => {
     const res = await axiosInstance.get(ApiRoutes.SCHEDULE.BY_STATUS, {
       params: { status },
@@ -112,14 +112,14 @@ const scheduleApi = {
     return Array.isArray(res?.data?.data) ? res.data.data : (res.data ?? []);
   },
 
-  // ================= SCHEDULE =================
+  //  SCHEDULE 
   scheduleInterview: async ({ jobId, payload }) => {
     if (!jobId) throw new Error("jobId is required");
     return (await axiosInstance.post(ApiRoutes.SCHEDULE.POST(jobId), payload))
       ?.data;
   },
 
-  // ================= RESCHEDULE =================
+  //  RESCHEDULE 
   rescheduleInterview: async ({ jobId, payload }) => {
     if (!jobId) throw new Error("jobId is required");
     return (
@@ -127,7 +127,7 @@ const scheduleApi = {
     )?.data;
   },
 
-  // ================= REJECT =================
+  //  REJECT 
   rejectInterview: async ({ jobId, applicationId }) => {
     return (
       await axiosInstance.post(ApiRoutes.SCHEDULE.REJECT(jobId), {
@@ -138,7 +138,7 @@ const scheduleApi = {
   },
 };
 
-// ================= Queries =================
+//  Queries 
 export const useSchedules = (userId, filters = {}) =>
   useQuery({
     queryKey: scheduleQueryKeys.list({ userId, filters }),
@@ -157,7 +157,7 @@ export const useSchedulesByStatus = (status) =>
     gcTime: 10 * 60 * 1000,
   });
 
-// ================= Mutations =================
+//  Mutations 
 export const useScheduleInterview = () => {
   const queryClient = useQueryClient();
 

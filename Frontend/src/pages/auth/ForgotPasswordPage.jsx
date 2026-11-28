@@ -6,15 +6,7 @@ import { useToast } from "../../utils/ToastContext";
 import ForgotPassword from "../../component/login/ForgotPassword";
 import { Sparkles } from "lucide-react";
 
-/**
- * ForgotPasswordPage Component (Route: "/forgotpassword")
- *
- * Page Controller for requesting a password reset email:
- * - Sets document title
- * - Coordinates authentication recovery with USERS.FORGOT_PASSWORD API endpoint
- * - Directs user to /resetPasswordEmail upon successful link dispatch
- * - Matches the layout, presentation beam, ambient orbs, and transition curtain UX of Login & Signup
- */
+
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
   const location = useLocation();

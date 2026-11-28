@@ -7,11 +7,7 @@ import {
     getCustomize2Html,
 } from "./templateDesigns.js";
 
-/**
- * Generates an offer letter PDF buffer from dynamic data.
- * Selects the correct layout (default / customize1 / customize2) AND
- * applies the correct color theme (blue / darkblue / lightgreen / pink / purple).
- */
+
 export const generateOfferLetterPdf = async({
     selectedTemplate,
     selectedColor,
@@ -101,17 +97,9 @@ export const generateOfferLetterPdf = async({
                     '--disable-sync',
                     '--no-first-run',
                     '--no-zygote'
-                    // Removed '--single-process' because it causes silent freezes and timeouts in live environments
                 ]
             });
-        // try {
-        //     browser = await puppeteer.launch({
-        //         headless: "new",
-        //         args: ["--no-sandbox", "--disable-setuid-sandbox"],
-        //         timeout: PUPPETEER_TIMEOUT,
-        //         protocolTimeout: PUPPETEER_TIMEOUT, // 2 minutes
 
-        //     });
 
         const page = await browser.newPage();
 
@@ -126,9 +114,7 @@ export const generateOfferLetterPdf = async({
 
         // Extra safety wait for assets (fonts, images)
         await new Promise((resolve) => setTimeout(resolve, 500));
-        // console.timeEnd(`Page Setup & Render - ${candidateName}`);
 
-        // console.time(`PDF Buffer Creation - ${candidateName}`);
         // Generate fixed A4 PDF — all content is designed to fit one page
         const pdfBuffer = await page.pdf({
             format: "A4",

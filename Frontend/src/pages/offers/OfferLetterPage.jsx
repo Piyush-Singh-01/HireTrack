@@ -6,18 +6,7 @@ import { useViewDetails } from "../../hooks/useViewDetails";
 import { useGetProfile } from "../../hooks/settings/useGetProfile";
 import { useToast } from "../../utils/ToastContext";
 
-/**
- * OfferLetterPage Controller
- * Step 2 of the Offer Letter workflow (/offerletter).
- * Manages:
- * - Data fetching for saved templates (useGetOfferLetterTemplate), position details (useViewDetails), profile (useGetProfile)
- * - Complete offer letter form state (company, candidate, dates, terms, compensation, notes)
- * - File upload state (company logo, signature, PDF agreement attachment)
- * - Default template & organization synchronization
- * - Field validations (required text, logo, signature)
- * - Joining instructions verification & modal trigger
- * - Step navigation to Review (Step 3: /reviewandsend) or back to Template Selection (Step 1: /selecttemplate)
- */
+
 const OfferLetterPage = (props) => {
   const location = useLocation();
   const navigate = useNavigate();

@@ -6,11 +6,7 @@ import { useJobpost } from "../../hooks/useJobpost";
 import { setIsNewTemplate, setTemplate } from "../../store/slice/Jobpostslice";
 import JobTemplateCard from "../../component/jobPost/JobTemplateCard";
 
-/**
- * JobPostPage
- * Main page for viewing and selecting job description templates,
- * viewing drafts, or initiating a new job description template.
- */
+
 const JobPostPage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();

@@ -1,8 +1,7 @@
 import Application from '../applications/applicantSchema.js';
 
-/**
- * Get Interview Status Controller (tenant-safe)
- */
+//  Get Interview Status Controller (tenant-safe)
+
 const getInterviewStatus = async (req, res) => {
   try {
     const companyCode = req.user?.companyCode;
