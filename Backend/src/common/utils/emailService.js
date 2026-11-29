@@ -12,8 +12,8 @@ const parseRecipients = (value) => {
           typeof entry === "string"
             ? entry.trim()
             : entry?.email
-            ? String(entry.email).trim()
-            : ""
+              ? String(entry.email).trim()
+              : ""
         )
         .filter(Boolean)
     ),
@@ -80,7 +80,7 @@ const sendViaBrevoApi = async ({
     timeout: 10000,
   });
 
-  console.log(`✅ Email sent via Brevo HTTPS API → ${toList.join(", ")}`);
+  console.log(`Email sent via Brevo HTTPS API → ${toList.join(", ")}`);
   return response.data;
 };
 
@@ -118,7 +118,7 @@ const sendViaResendApi = async ({
     timeout: 10000,
   });
 
-  console.log(`✅ Email sent via Resend HTTPS API → ${toList.join(", ")}`);
+  console.log(` Email sent via Resend HTTPS API → ${toList.join(", ")}`);
   return response.data;
 };
 
@@ -157,10 +157,10 @@ const buildTransporterOptions = ({ authUser, authPass, config, useStartTls = fal
     port === 465
       ? true
       : port === 587
-      ? false
-      : config?.smtpSecure !== undefined
-      ? Boolean(config.smtpSecure)
-      : port === 465;
+        ? false
+        : config?.smtpSecure !== undefined
+          ? Boolean(config.smtpSecure)
+          : port === 465;
 
   return {
     isGmail: false,
@@ -235,7 +235,7 @@ export const sendEmail = async ({
         });
       } catch (apiErr) {
         const detail = apiErr?.response?.data?.message || apiErr.message;
-        console.warn(`⚠️ Brevo HTTPS API failed (${detail})${authUser && authPass ? ", falling back to SMTP..." : ""}`);
+        console.warn(` Brevo HTTPS API failed (${detail})${authUser && authPass ? ", falling back to SMTP..." : ""}`);
         if (!authUser || !authPass) {
           throw new Error(detail);
         }
@@ -292,13 +292,13 @@ export const sendEmail = async ({
     try {
       const transporter = nodemailer.createTransport(primary.options);
       const info = await transporter.sendMail(mailOptions);
-      console.log(`✅ Email sent → ${to}`);
+      console.log(`Email sent → ${to}`);
       return info;
     } catch (primaryErr) {
       // Fallback for Gmail: try STARTTLS on port 587 if port 465 was blocked/timed out
       if (primary.isGmail) {
         console.warn(
-          `⚠️ Gmail port 465 failed (${primaryErr.message}), retrying port 587 STARTTLS...`
+          ` Gmail port 465 failed (${primaryErr.message}), retrying port 587 STARTTLS...`
         );
         const fallback = buildTransporterOptions({
           authUser,
@@ -308,13 +308,13 @@ export const sendEmail = async ({
         });
         const fallbackTransporter = nodemailer.createTransport(fallback.options);
         const info = await fallbackTransporter.sendMail(mailOptions);
-        console.log(`✅ Email sent via 587 → ${to}`);
+        console.log(` Email sent via 587 → ${to}`);
         return info;
       }
       throw primaryErr;
     }
   } catch (error) {
-    console.error("❌ Email Error:", error.message);
+    console.error(" Email Error:", error.message);
     throw error;
   }
 };

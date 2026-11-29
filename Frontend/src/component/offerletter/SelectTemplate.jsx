@@ -4,6 +4,9 @@ import {
   ArrowLeft, 
   FileText, 
   Pen, 
+  Upload,
+  FileUp,
+  Sparkles,
   Briefcase, 
   User, 
   Calendar, 
@@ -11,71 +14,28 @@ import {
   ArrowRight,
   X
 } from 'lucide-react';
-import DefaultBlue from '../../assets/offerletterimg/offerletertemplate2/Default/Blue.png';
-import DefaultDarkBlue from '../../assets/offerletterimg/offerletertemplate2/Default/DarkBlue.png';
-import DefaultLightgreen from '../../assets/offerletterimg/offerletertemplate2/Default/Lightgreen.png';
-import DefaultPink from '../../assets/offerletterimg/offerletertemplate2/Default/Pink.png';
-import DefaultPurple from '../../assets/offerletterimg/offerletertemplate2/Default/Purple.png';
-
-import Cust1Blue from '../../assets/offerletterimg/offerletertemplate2/Customize1/blue.png';
-import Cust1DarkBlue from '../../assets/offerletterimg/offerletertemplate2/Customize1/Darkblue.png';
-import Cust1Lightgreen from '../../assets/offerletterimg/offerletertemplate2/Customize1/Lightgreen.png';
-import Cust1Pink from '../../assets/offerletterimg/offerletertemplate2/Customize1/Pink.png';
-import Cust1Purple from '../../assets/offerletterimg/offerletertemplate2/Customize1/Purple.png';
-
-import Cust2DarkBlue from '../../assets/offerletterimg/offerletertemplate2/Customize2/Darkblue.png';
-import Cust2Pink from '../../assets/offerletterimg/offerletertemplate2/Customize2/Pink.png';
-import Cust2Purple from '../../assets/offerletterimg/offerletertemplate2/Customize2/Purple.png';
-import Cust2Blue from '../../assets/offerletterimg/offerletertemplate2/Customize2/blur.png';
-import Cust2Lightgreen from '../../assets/offerletterimg/offerletertemplate2/Customize2/lightgreen.png';
-
 import OfferLetterStepper from './OfferLetterStepper';
+import OfferLetterPreviewFrame from './OfferLetterPreviewFrame';
+import { OFFER_COLORS } from '../../utils/offerLetterPreview';
 
-const templateImages = {
-  default: {
-    blue: DefaultBlue,
-    darkblue: DefaultDarkBlue,
-    lightgreen: DefaultLightgreen,
-    pink: DefaultPink,
-    purple: DefaultPurple
-  },
-  customize1: {
-    blue: Cust1Blue,
-    darkblue: Cust1DarkBlue,
-    lightgreen: Cust1Lightgreen,
-    pink: Cust1Pink,
-    purple: Cust1Purple
-  },
-  customize2: {
-    blue: Cust2Blue,
-    darkblue: Cust2DarkBlue,
-    lightgreen: Cust2Lightgreen,
-    pink: Cust2Pink,
-    purple: Cust2Purple
-  }
-};
-
-const colors = [
-  { id: 'blue', label: 'Blue', code: '#3b82f6' },
-  { id: 'darkblue', label: 'Dark Blue', code: '#1e3a8a' },
-  { id: 'lightgreen', label: 'Light Green', code: '#86efac' },
-  { id: 'pink', label: 'Pink', code: '#f9a8d4' },
-  { id: 'purple', label: 'Purple', code: '#a855f7' }
-];
+const colors = OFFER_COLORS;
 
 /**
  * SelectTemplate (UI Component)
  * Focused on rendering the Step 1 Template & Theme Selection layout:
  * - Color theme selector chips
- * - Template cards (Default, Customize 1, Customize 2)
+ * - Template category cards (Default, Customize Layouts, Your Own Offer Letter)
+ * - Dynamic brand-neutral live previews using organization branding
  * - Candidate profile summary card
- * - Full-screen template preview modal
+ * - Full-screen live template preview modal
  */
 const SelectTemplate = ({
   status: propStatus,
   jobId: propJobId,
   candidate: propCandidate,
   jobDescription,
+  profileData,
+  existingTemplate,
   selectedTemplate: propSelectedTemplate,
   onSelectTemplate: propOnSelectTemplate,
   selectedColor: propSelectedColor,
@@ -99,7 +59,7 @@ const SelectTemplate = ({
   // Local state fallbacks for standalone usage
   const [localTemplate, setLocalTemplate] = useState('default');
   const [localColor, setLocalColor] = useState('blue');
-  const [localPreviewModal, setLocalPreviewModal] = useState({ isOpen: false, img: null, title: '' });
+  const [localPreviewModal, setLocalPreviewModal] = useState({ isOpen: false, templateKey: null, title: '' });
 
   const selectedTemplate = propSelectedTemplate !== undefined ? propSelectedTemplate : localTemplate;
   const setSelectedTemplate = propOnSelectTemplate || setLocalTemplate;
@@ -108,8 +68,30 @@ const SelectTemplate = ({
   const setSelectedColor = propOnSelectColor || setLocalColor;
 
   const previewModal = propPreviewModal !== undefined ? propPreviewModal : localPreviewModal;
-  const openPreview = propOnOpenPreview || ((img, title) => setLocalPreviewModal({ isOpen: true, img, title }));
-  const closePreview = propOnClosePreview || (() => setLocalPreviewModal({ isOpen: false, img: null, title: '' }));
+  const openPreview = propOnOpenPreview || ((templateKey, title) => setLocalPreviewModal({ isOpen: true, templateKey, title }));
+  const closePreview = propOnClosePreview || (() => setLocalPreviewModal({ isOpen: false, templateKey: null, title: '' }));
+
+  const isCustomOwnSelected = selectedTemplate === 'custom_editor' || selectedTemplate === 'custom_pdf';
+  const isCustomizeSelected = selectedTemplate === 'customize1' || selectedTemplate === 'customize2';
+
+  const buildPreviewData = (templateKey) => ({
+    selectedTemplate: templateKey,
+    selectedColor,
+    companyName: existingTemplate?.companyName || profileData?.organizationName || profileData?.companyName || 'Your Company',
+    companyAddress: existingTemplate?.companyAddress || profileData?.companyAddress || '',
+    logo: existingTemplate?.logo || profileData?.companyLogo || null,
+    candidateName: candidate?.name || 'Candidate Name',
+    position: jobDescription?.jobTitle || candidate?.jobDetails?.jobTitle || candidate?.position || 'Software Developer',
+    employmentType: existingTemplate?.employmentType || 'Employee',
+    salary: existingTemplate?.salary || 'Competitive Package',
+    stipend: existingTemplate?.stipend || '15000',
+    location: existingTemplate?.location || jobDescription?.location || 'Remote',
+    website: existingTemplate?.website || 'www.yourcompany.com',
+    email: profileData?.businessEmail || 'hr@yourcompany.com',
+    phone: profileData?.contactNumber || '+91 98765 43210',
+    senderName: existingTemplate?.senderName || profileData?.userName || 'Hiring Team',
+    customBody: existingTemplate?.customBody || '',
+  });
 
   // Fallback candidate initials
   const getInitials = propGetInitials || ((name) => {
@@ -202,12 +184,12 @@ const SelectTemplate = ({
             </div>
 
             {/* Template Variant Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
               {/* Default Template Card */}
               <div 
-                className={`rounded-xl p-6 relative cursor-pointer bg-white transition-colors ${
+                className={`rounded-xl p-5 relative cursor-pointer bg-white transition-colors ${
                   selectedTemplate === 'default' 
-                    ? 'border-2 border-blue-500' 
+                    ? 'border-2 border-blue-500 shadow-sm' 
                     : 'border border-gray-200 hover:border-gray-300'
                 }`}
                 onClick={() => setSelectedTemplate('default')}
@@ -219,20 +201,20 @@ const SelectTemplate = ({
                   checked={selectedTemplate === 'default'}
                   onChange={() => setSelectedTemplate('default')}
                 />
-                <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4">
-                  <FileText className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-3">
+                  <FileText className="w-5 h-5 text-blue-600" />
                 </div>
-                <h3 className="text-center font-medium text-slate-800 mb-1">Default Template</h3>
-                <p className="text-center text-sm text-gray-500 px-2 leading-relaxed">
-                  Use our standard offer letter template
+                <h3 className="text-center font-medium text-slate-800 mb-1 text-sm">Default Template</h3>
+                <p className="text-center text-xs text-gray-500 px-1 leading-relaxed">
+                  Clean brand-neutral standard offer letter
                 </p>
               </div>
 
               {/* Customize Template Card */}
               <div 
-                className={`rounded-xl p-6 relative cursor-pointer bg-white transition-colors ${
-                  selectedTemplate.startsWith('customize') 
-                    ? 'border-2 border-blue-500' 
+                className={`rounded-xl p-5 relative cursor-pointer bg-white transition-colors ${
+                  isCustomizeSelected
+                    ? 'border-2 border-blue-500 shadow-sm' 
                     : 'border border-gray-200 hover:border-gray-300'
                 }`}
                 onClick={() => setSelectedTemplate('customize1')}
@@ -241,15 +223,40 @@ const SelectTemplate = ({
                   type="radio" 
                   name="template" 
                   className="absolute top-4 left-4 w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500 cursor-pointer" 
-                  checked={selectedTemplate.startsWith('customize')}
+                  checked={isCustomizeSelected}
                   onChange={() => setSelectedTemplate('customize1')}
                 />
-                <div className="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
-                  <Pen className="w-6 h-6 text-green-600" />
+                <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-3">
+                  <Pen className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-center font-medium text-slate-800 mb-1">Customize template</h3>
-                <p className="text-center text-sm text-gray-500 px-2 leading-relaxed">
-                  Create a custom offer letter template
+                <h3 className="text-center font-medium text-slate-800 mb-1 text-sm">Designer Layouts</h3>
+                <p className="text-center text-xs text-gray-500 px-1 leading-relaxed">
+                  Modern header & color layouts for your brand
+                </p>
+              </div>
+
+              {/* Custom Own Offer Letter Card */}
+              <div 
+                className={`rounded-xl p-5 relative cursor-pointer bg-white transition-colors ${
+                  isCustomOwnSelected
+                    ? 'border-2 border-blue-500 shadow-sm' 
+                    : 'border border-gray-200 hover:border-gray-300'
+                }`}
+                onClick={() => setSelectedTemplate('custom_editor')}
+              >
+                <input 
+                  type="radio" 
+                  name="template" 
+                  className="absolute top-4 left-4 w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500 cursor-pointer" 
+                  checked={isCustomOwnSelected}
+                  onChange={() => setSelectedTemplate('custom_editor')}
+                />
+                <div className="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center mx-auto mb-3">
+                  <Upload className="w-5 h-5 text-purple-600" />
+                </div>
+                <h3 className="text-center font-medium text-slate-800 mb-1 text-sm">Your Own Offer Letter</h3>
+                <p className="text-center text-xs text-gray-500 px-1 leading-relaxed">
+                  Write your own template or upload your PDF
                 </p>
               </div>
             </div>
@@ -257,26 +264,22 @@ const SelectTemplate = ({
             {/* Template Preview Section */}
             {selectedTemplate === 'default' ? (
               <div className="border border-gray-100 rounded-xl p-6 bg-white shadow-[0_0_15px_rgba(0,0,0,0.03)]">
-                <h3 className="text-sm font-medium mb-4 text-slate-800">Template preview</h3>
+                <h3 className="text-sm font-medium mb-4 text-slate-800">Live Template Preview</h3>
                 <div className="bg-[#f0f4fc] rounded-lg p-5 flex gap-6 items-center">
                   <div 
-                    className="w-20 h-28 bg-white shadow-sm border border-gray-200 rounded shrink-0 overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all"
-                    onClick={() => openPreview(templateImages.default[selectedColor], 'Default Template')}
+                    className="bg-white shadow-sm border border-gray-200 rounded shrink-0 overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all"
+                    onClick={() => openPreview('default', 'Default Template')}
                   >
-                    <img 
-                      src={templateImages.default[selectedColor]} 
-                      alt="Template Preview" 
-                      className="w-full h-full object-cover"
-                    />
+                    <OfferLetterPreviewFrame data={buildPreviewData('default')} scale={0.11} title="Default Template Preview" />
                   </div>
                   <div className="flex flex-col items-start">
-                    <h4 className="font-semibold text-slate-900 mb-1">Default Template</h4>
+                    <h4 className="font-semibold text-slate-900 mb-1">Default Offer Letter</h4>
                     <p className="text-xs text-gray-600 mb-3 leading-relaxed">
-                      Professional offer letter template with standard terms and conditions
+                      Clean, brand-neutral offer letter using your own organization name, logo, and theme color.
                     </p>
                     <button 
                       type="button"
-                      onClick={() => openPreview(templateImages.default[selectedColor], 'Default Template')}
+                      onClick={() => openPreview('default', 'Default Template')}
                       className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
                     >
                       Preview Template
@@ -284,104 +287,151 @@ const SelectTemplate = ({
                   </div>
                 </div>
               </div>
+            ) : isCustomizeSelected ? (
+              <div className="flex flex-col gap-6">
+                {[
+                  {
+                    key: 'customize1',
+                    title: 'Designer Layout 1',
+                    desc: 'Centered logo with modern opposing wave header and clean border footer.',
+                  },
+                  {
+                    key: 'customize2',
+                    title: 'Designer Layout 2',
+                    desc: 'Left-aligned logo with geometric accent stripes and clean contact bar.',
+                  },
+                ].map((tpl) => (
+                  <div 
+                    key={tpl.key}
+                    className={`border rounded-xl p-6 bg-white shadow-[0_0_15px_rgba(0,0,0,0.03)] cursor-pointer transition-all ${
+                      selectedTemplate === tpl.key ? 'border-blue-500 ring-1 ring-blue-500' : 'border-gray-100'
+                    }`}
+                    onClick={() => setSelectedTemplate(tpl.key)}
+                  >
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-sm font-medium text-slate-800">Live Template Preview</h3>
+                      <input 
+                        type="radio" 
+                        name="subTemplate" 
+                        checked={selectedTemplate === tpl.key}
+                        onChange={() => setSelectedTemplate(tpl.key)}
+                        className="w-4 h-4 text-blue-600 cursor-pointer"
+                      />
+                    </div>
+                    <div className="bg-[#f0f4fc] rounded-lg p-5 flex gap-6 items-center">
+                      <div 
+                        className="bg-white shadow-sm border border-gray-200 rounded shrink-0 overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openPreview(tpl.key, tpl.title);
+                        }}
+                      >
+                        <OfferLetterPreviewFrame data={buildPreviewData(tpl.key)} scale={0.11} title={`${tpl.title} Preview`} />
+                      </div>
+                      <div className="flex flex-col items-start">
+                        <h4 className="font-semibold text-slate-900 mb-1">{tpl.title}</h4>
+                        <p className="text-xs text-gray-600 mb-3 leading-relaxed">
+                          {tpl.desc}
+                        </p>
+                        <button 
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openPreview(tpl.key, tpl.title);
+                          }}
+                          className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
+                        >
+                          Preview Template
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             ) : (
               <div className="flex flex-col gap-6">
-                {/* Customize Template 1 */}
+                {/* Custom Offer Letter Editor Option */}
                 <div 
                   className={`border rounded-xl p-6 bg-white shadow-[0_0_15px_rgba(0,0,0,0.03)] cursor-pointer transition-all ${
-                    selectedTemplate === 'customize1' ? 'border-blue-500 ring-1 ring-blue-500' : 'border-gray-100'
+                    selectedTemplate === 'custom_editor' ? 'border-blue-500 ring-1 ring-blue-500' : 'border-gray-100'
                   }`}
-                  onClick={() => setSelectedTemplate('customize1')}
+                  onClick={() => setSelectedTemplate('custom_editor')}
                 >
                   <div className="flex justify-between items-center mb-4">
-                    <h3 className="text-sm font-medium text-slate-800">Template preview</h3>
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-purple-600" />
+                      <h3 className="text-sm font-medium text-slate-800">Option 1: Write Custom Offer Letter</h3>
+                    </div>
                     <input 
                       type="radio" 
-                      name="subTemplate" 
-                      checked={selectedTemplate === 'customize1'}
-                      onChange={() => setSelectedTemplate('customize1')}
+                      name="ownTemplate" 
+                      checked={selectedTemplate === 'custom_editor'}
+                      onChange={() => setSelectedTemplate('custom_editor')}
                       className="w-4 h-4 text-blue-600 cursor-pointer"
                     />
                   </div>
                   <div className="bg-[#f0f4fc] rounded-lg p-5 flex gap-6 items-center">
                     <div 
-                      className="w-20 h-28 bg-white shadow-sm border border-gray-200 rounded shrink-0 overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all"
+                      className="bg-white shadow-sm border border-gray-200 rounded shrink-0 overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all"
                       onClick={(e) => {
                         e.stopPropagation();
-                        openPreview(templateImages.customize1[selectedColor], 'Customize Template 1');
+                        openPreview('custom_editor', 'Custom Offer Letter Editor');
                       }}
                     >
-                      <img 
-                        src={templateImages.customize1[selectedColor]} 
-                        alt="Template Preview" 
-                        className="w-full h-full object-cover"
-                      />
+                      <OfferLetterPreviewFrame data={buildPreviewData('custom_editor')} scale={0.11} title="Custom Editor Preview" />
                     </div>
                     <div className="flex flex-col items-start">
-                      <h4 className="font-semibold text-slate-900 mb-1">Customize Template 1</h4>
+                      <h4 className="font-semibold text-slate-900 mb-1">Custom Letter with Placeholders</h4>
                       <p className="text-xs text-gray-600 mb-3 leading-relaxed">
-                        Professional offer letter template with standard terms and conditions
+                        Write your own custom offer letter wording using dynamic variables like {"{{candidateName}}"}, {"{{position}}"}, and {"{{compensation}}"} with your company letterhead.
                       </p>
                       <button 
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          openPreview(templateImages.customize1[selectedColor], 'Customize Template 1');
+                          openPreview('custom_editor', 'Custom Offer Letter Editor');
                         }}
                         className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
                       >
-                        Preview Template
+                        Preview Letterhead
                       </button>
                     </div>
                   </div>
                 </div>
 
-                {/* Customize Template 2 */}
+                {/* Upload Own PDF Option */}
                 <div 
                   className={`border rounded-xl p-6 bg-white shadow-[0_0_15px_rgba(0,0,0,0.03)] cursor-pointer transition-all ${
-                    selectedTemplate === 'customize2' ? 'border-blue-500 ring-1 ring-blue-500' : 'border-gray-100'
+                    selectedTemplate === 'custom_pdf' ? 'border-blue-500 ring-1 ring-blue-500' : 'border-gray-100'
                   }`}
-                  onClick={() => setSelectedTemplate('customize2')}
+                  onClick={() => setSelectedTemplate('custom_pdf')}
                 >
                   <div className="flex justify-between items-center mb-4">
-                    <h3 className="text-sm font-medium text-slate-800">Template preview</h3>
+                    <div className="flex items-center gap-2">
+                      <FileUp className="w-4 h-4 text-blue-600" />
+                      <h3 className="text-sm font-medium text-slate-800">Option 2: Upload Your Own PDF Offer Letter</h3>
+                    </div>
                     <input 
                       type="radio" 
-                      name="subTemplate" 
-                      checked={selectedTemplate === 'customize2'}
-                      onChange={() => setSelectedTemplate('customize2')}
+                      name="ownTemplate" 
+                      checked={selectedTemplate === 'custom_pdf'}
+                      onChange={() => setSelectedTemplate('custom_pdf')}
                       className="w-4 h-4 text-blue-600 cursor-pointer"
                     />
                   </div>
                   <div className="bg-[#f0f4fc] rounded-lg p-5 flex gap-6 items-center">
-                    <div 
-                      className="w-20 h-28 bg-white shadow-sm border border-gray-200 rounded shrink-0 overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openPreview(templateImages.customize2[selectedColor], 'Customize Template 2');
-                      }}
-                    >
-                      <img 
-                        src={templateImages.customize2[selectedColor]} 
-                        alt="Template Preview" 
-                        className="w-full h-full object-cover"
-                      />
+                    <div className="w-20 h-28 bg-white shadow-sm border border-dashed border-blue-300 rounded shrink-0 flex flex-col items-center justify-center text-blue-600">
+                      <Upload className="w-6 h-6 mb-1" />
+                      <span className="text-[10px] font-semibold">PDF</span>
                     </div>
                     <div className="flex flex-col items-start">
-                      <h4 className="font-semibold text-slate-900 mb-1">Customize Template 2</h4>
+                      <h4 className="font-semibold text-slate-900 mb-1">Upload Ready-Made PDF</h4>
                       <p className="text-xs text-gray-600 mb-3 leading-relaxed">
-                        Professional offer letter template with standard terms and conditions
+                        Already have your own signed company offer letter PDF? Upload it in the next step and send it directly to the candidate.
                       </p>
-                      <button 
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openPreview(templateImages.customize2[selectedColor], 'Customize Template 2');
-                        }}
-                        className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
-                      >
-                        Preview Template
-                      </button>
+                      <span className="text-xs font-medium text-blue-700 bg-blue-100 px-3 py-1 rounded-full">
+                        Upload in next step
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -495,13 +545,15 @@ const SelectTemplate = ({
               </button>
             </div>
             
-            {/* Modal Body - Image Scrollable */}
-            <div className="flex-1 overflow-y-auto p-4 bg-slate-50 flex justify-center">
-              <img 
-                src={previewModal.img} 
-                alt="Template Full View" 
-                className="max-w-full h-[1000px] shadow-lg rounded-sm"
-              />
+            {/* Modal Body - Live A4 Preview */}
+            <div className="flex-1 overflow-y-auto p-6 bg-slate-100 flex justify-center">
+              <div className="shadow-xl border border-gray-200 rounded-sm overflow-hidden bg-white">
+                <OfferLetterPreviewFrame
+                  data={buildPreviewData(previewModal.templateKey || selectedTemplate)}
+                  scale={0.75}
+                  title={`${previewModal.title} Full View`}
+                />
+              </div>
             </div>
             
             {/* Modal Footer */}

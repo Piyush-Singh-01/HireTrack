@@ -2,15 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import img from "../../assets/offerletterimg/rafiki2.png";
 import OfferSuccessModal from './OfferSuccessModal';
 
-/**
- * SendOfferLetter (UI Component)
- * Focused on rendering the Direct/Batch Dispatch layout:
- * - Multi-candidate selection dropdown
- * - Form sections (Company, Greeting, Candidate Details, Details, Responsibilities, Notice, Closing Note, Signature, Agreement)
- * - Sticky illustration and template switch link
- * - Progress indicator when batch dispatching
- * - Success popup modal (OfferSuccessModal)
- */
+
 const SendOfferLetter = ({
   candidate,
   jobId,
@@ -147,7 +139,7 @@ const SendOfferLetter = ({
                     name="website"
                     value={formData.website || ''}
                     onChange={onChange}
-                    placeholder="www.techjose.com" 
+                    placeholder="https://www.yourcompany.com" 
                     className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500" 
                   />
                 </div>

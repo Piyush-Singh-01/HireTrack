@@ -4,15 +4,9 @@ import img from "../../assets/offerletterimg/rafiki2.png";
 import { Loader2 } from 'lucide-react'; 
 import OfferLetterStepper from './OfferLetterStepper';
 import OfferSuccessModal from './OfferSuccessModal';
+import OfferLetterPreviewFrame from './OfferLetterPreviewFrame';
 
-/**
- * ReviewAndSend (UI Component)
- * Focused on rendering the Step 3 Read-only Review layout:
- * - Read-only fields across all 9 configuration sections
- * - Rafiki illustration banner
- * - Action footer ("Previous" & "Send Offer Letter" with loader)
- * - Success popup modal (OfferSuccessModal)
- */
+
 const ReviewAndSend = ({
   formData: propFormData,
   logo: propLogo,
@@ -284,10 +278,17 @@ const ReviewAndSend = ({
           </div>
         </div>
 
-        {/* Right Illustration Content */}
+        {/* Right Live Offer Letter Preview */}
         <div className="hidden lg:flex flex-col items-center w-[30vw] xl:w-[30vw]">
-          <div className="sticky top-12 w-full h-[400px] flex items-center justify-center">
-            <img src={img} alt="Checklist Illustration" className="max-w-full h-auto" />
+          <div className="sticky top-8 w-full bg-[#f0f4fc] rounded-2xl p-5 border border-slate-200 flex flex-col items-center gap-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 w-full">Final Document Preview</span>
+            <div className="bg-white shadow-lg border border-slate-200 rounded-md overflow-hidden w-full flex justify-center">
+              <OfferLetterPreviewFrame
+                data={{ ...formData, logo }}
+                scale={0.36}
+                title="Final Offer Letter Preview"
+              />
+            </div>
           </div>
         </div>
       </div>

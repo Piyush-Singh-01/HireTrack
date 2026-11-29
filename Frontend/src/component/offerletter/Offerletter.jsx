@@ -2,22 +2,12 @@ import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import img from "../../assets/offerletterimg/rafiki1.png";
 import JoiningInstructionsModal from '../position/candidatePage/JoiningInstructionsModal';
-import { ClipboardList } from 'lucide-react';
+import { ClipboardList, Upload, FileText, Sparkles } from 'lucide-react';
 import OfferLetterStepper from './OfferLetterStepper';
+import OfferLetterPreviewFrame from './OfferLetterPreviewFrame';
+import { CUSTOM_PLACEHOLDERS } from '../../utils/offerLetterPreview';
 
-/**
- * Offerletter (UI Component)
- * Focused on rendering the Step 2 Offer Letter configuration form:
- * - 1. Company Details (name, address, website, logo)
- * - 2. Greeting & Candidate Details (salutation, candidate name, intro paragraph, date)
- * - 3. Terms & Conditions (role, duration, start/end date, notice period, location)
- * - 4. Compensation (internship vs employee, stipend vs salary)
- * - 5. Responsibilities
- * - 6. Notice & Closing Note
- * - 7. Signature & PDF Agreement
- * - 8. Onboarding Details Modal
- * - Action buttons ("Previous" and "Next: Review and send")
- */
+
 const Offerletter = ({
   jobId,
   candidate,
@@ -38,6 +28,9 @@ const Offerletter = ({
   onRemoveSignature = () => {},
   onAgreementChange = () => {},
   onRemoveAgreement = () => {},
+  onCustomPdfChange = () => {},
+  onRemoveCustomPdf = () => {},
+  onInsertPlaceholder = () => {},
   onProceedReview = () => {},
   onBackToTemplate = () => {},
 }) => {
@@ -46,10 +39,16 @@ const Offerletter = ({
   const fileInputRef = useRef(null);
   const signatureInputRef = useRef(null);
   const agreementInputRef = useRef(null);
+  const customPdfInputRef = useRef(null);
 
   const triggerFileInput = () => fileInputRef.current?.click();
   const triggerSignatureInput = () => signatureInputRef.current?.click();
   const triggerAgreementInput = () => agreementInputRef.current?.click();
+  const triggerCustomPdfInput = () => customPdfInputRef.current?.click();
+
+  const activeTemplate = formData.selectedTemplate || selectedTemplate || 'default';
+  const isCustomPdf = activeTemplate === 'custom_pdf';
+  const isCustomEditor = activeTemplate === 'custom_editor';
 
   if (isTemplateLoading) {
     return <div className="p-8 text-center text-gray-500">Loading offer letter template...</div>;
@@ -84,6 +83,99 @@ const Offerletter = ({
         
         {/* Left Form Content */}
         <div className="flex-1 max-w-3xl pb-24">
+
+          {isCustomPdf && (
+            <div className="mb-8 p-6 rounded-2xl border border-blue-200 bg-blue-50/40">
+              <div className="flex items-center gap-2 mb-2">
+                <Upload className="w-5 h-5 text-blue-600" />
+                <h3 className="text-blue-700 font-semibold text-lg">Upload Your Own Offer Letter (PDF)*</h3>
+              </div>
+              <p className="text-xs text-slate-600 mb-4">
+                Upload your company&apos;s pre-made offer letter PDF (max 5MB). This PDF will be sent directly to the candidate as their official Offer Letter attachment.
+              </p>
+
+              <input
+                type="file"
+                ref={customPdfInputRef}
+                onChange={onCustomPdfChange}
+                className="hidden"
+                accept=".pdf,application/pdf"
+              />
+
+              {formData.customPdf ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between bg-white border border-blue-200 rounded-xl p-4">
+                    <div className="flex items-center gap-3">
+                      <FileText className="w-8 h-8 text-red-500 shrink-0" />
+                      <div>
+                        <p className="text-sm font-semibold text-slate-800">{formData.customPdfName || 'Custom_Offer_Letter.pdf'}</p>
+                        <p className="text-xs text-emerald-600 font-medium">Ready to send</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={triggerCustomPdfInput}
+                        className="px-3 py-1.5 text-xs font-semibold border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 cursor-pointer"
+                      >
+                        Replace PDF
+                      </button>
+                      <button
+                        type="button"
+                        onClick={onRemoveCustomPdf}
+                        className="px-3 py-1.5 text-xs font-semibold border border-red-200 text-red-600 rounded-lg hover:bg-red-50 cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                  <div className="h-[360px] rounded-xl overflow-hidden border border-slate-200 bg-white">
+                    <iframe src={formData.customPdf} title="Uploaded Offer Letter PDF" className="w-full h-full border-0" />
+                  </div>
+                </div>
+              ) : (
+                <div
+                  onClick={triggerCustomPdfInput}
+                  className="border-2 border-dashed border-blue-300 rounded-xl p-8 flex flex-col items-center justify-center bg-white hover:bg-blue-50/50 transition-colors cursor-pointer"
+                >
+                  <Upload className="w-10 h-10 text-blue-500 mb-2" />
+                  <p className="text-sm font-semibold text-slate-700">Click to upload your Offer Letter PDF</p>
+                  <p className="text-xs text-slate-400 mt-1">PDF up to 5MB</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {isCustomEditor && (
+            <div className="mb-8 p-6 rounded-2xl border border-purple-200 bg-purple-50/30">
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="w-5 h-5 text-purple-600" />
+                <h3 className="text-purple-700 font-semibold text-lg">Write Your Own Offer Letter Template*</h3>
+              </div>
+              <p className="text-xs text-slate-600 mb-3">
+                Customize your complete offer letter wording below. Click any tag to insert dynamic candidate &amp; job values (use blank lines between paragraphs and start lines with <code>•</code> for bullet lists).
+              </p>
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {CUSTOM_PLACEHOLDERS.map((ph) => (
+                  <button
+                    key={ph.key}
+                    type="button"
+                    onClick={() => onInsertPlaceholder(ph.key)}
+                    className="px-2.5 py-1 text-[11px] font-medium bg-white border border-purple-200 text-purple-700 rounded-full hover:bg-purple-100 transition-colors cursor-pointer"
+                  >
+                    + {ph.label}
+                  </button>
+                ))}
+              </div>
+              <textarea
+                name="customBody"
+                value={formData.customBody || ''}
+                onChange={onChange}
+                placeholder="Write your custom offer letter content..."
+                className="w-full border border-purple-200 bg-white rounded-xl px-4 py-3 text-sm min-h-[260px] focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 leading-relaxed"
+              />
+            </div>
+          )}
           
           {/* 1. Company Details */}
           <div className="mb-8">
@@ -97,12 +189,12 @@ const Offerletter = ({
                     name="companyName"
                     value={formData.companyName || ''}
                     onChange={onChange}
-                    placeholder="TECHJOSE" 
+                    placeholder="Your Company Name" 
                     className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500" 
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-1">Company Address<span className="text-red-500">*</span></label>
+                  <label className="block text-sm font-medium text-gray-900 mb-1">Company Address{!isCustomPdf && !isCustomEditor && <span className="text-red-500">*</span>}</label>
                   <textarea 
                     name="companyAddress"
                     value={formData.companyAddress || ''}
@@ -111,13 +203,13 @@ const Offerletter = ({
                   ></textarea>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-1">Website<span className="text-red-500">*</span></label>
+                  <label className="block text-sm font-medium text-gray-900 mb-1">Website{!isCustomPdf && !isCustomEditor && <span className="text-red-500">*</span>}</label>
                   <input 
                     type="text" 
                     name="website"
                     value={formData.website || ''}
                     onChange={onChange}
-                    placeholder="www.techjose.com" 
+                    placeholder="https://www.yourcompany.com" 
                     className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500" 
                   />
                 </div>
@@ -626,14 +718,22 @@ const Offerletter = ({
 
         </div>
 
-        {/* Right Illustration Content */}
+        {/* Right Live Preview Content */}
         <div className="hidden lg:flex flex-col items-center w-[30vw] xl:w-[30vw]">
-          <div className="sticky top-12 w-full h-[400px] flex items-center justify-center rounded-xl">
-             <img 
-               src={img} 
-               alt="Checklist Illustration" 
-               className="max-w-full h-auto"
-             />
+          <div className="sticky top-8 w-full bg-[#f0f4fc] rounded-2xl p-5 border border-slate-200 flex flex-col items-center gap-3">
+             <div className="w-full flex items-center justify-between">
+               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Live Document Preview</span>
+               <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 capitalize">
+                 {activeTemplate.replace('_', ' ')}
+               </span>
+             </div>
+             <div className="bg-white shadow-lg border border-slate-200 rounded-md overflow-hidden">
+               <OfferLetterPreviewFrame
+                 data={{ ...formData, logo, selectedTemplate: activeTemplate, selectedColor }}
+                 scale={0.36}
+                 title="Live Offer Letter Preview"
+               />
+             </div>
           </div>
         </div>
 

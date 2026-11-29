@@ -36,7 +36,8 @@ const createUserAndRole = async (req, res) => {
     }
 
     //  Check for existing email/contact in the same company
-    const emailExists = await UserAndRole.findOne({ Email, companyCode: req.user.companyCode });
+    const normalizedEmail = Email.trim().toLowerCase();
+    const emailExists = await UserAndRole.findOne({ Email: normalizedEmail, companyCode: req.user.companyCode });
     if (emailExists) return res.status(400).json({ success: false, message: "Email already exists in this company" });
 
     const contactExists = await UserAndRole.findOne({ ContactNumber, companyCode: req.user.companyCode });

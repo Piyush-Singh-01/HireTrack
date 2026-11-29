@@ -5,6 +5,7 @@ import { useGetOfferLetterTemplate } from "../../hooks/useOfferLetterTemplate";
 import { useViewDetails } from "../../hooks/useViewDetails";
 import { useGetProfile } from "../../hooks/settings/useGetProfile";
 import { useToast } from "../../utils/ToastContext";
+import { DEFAULT_CUSTOM_BODY } from "../../utils/offerLetterPreview";
 
 
 const OfferLetterPage = (props) => {
@@ -50,6 +51,9 @@ const OfferLetterPage = (props) => {
     agreement: null,
     employmentType: "Internship",
     salary: "",
+    customBody: DEFAULT_CUSTOM_BODY,
+    customPdf: null,
+    customPdfName: "",
   };
 
   const [formData, setFormData] = useState(initialFormState);
@@ -76,7 +80,7 @@ const OfferLetterPage = (props) => {
     if (isTemplateLoading) return;
 
     const role = jobDetails?.jobTitle || candidate?.jobDetails?.jobTitle || candidate?.position || "";
-    const company = profileData?.organizationName || profileData?.userName || "TECH JOSE";
+    const company = profileData?.organizationName || profileData?.companyName || profileData?.userName || "Your Company";
     const address = profileData?.companyAddress || "";
 
     // Clean bullet points from responsibilities
@@ -182,6 +186,41 @@ const OfferLetterPage = (props) => {
     setFormData((prev) => ({ ...prev, agreement: null }));
   };
 
+  // Custom Offer Letter PDF upload handler
+  const handleCustomPdfChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.type !== "application/pdf") {
+      showToast("Please upload a valid PDF file for your offer letter", "error");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      showToast("PDF file must be smaller than 5MB", "error");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setFormData((prev) => ({
+        ...prev,
+        customPdf: reader.result,
+        customPdfName: file.name,
+      }));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemoveCustomPdf = () => {
+    setFormData((prev) => ({ ...prev, customPdf: null, customPdfName: "" }));
+  };
+
+  const handleInsertPlaceholder = (placeholderKey) => {
+    const token = `{{${placeholderKey}}}`;
+    setFormData((prev) => ({
+      ...prev,
+      customBody: prev.customBody ? `${prev.customBody} ${token}` : token,
+    }));
+  };
+
   // Validation and step navigation to Review (Step 3)
   const handleProceedReview = () => {
     if (!jobDetails?.joiningInstructions) {
@@ -189,48 +228,90 @@ const OfferLetterPage = (props) => {
       return;
     }
 
-    const requiredFields = [
-      { key: "companyName", label: "Company Name" },
-      { key: "companyAddress", label: "Company Address" },
-      { key: "salutation", label: "Salutation" },
-      { key: "candidateName", label: "Candidate Name" },
-      { key: "introParagraph", label: "Intro Paragraph" },
-      { key: "date", label: "Date" },
-      { key: "position", label: "Position / Role" },
-      { key: "duration", label: "Duration" },
-      { key: "startDate", label: "Start Date" },
-      { key: "location", label: "Location" },
-      { key: "responsibilities", label: "Responsibilities" },
-      { key: "notice", label: "Notice" },
-      { key: "closingNote", label: "Closing Note" },
-      { key: "website", label: "Website" },
-    ];
+    const activeTemplate = formData.selectedTemplate || selectedTemplate || "default";
 
-    if (formData.employmentType === "Employee") {
-      requiredFields.push({ key: "salary", label: "Salary" });
+    if (activeTemplate === "custom_pdf") {
+      if (!formData.companyName?.trim()) {
+        showToast("Company Name is required", "error");
+        return;
+      }
+      if (!formData.candidateName?.trim()) {
+        showToast("Candidate Name is required", "error");
+        return;
+      }
+      if (!formData.position?.trim()) {
+        showToast("Position / Role is required", "error");
+        return;
+      }
+      if (!formData.customPdf) {
+        showToast("Please upload your custom Offer Letter PDF", "error");
+        return;
+      }
+    } else if (activeTemplate === "custom_editor") {
+      const editorRequired = [
+        { key: "companyName", label: "Company Name" },
+        { key: "candidateName", label: "Candidate Name" },
+        { key: "position", label: "Position / Role" },
+        { key: "customBody", label: "Custom Offer Letter Content" },
+      ];
+      for (const field of editorRequired) {
+        if (!formData[field.key]?.trim()) {
+          showToast(`${field.label} is required`, "error");
+          return;
+        }
+      }
+      if (!logo) {
+        showToast("Company Logo is required", "error");
+        return;
+      }
+      if (!formData.signature) {
+        showToast("Signature is required", "error");
+        return;
+      }
     } else {
-      requiredFields.push({ key: "endDate", label: "End Date" });
-      requiredFields.push({ key: "stipend", label: "Stipend" });
-    }
+      const requiredFields = [
+        { key: "companyName", label: "Company Name" },
+        { key: "companyAddress", label: "Company Address" },
+        { key: "salutation", label: "Salutation" },
+        { key: "candidateName", label: "Candidate Name" },
+        { key: "introParagraph", label: "Intro Paragraph" },
+        { key: "date", label: "Date" },
+        { key: "position", label: "Position / Role" },
+        { key: "duration", label: "Duration" },
+        { key: "startDate", label: "Start Date" },
+        { key: "location", label: "Location" },
+        { key: "responsibilities", label: "Responsibilities" },
+        { key: "notice", label: "Notice" },
+        { key: "closingNote", label: "Closing Note" },
+        { key: "website", label: "Website" },
+      ];
 
-    for (const field of requiredFields) {
-      if (!formData[field.key]?.trim()) {
-        showToast(`${field.label} is required`, "error");
+      if (formData.employmentType === "Employee") {
+        requiredFields.push({ key: "salary", label: "Salary" });
+      } else {
+        requiredFields.push({ key: "endDate", label: "End Date" });
+        requiredFields.push({ key: "stipend", label: "Stipend" });
+      }
+
+      for (const field of requiredFields) {
+        if (!formData[field.key]?.trim()) {
+          showToast(`${field.label} is required`, "error");
+          return;
+        }
+      }
+
+      if (!logo) {
+        showToast("Company Logo is required", "error");
+        return;
+      }
+
+      if (!formData.signature) {
+        showToast("Signature is required", "error");
         return;
       }
     }
 
-    if (!logo) {
-      showToast("Company Logo is required", "error");
-      return;
-    }
-
-    if (!formData.signature) {
-      showToast("Signature is required", "error");
-      return;
-    }
-
-    const finalFormData = { ...formData };
+    const finalFormData = { ...formData, selectedTemplate: activeTemplate };
     if (finalFormData.noticePeriod && /^\d+$/.test(finalFormData.noticePeriod.trim())) {
       finalFormData.noticePeriod = `${finalFormData.noticePeriod.trim()} Working Days`;
     }
@@ -268,6 +349,9 @@ const OfferLetterPage = (props) => {
       onRemoveSignature={handleRemoveSignature}
       onAgreementChange={handleAgreementChange}
       onRemoveAgreement={handleRemoveAgreement}
+      onCustomPdfChange={handleCustomPdfChange}
+      onRemoveCustomPdf={handleRemoveCustomPdf}
+      onInsertPlaceholder={handleInsertPlaceholder}
       onProceedReview={handleProceedReview}
       onBackToTemplate={handleBackToTemplate}
       {...props}

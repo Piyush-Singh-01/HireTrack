@@ -5,6 +5,7 @@ import { useGetOfferLetterTemplate, useSaveOfferLetterTemplate } from "../../hoo
 import { useGetProfile } from "../../hooks/settings/useGetProfile";
 import { useViewDetails } from "../../hooks/useViewDetails";
 import { useToast } from "../../utils/ToastContext";
+import { DEFAULT_CUSTOM_BODY } from "../../utils/offerLetterPreview";
 
 
 const OfferLetterTemplatePage = (props) => {
@@ -44,6 +45,10 @@ const OfferLetterTemplatePage = (props) => {
     website: "",
     agreement: null,
     selectedColor: "blue",
+    selectedTemplate: "default",
+    customBody: DEFAULT_CUSTOM_BODY,
+    customPdf: null,
+    customPdfName: "",
     employmentType: "Internship",
     salary: "",
   };
@@ -119,6 +124,44 @@ const OfferLetterTemplatePage = (props) => {
 
   const handleColorSelect = (colorId) => {
     setFormData((prev) => ({ ...prev, selectedColor: colorId }));
+  };
+
+  const handleTemplateSelect = (templateId) => {
+    setFormData((prev) => ({ ...prev, selectedTemplate: templateId }));
+  };
+
+  const handleCustomPdfChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.type !== "application/pdf") {
+      showToast("Please upload a valid PDF file", "error");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      showToast("PDF file must be smaller than 5MB", "error");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setFormData((prev) => ({
+        ...prev,
+        customPdf: reader.result,
+        customPdfName: file.name,
+      }));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemoveCustomPdf = () => {
+    setFormData((prev) => ({ ...prev, customPdf: null, customPdfName: "" }));
+  };
+
+  const handleInsertPlaceholder = (placeholderKey) => {
+    const token = `{{${placeholderKey}}}`;
+    setFormData((prev) => ({
+      ...prev,
+      customBody: prev.customBody ? `${prev.customBody} ${token}` : token,
+    }));
   };
 
   const handleLogoChange = (e) => {
@@ -205,6 +248,10 @@ const OfferLetterTemplatePage = (props) => {
       refetchJobDetails={refetchJobDetails}
       onChange={handleChange}
       onColorSelect={handleColorSelect}
+      onTemplateSelect={handleTemplateSelect}
+      onCustomPdfChange={handleCustomPdfChange}
+      onRemoveCustomPdf={handleRemoveCustomPdf}
+      onInsertPlaceholder={handleInsertPlaceholder}
       onLogoChange={handleLogoChange}
       onRemoveLogo={handleRemoveLogo}
       onSignatureChange={handleSignatureChange}

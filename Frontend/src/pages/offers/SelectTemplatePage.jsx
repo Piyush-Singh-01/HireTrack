@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import SelectTemplate from "../../component/offerletter/SelectTemplate";
 import { useViewDetails } from "../../hooks/useViewDetails";
+import { useGetProfile } from "../../hooks/settings/useGetProfile";
+import { useGetOfferLetterTemplate } from "../../hooks/useOfferLetterTemplate";
 
 
 const SelectTemplatePage = (props) => {
@@ -13,17 +15,19 @@ const SelectTemplatePage = (props) => {
   const jobId = props.jobId !== undefined ? props.jobId : state.jobId;
   const candidate = props.candidate !== undefined ? props.candidate : state.candidate;
 
-  // Fetch job details for role, department, and company information
+  // Fetch job details, organization profile, and saved template for live previews
   const { jobDescription } = useViewDetails(jobId);
+  const { data: profileData } = useGetProfile();
+  const { data: existingTemplate } = useGetOfferLetterTemplate(jobId);
 
   // Template and Theme selection state
-  const [selectedTemplate, setSelectedTemplate] = useState("default");
-  const [selectedColor, setSelectedColor] = useState("blue");
+  const [selectedTemplate, setSelectedTemplate] = useState(state.selectedTemplate || "default");
+  const [selectedColor, setSelectedColor] = useState(state.selectedColor || "blue");
 
   // Template preview modal state
   const [previewModal, setPreviewModal] = useState({
     isOpen: false,
-    img: null,
+    templateKey: null,
     title: "",
   });
 
@@ -80,10 +84,10 @@ const SelectTemplatePage = (props) => {
     }
   };
 
-  const handleOpenPreview = (img, title) => {
+  const handleOpenPreview = (templateKey, title) => {
     setPreviewModal({
       isOpen: true,
-      img,
+      templateKey,
       title,
     });
   };
@@ -91,7 +95,7 @@ const SelectTemplatePage = (props) => {
   const handleClosePreview = () => {
     setPreviewModal({
       isOpen: false,
-      img: null,
+      templateKey: null,
       title: "",
     });
   };
@@ -117,6 +121,8 @@ const SelectTemplatePage = (props) => {
       jobId={jobId}
       candidate={candidate}
       jobDescription={jobDescription}
+      profileData={profileData}
+      existingTemplate={existingTemplate}
       selectedTemplate={selectedTemplate}
       onSelectTemplate={setSelectedTemplate}
       selectedColor={selectedColor}

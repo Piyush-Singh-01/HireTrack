@@ -1,21 +1,4 @@
-import fs from 'fs';
-import path from 'path';
-
-// Load watermark logo as base64
-let bgLogoBase64 = "";
-try {
-  const base64Path = path.join(process.cwd(), 'src', 'common', 'utils', 'bglogo_base64.txt');
-  if (fs.existsSync(base64Path)) {
-    bgLogoBase64 = fs.readFileSync(base64Path, 'utf8').trim();
-    if (!bgLogoBase64.startsWith('data:')) {
-      bgLogoBase64 = `data:image/png;base64,${bgLogoBase64}`;
-    }
-  }
-} catch (error) {
-  console.error("Error loading bglogo_base64.txt:", error);
-}
-
-// Extracted from /offerletter/<Template>/<color>.html reference files
+// Extracted from offer letter color theme presets
 export const COLOR_PALETTES = {
   blue: {
     primary:        '#10859A',
@@ -87,9 +70,17 @@ const buildCssVars = (p) => `
     --muted:                     #4c5b78;
     --paper:                     #ffffff;
     --page-bg:                   ${p.pageBg};
-    --watermark-opacity:         0.5;
+    --watermark-opacity:         0.06;
   }
 `;
+
+const escapeHtml = (str = "") =>
+  String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 // Build responsibilities <ul> list HTML
 const buildResponsibilities = (responsibilities) =>
@@ -135,6 +126,27 @@ const buildSignature = (signature, senderName) => {
     return `<img class="signature-image" src="${signature}" alt="${senderName || ''} signature">`;
   }
   return '';
+};
+
+// Build subtle company watermark from the tenant's own logo
+const buildWatermark = (logo) => {
+  if (logo && (logo.startsWith("http") || logo.startsWith("data:"))) {
+    return `<img class="watermark" src="${logo}" alt="">`;
+  }
+  return '';
+};
+
+const formatCompValue = (val) => {
+  if (!val) return '';
+  if (val === 'Unpaid Internship') return val;
+  const str = val.trim();
+  if (/^\d+$/.test(str)) {
+    return `₹${Number(str).toLocaleString('en-IN')} per month`;
+  }
+  if (!str.includes('₹') && !str.includes('$') && /^\d/.test(str)) {
+    return '₹' + str;
+  }
+  return str;
 };
 
 // Shared content body (same across all 3 layouts)
@@ -248,7 +260,7 @@ export const getDefaultHtml = (data) => {
   const p  = getPalette(data.selectedColor);
   const gs = p.gradientStart, ge = p.gradientEnd;
   const logoHtml = buildLogo(data.logo, data.companyName);
-  const watermark = bgLogoBase64 ? `<img class="watermark" src="${bgLogoBase64}" alt="">` : '';
+  const watermark = buildWatermark(data.logo);
 
   const extraCss = `
     .top-band { height: 102px; position: relative; background: transparent; }
@@ -303,7 +315,6 @@ export const getDefaultHtml = (data) => {
   return wrapDoc(buildCssVars(p), extraCss, body);
 };
 
-
 // =============================================================================
 // CUSTOMIZE 1 TEMPLATE
 // Top: opposing wave curves | Logo: centered | Footer: horizontal separator line
@@ -312,7 +323,7 @@ export const getCustomize1Html = (data) => {
   const p  = getPalette(data.selectedColor);
   const gs = p.gradientStart, ge = p.gradientEnd;
   const logoHtml = buildLogo(data.logo, data.companyName);
-  const watermark = bgLogoBase64 ? `<img class="watermark" src="${bgLogoBase64}" alt="">` : '';
+  const watermark = buildWatermark(data.logo);
 
   const extraCss = `
     .top-band { height: 51px; position: relative; background: transparent; }
@@ -364,7 +375,7 @@ export const getCustomize2Html = (data) => {
   const p  = getPalette(data.selectedColor);
   const gs = p.gradientStart, ge = p.gradientEnd;
   const logoHtml = buildLogo(data.logo, data.companyName);
-  const watermark = bgLogoBase64 ? `<img class="watermark" src="${bgLogoBase64}" alt="">` : '';
+  const watermark = buildWatermark(data.logo);
 
   const extraCss = `
     .top-band { position: absolute; top: 0; right: 0; height: 133px; z-index: 1; }
@@ -411,6 +422,119 @@ export const getCustomize2Html = (data) => {
         </defs>
       </svg>
     </div>
+  </section>`;
+
+  return wrapDoc(buildCssVars(p), extraCss, body);
+};
+
+// Substitute dynamic {{placeholders}} for custom user-authored offer letters
+const renderCustomPlaceholders = (templateText, data) => {
+  const isEmployee = data.employmentType === "Employee";
+  const compValue = formatCompValue(isEmployee ? data.salary : data.stipend);
+  const replacements = {
+    candidateName: data.candidateName || "",
+    salutation: data.salutation || "Dear",
+    companyName: data.companyName || "Your Company",
+    companyAddress: data.companyAddress || "",
+    position: data.position || "",
+    employmentType: data.employmentType || "Internship",
+    duration: data.duration || (isEmployee ? "Full-time" : "6 months"),
+    startDate: data.startDate || "",
+    endDate: data.endDate || "",
+    location: data.location || "Remote",
+    salary: formatCompValue(data.salary || ""),
+    stipend: formatCompValue(data.stipend || ""),
+    compensation: compValue,
+    noticePeriod: data.noticePeriod || "One week (5 working days)",
+    responsibilities: data.responsibilities || "",
+    joiningInstructions: data.joiningInstructions || "",
+    notice: data.notice || "",
+    closingNote: data.closingNote || "",
+    senderName: data.senderName || "",
+    senderTitle: data.senderTitle || "",
+    phone: data.phone || "",
+    email: data.email || "",
+    website: data.website || "",
+    date: data.date || new Date().toISOString().split("T")[0],
+  };
+
+  let output = String(templateText || "");
+  for (const [key, val] of Object.entries(replacements)) {
+    output = output.replace(new RegExp(`\\{\\{\\s*${key}\\s*\\}\\}`, "gi"), String(val));
+  }
+  return output;
+};
+
+const formatCustomBodyHtml = (renderedText) => {
+  const blocks = String(renderedText || "").split(/\n\s*\n/);
+  return blocks
+    .map((block) => {
+      const lines = block
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+      if (lines.length === 0) return "";
+      const isList = lines.every((l) => /^[•\-*]/.test(l));
+      if (isList) {
+        const items = lines
+          .map((l) => `<li>${escapeHtml(l.replace(/^[•\-*]\s*/, ""))}</li>`)
+          .join("");
+        return `<ul>${items}</ul>`;
+      }
+      return `<p>${lines.map((l) => escapeHtml(l)).join("<br/>")}</p>`;
+    })
+    .filter(Boolean)
+    .join("\n");
+};
+
+// CUSTOM EDITOR TEMPLATE (User-authored letter with clean letterhead)
+export const getCustomEditorHtml = (data) => {
+  const p = getPalette(data.selectedColor);
+  const logoHtml = buildLogo(data.logo, data.companyName);
+  const watermark = buildWatermark(data.logo);
+  const sigHtml = buildSignature(data.signature, data.senderName);
+  const fallbackBody = `${data.salutation || "Dear"} {{candidateName}},\n\nWe are pleased to offer you the position of {{position}} ({{employmentType}}) at {{companyName}}.\n\nStart Date: {{startDate}}\nLocation: {{location}}\nCompensation: {{compensation}}\n\nWe look forward to welcoming you to our team.`;
+  const renderedText = renderCustomPlaceholders(data.customBody?.trim() || fallbackBody, data);
+  const bodyHtml = formatCustomBodyHtml(renderedText);
+
+  const extraCss = `
+    .top-accent { height: 10px; background: var(--brand-gradient-horizontal); }
+    .header-bar { display: flex; justify-content: space-between; align-items: center; padding: 36px 62px 20px; border-bottom: 1.5px solid #e2e8f0; position: relative; z-index: 2; }
+    .header-meta { text-align: right; font-size: 11px; color: var(--muted); line-height: 1.5; max-width: 280px; }
+    .header-meta strong { display: block; font-size: 15px; color: var(--primary-deep); margin-bottom: 2px; }
+    .content { position: relative; z-index: 2; padding: 32px 62px 120px; }
+    .content h1 { text-align: left; font-size: 20px; margin-bottom: 18px; letter-spacing: 0.04em; }
+    .footer { position: absolute; left: 62px; right: 62px; bottom: 38px; z-index: 4; display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid #cbd5e1; color: var(--text); }
+    .bottom-band { height: 8px; background: var(--brand-gradient-horizontal); }
+  `;
+
+  const body = `
+  <section class="offer-letter">
+    <div class="top-accent"></div>
+    <header class="header-bar">
+      <div>${logoHtml}</div>
+      <div class="header-meta">
+        <strong>${escapeHtml(data.companyName || "Your Company")}</strong>
+        ${data.companyAddress ? `<div>${escapeHtml(data.companyAddress)}</div>` : ""}
+        ${data.date ? `<div>Date: ${escapeHtml(data.date)}</div>` : ""}
+      </div>
+    </header>
+    ${watermark}
+    <main class="content">
+      <h1>Offer of Employment</h1>
+      ${bodyHtml}
+      <div class="signature-row">
+        <div><div>Best regards,</div>${sigHtml}</div>
+        <div>Candidate Acceptance,</div>
+      </div>
+      ${
+        data.senderName || data.senderTitle
+          ? `<div class="sender">${escapeHtml(data.senderName || "")}<span class="sender-title">${escapeHtml(data.senderTitle || data.companyName || "")}</span></div>`
+          : ""
+      }
+    </main>
+    ${buildContactFooter(data, "footer")}
+    <div class="bottom-band"></div>
   </section>`;
 
   return wrapDoc(buildCssVars(p), extraCss, body);

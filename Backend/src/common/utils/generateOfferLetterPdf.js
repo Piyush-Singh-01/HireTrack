@@ -5,6 +5,7 @@ import {
     getDefaultHtml,
     getCustomize1Html,
     getCustomize2Html,
+    getCustomEditorHtml,
 } from "./templateDesigns.js";
 
 
@@ -28,6 +29,7 @@ export const generateOfferLetterPdf = async({
     noticePeriod,
     responsibilities,
     notice,
+    joiningInstructions,
     closingNote,
     senderName,
     senderTitle,
@@ -35,6 +37,8 @@ export const generateOfferLetterPdf = async({
     email,
     website,
     signature,
+    customBody,
+    date,
 }) => {
     const data = {
         selectedColor: selectedColor || "blue",
@@ -55,6 +59,7 @@ export const generateOfferLetterPdf = async({
         noticePeriod,
         responsibilities,
         notice,
+        joiningInstructions,
         closingNote,
         senderName,
         senderTitle,
@@ -62,10 +67,14 @@ export const generateOfferLetterPdf = async({
         email,
         website,
         signature,
+        customBody,
+        date,
     };
 
     let html = "";
-    if (selectedTemplate === "customize1") {
+    if (selectedTemplate === "custom_editor") {
+        html = getCustomEditorHtml(data);
+    } else if (selectedTemplate === "customize1") {
         html = getCustomize1Html(data);
     } else if (selectedTemplate === "customize2") {
         html = getCustomize2Html(data);

@@ -17,8 +17,15 @@ const offerLetterTemplateSchema = new mongoose.Schema(
     companyName: { type: String, trim: true },
     companyAddress: { type: String, trim: true },
     logo: { type: String }, // Base64 or URL
-    selectedTemplate: { type: String, default: "default", enum: ["default", "customize1", "customize2"] },
+    selectedTemplate: {
+      type: String,
+      default: "default",
+      enum: ["default", "customize1", "customize2", "custom_editor", "custom_pdf"],
+    },
     selectedColor: { type: String, default: "blue", enum: ["blue", "darkblue", "lightgreen", "pink", "purple"] },
+    customBody: { type: String },
+    customPdf: { type: String }, // Base64 custom offer letter PDF
+    customPdfName: { type: String },
     salutation: { type: String, default: "Dear" },
     candidateName: { type: String, trim: true },
     introParagraph: { type: String },

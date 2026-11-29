@@ -43,45 +43,67 @@ const ReviewAndSendPage = (props) => {
   };
 
   const handleSendOffer = async () => {
-    const requiredFields = [
-      { key: "companyName", label: "Company Name" },
-      { key: "companyAddress", label: "Company Address" },
-      { key: "salutation", label: "Salutation" },
-      { key: "candidateName", label: "Candidate Name" },
-      { key: "introParagraph", label: "Intro Paragraph" },
-      { key: "date", label: "Date" },
-      { key: "position", label: "Position / Role" },
-      { key: "duration", label: "Duration" },
-      { key: "startDate", label: "Start Date" },
-      { key: "location", label: "Location" },
-      { key: "responsibilities", label: "Responsibilities" },
-      { key: "notice", label: "Notice" },
-      { key: "closingNote", label: "Closing Note" },
-      { key: "website", label: "Website" },
-    ];
+    const activeTemplate = formData.selectedTemplate || "default";
 
-    if (formData.employmentType === "Employee") {
-      requiredFields.push({ key: "salary", label: "Salary" });
-    } else {
-      requiredFields.push({ key: "endDate", label: "End Date" });
-      requiredFields.push({ key: "stipend", label: "Stipend" });
-    }
-
-    for (const field of requiredFields) {
-      if (!formData[field.key]?.trim()) {
-        showToast(`${field.label} is required`, "error");
+    if (activeTemplate === "custom_pdf") {
+      if (!formData.companyName?.trim() || !formData.candidateName?.trim() || !formData.position?.trim() || !formData.customPdf) {
+        showToast("Company Name, Candidate Name, Position, and Custom Offer Letter PDF are required", "error");
         return;
       }
-    }
+    } else if (activeTemplate === "custom_editor") {
+      if (!formData.companyName?.trim() || !formData.candidateName?.trim() || !formData.position?.trim() || !formData.customBody?.trim()) {
+        showToast("Company Name, Candidate Name, Position, and Custom Letter Body are required", "error");
+        return;
+      }
+      if (!logo) {
+        showToast("Company Logo is required", "error");
+        return;
+      }
+      if (!formData.signature) {
+        showToast("Signature is required", "error");
+        return;
+      }
+    } else {
+      const requiredFields = [
+        { key: "companyName", label: "Company Name" },
+        { key: "companyAddress", label: "Company Address" },
+        { key: "salutation", label: "Salutation" },
+        { key: "candidateName", label: "Candidate Name" },
+        { key: "introParagraph", label: "Intro Paragraph" },
+        { key: "date", label: "Date" },
+        { key: "position", label: "Position / Role" },
+        { key: "duration", label: "Duration" },
+        { key: "startDate", label: "Start Date" },
+        { key: "location", label: "Location" },
+        { key: "responsibilities", label: "Responsibilities" },
+        { key: "notice", label: "Notice" },
+        { key: "closingNote", label: "Closing Note" },
+        { key: "website", label: "Website" },
+      ];
 
-    if (!logo) {
-      showToast("Company Logo is required", "error");
-      return;
-    }
+      if (formData.employmentType === "Employee") {
+        requiredFields.push({ key: "salary", label: "Salary" });
+      } else {
+        requiredFields.push({ key: "endDate", label: "End Date" });
+        requiredFields.push({ key: "stipend", label: "Stipend" });
+      }
 
-    if (!formData.signature) {
-      showToast("Signature is required", "error");
-      return;
+      for (const field of requiredFields) {
+        if (!formData[field.key]?.trim()) {
+          showToast(`${field.label} is required`, "error");
+          return;
+        }
+      }
+
+      if (!logo) {
+        showToast("Company Logo is required", "error");
+        return;
+      }
+
+      if (!formData.signature) {
+        showToast("Signature is required", "error");
+        return;
+      }
     }
 
     const targetCandidateId = candidate?.id || candidate?._id || candidate?.applicationId;

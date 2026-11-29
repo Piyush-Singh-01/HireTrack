@@ -260,18 +260,33 @@ export const sendOfferLetter = async (req, res) => {
           email: templateData.contactEmail || adminEmail,
           website: templateData.website || "",
           signature: templateData.signature || null,
+          customBody: templateData.customBody || "",
+          date: templateData.date || new Date().toISOString().split("T")[0],
         };
 
         try {
-          // console.time(`Full PDF Generation - ${candidateName}`);
-          const pdfBuffer = await generateOfferLetterPdf(pdfTemplateData);
-          // console.timeEnd(`Full PDF Generation - ${candidateName}`);
-          attachments.push({
-            filename: `Offer_Letter_${candidateName.replace(/\s+/g, "_")}.pdf`,
-            content: pdfBuffer,
-            contentType: "application/pdf",
-          });
-          console.log(` PDF generated for: ${candidateName}`);
+          const safeFileName = `Offer_Letter_${candidateName.replace(/\s+/g, "_")}.pdf`;
+          if (
+            selectedTemplate === "custom_pdf" &&
+            typeof templateData.customPdf === "string" &&
+            templateData.customPdf.startsWith("data:application/pdf;base64,")
+          ) {
+            attachments.push({
+              filename: safeFileName,
+              content: templateData.customPdf.split(",")[1],
+              encoding: "base64",
+              contentType: "application/pdf",
+            });
+            console.log(` Custom PDF attached for: ${candidateName}`);
+          } else {
+            const pdfBuffer = await generateOfferLetterPdf(pdfTemplateData);
+            attachments.push({
+              filename: safeFileName,
+              content: pdfBuffer,
+              contentType: "application/pdf",
+            });
+            console.log(` PDF generated for: ${candidateName}`);
+          }
         } catch (pdfErr) {
           console.error(
             ` PDF generation failed for ${candidateName}:`,
