@@ -10,14 +10,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-/**
- * CompanyConfigSection Component
- * 
- * Section 2 of Profile Settings:
- * Allows authorized recruiters/admins to configure:
- * 1. Email Dispatch & SMTP relay (Gmail 16-digit App Password or custom SMTP)
- * 2. Cloud Media Storage (Cloudinary Cloud Name, API Key, and API Secret)
- */
+
 const CompanyConfigSection = ({
   formData,
   setFormData,

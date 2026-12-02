@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const DEFAULT_BASE_URL = "http://localhost:5000" || "https://hiretrack-v085.onrender.com";
+export const DEFAULT_BASE_URL = "https://hiretrack-v085.onrender.com" || "http://localhost:5000";
 
 export const axiosInstance = axios.create({
     baseURL: DEFAULT_BASE_URL,

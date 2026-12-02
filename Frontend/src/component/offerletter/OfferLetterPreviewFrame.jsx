@@ -1,10 +1,7 @@
 import React, { useMemo } from "react";
 import { buildOfferLetterPreviewHtml } from "../../utils/offerLetterPreview";
 
-/**
- * Renders a live, brand-neutral scaled A4 preview of any offer letter template
- * (or embedded PDF viewer when selectedTemplate === "custom_pdf").
- */
+
 const OfferLetterPreviewFrame = ({
   data = {},
   scale = 0.14,

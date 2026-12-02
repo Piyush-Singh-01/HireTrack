@@ -6,11 +6,7 @@ import PositionKPIs from "./PositionKPIs";
 import PositionFilters from "./PositionFilters";
 import PositionCard from "./PositionCard";
 
-/**
- * Position Component
- * Focused presentational component rendering the Position Overview UI:
- * header actions, KPI metrics, role/status filter toolbars, position cards, and delete modal.
- */
+
 const Position = ({
   kpiData = [],
   activeFilter = "All",

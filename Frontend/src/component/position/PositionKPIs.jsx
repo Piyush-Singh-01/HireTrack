@@ -19,10 +19,7 @@ const KPI_ACCENTS = [
   "from-rose-500 to-red-500",
 ];
 
-/**
- * PositionKPIs Component
- * Renders the responsive KPI summary cards grid for the Positions page.
- */
+
 const PositionKPIs = ({ kpiData = [] }) => {
   if (!kpiData || kpiData.length === 0) return null;
 

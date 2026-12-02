@@ -1,9 +1,6 @@
 import React from "react";
 
-/**
- * ScheduleFilterModal Component
- * Modal dialog for filtering interviews by position, status, and custom date range.
- */
+
 const ScheduleFilterModal = ({
   isOpen,
   onClose,

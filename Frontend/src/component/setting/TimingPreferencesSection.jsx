@@ -1,14 +1,5 @@
 import React from "react";
 
-/**
- * TimingPreferencesSection Component
- * 
- * Section 1 of Meeting Settings:
- * Allows recruiters to configure:
- * 1. Default interview duration (30 min, 1 hr, or custom hrs/mins)
- * 2. Max interviews per day (3, 5, 10, or custom number)
- * 3. Timing buffers before and after interviews (5 min, 10 min)
- */
 const TimingPreferencesSection = ({
   form,
   setForm,

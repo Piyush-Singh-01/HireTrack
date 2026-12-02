@@ -19,11 +19,7 @@ import img2 from "../../assets/login/img2.png";
 import waveImage1 from "../../assets/login/Wave1.png";
 import { useToast } from "../../utils/ToastContext";
 
-/**
- * Presentational Component for the Create Account / Registration screen.
- * Handles form field inputs, inline validation, captcha verification,
- * and the visual artwork panel with carousel.
- */
+
 const CreateAccount = ({
   onSubmit,
   isLoading = false,

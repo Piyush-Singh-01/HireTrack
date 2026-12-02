@@ -1,15 +1,5 @@
 import React from "react";
 
-/**
- * CalendarIntegrationSection Component
- * 
- * Section 2 of Meeting Settings:
- * Allows recruiters to configure:
- * 1. Google Calendar connection status & OAuth account
- * 2. Preferred meeting platform (Google Meet, Zoom, Teams, Other)
- * 3. Default calendar view layout (Week, Day, Month)
- * 4. Google Calendar sync trigger
- */
 const CalendarIntegrationSection = ({
   form,
   setForm,

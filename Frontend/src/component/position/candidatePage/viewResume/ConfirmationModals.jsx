@@ -3,10 +3,7 @@ import { HiOutlineCheckCircle } from "react-icons/hi";
 import Confirm from "../../../../assets/viewTask/confirmmail.png";
 import { ModalShell, IconCircle, CheckIcon, XIcon, WarningIcon } from "./shared";
 
-/**
- * ConfirmationModals
- * Shortlist and Reject confirmation modals rendered conditionally.
- */
+
 const ConfirmationModals = ({
   shortlist,
   onToggleShortlist,

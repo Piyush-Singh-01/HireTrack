@@ -5,11 +5,6 @@ import img3 from "../../assets/login/img3.png";
 import waveImage from "../../assets/login/wave.png";
 import { CheckCircle2, XCircle, Loader2, ArrowRight } from "lucide-react";
 
-/**
- * Presentational Component for Email Verification.
- * Displays verification status UI (verifying spinner, success badge, error alert)
- * along with the illustration carousel.
- */
 const EmailVerification = ({
   verificationStatus = "verifying", // "verifying" | "success" | "error"
   message = "",

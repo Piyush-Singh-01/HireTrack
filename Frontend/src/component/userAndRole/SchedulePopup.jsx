@@ -59,7 +59,7 @@ function SchedulePopup({
     return ["All Status", ...new Set(statuses)];
   }, [normalizedSchedules, selectedUserName]);
 
-  // ================= DATE HELPERS =================
+  //  DATE HELPERS 
   const parseDateString = (value) => {
     if (!value) return null;
     const parsed = new Date(value);
@@ -102,7 +102,7 @@ function SchedulePopup({
     return diff >= -15 && diff <= 15;
   };
 
-  // ================= START INTERVIEW =================
+  //  START INTERVIEW 
   const openStartConfirm = (interview) => {
     setSelectedInterview(interview);
     setShowStartConfirm(true);
@@ -126,7 +126,7 @@ function SchedulePopup({
     setShowStartConfirm(false);
   };
 
-  // ================= FILTER =================
+  //  FILTER 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -162,7 +162,7 @@ function SchedulePopup({
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 sm:p-4 backdrop-blur-sm"
       onClick={onClose}
     >
-      {/* ===== START CONFIRMATION MODAL ===== */}
+      {/*  START CONFIRMATION MODAL  */}
       {showStartConfirm && (
         <div 
           className="fixed inset-0 z-60 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
@@ -194,7 +194,7 @@ function SchedulePopup({
         </div>
       )}
 
-      {/* ===== MAIN POPUP CONTAINER ===== */}
+      {/*  MAIN POPUP CONTAINER  */}
       <div
         className="relative my-auto w-full max-w-5xl rounded-xl border border-white/70 bg-white shadow-2xl overflow-hidden font-inter"
         onClick={(e) => e.stopPropagation()}
@@ -424,7 +424,7 @@ function SchedulePopup({
         }}
       />
 
-      {/* ===== FILTER / SORT DRAWER MODAL ===== */}
+      {/*  FILTER / SORT DRAWER MODAL  */}
       {showFilterModal && (
         <div
           className="fixed inset-0 z-60 flex items-center justify-center bg-black/30 backdrop-blur-xs p-4"

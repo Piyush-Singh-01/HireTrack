@@ -10,13 +10,7 @@ import {
 } from "lucide-react";
 import feedbackImg from "../../../../assets/Feedback/feedback.png";
 
-/**
- * FeedbackDecisionPanel Component
- * Handles candidate decision options and submission:
- * Mode 1 (showFeedback === true): Candidate on-hold actions (Reject, Reschedule, Hire).
- * Mode 2 (showFeedback === false): Hiring committee decision status selection (Hire, On-Wait, Reject),
- * submission button, and cancel action.
- */
+
 const FeedbackDecisionPanel = ({
   showFeedback = false,
   profileStatus,

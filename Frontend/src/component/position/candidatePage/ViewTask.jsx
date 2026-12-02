@@ -1,11 +1,7 @@
 import React from "react";
 import { HiOutlineCheckCircle } from "react-icons/hi";
 
-/**
- * ViewTask Component
- * Focused presentational component rendering the applicant task submission details,
- * assigned and submitted dates, and shortlist / cancel buttons.
- */
+
 const ViewTask = ({
   candidateName = "--",
   taskTitle = "Aptitude Round-1",

@@ -47,7 +47,7 @@ const AdditionalInfo = ({ applicationDetails, setApplicationDetails }) => {
           }));
         }
       } catch {
-        // Ignore background sync errors
+        
       }
     };
     syncSlugLink();

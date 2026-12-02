@@ -1,9 +1,7 @@
 import React from "react";
 import { FaRegCircleCheck } from "react-icons/fa6";
 
-/**
- * Presentational Component for manual token email verification button.
- */
+
 const VerifyEmail = ({
   onVerify,
   loading = false,

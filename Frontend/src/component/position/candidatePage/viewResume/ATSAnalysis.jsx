@@ -8,9 +8,7 @@ import {
   ResumeEmptyIcon,
 } from "./shared";
 
-/* =========================================================
-   Local Sub-components
-   ========================================================= */
+
 
 const RECOMMENDATION_STYLES = {
   STRONG_MATCH: "bg-emerald-100 text-emerald-800 ring-emerald-300",
@@ -97,9 +95,7 @@ const InsightCard = ({ title, icon, tone, items, emptyText }) => {
   );
 };
 
-/* =========================================================
-   Analysis Results (when analysis data exists)
-   ========================================================= */
+/*   Analysis Results (when analysis data exists) */
 
 const AnalysisResults = ({ analysis, isAnalyzing, onAnalyzeResume }) => {
   const recommendationKey = analysis?.recommendation;
@@ -200,9 +196,7 @@ const AnalysisResults = ({ analysis, isAnalyzing, onAnalyzeResume }) => {
   );
 };
 
-/* =========================================================
-   Empty State (no analysis yet)
-   ========================================================= */
+/* Empty State (no analysis yet) */
 
 const AnalysisEmptyState = ({ isAnalyzing, analysisError, onAnalyzeResume }) => (
   <div className="flex flex-col items-center justify-center py-12 text-center">

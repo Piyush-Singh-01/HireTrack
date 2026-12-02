@@ -20,15 +20,7 @@ import { OFFER_COLORS } from '../../utils/offerLetterPreview';
 
 const colors = OFFER_COLORS;
 
-/**
- * SelectTemplate (UI Component)
- * Focused on rendering the Step 1 Template & Theme Selection layout:
- * - Color theme selector chips
- * - Template category cards (Default, Customize Layouts, Your Own Offer Letter)
- * - Dynamic brand-neutral live previews using organization branding
- * - Candidate profile summary card
- * - Full-screen live template preview modal
- */
+
 const SelectTemplate = ({
   status: propStatus,
   jobId: propJobId,

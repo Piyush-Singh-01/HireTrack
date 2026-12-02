@@ -4,10 +4,7 @@ import getDisplayName from "../../../utils/getDisplayName";
 import InputWithLabel from "./InputWithLable";
 import { useGetHiringManagers, useGetAllUsers } from "../../../hooks/useUserAndRole";
 
-/* ---------- UI-only helpers (no business logic) ---------- */
 
-// One shared look for every input / select / dropdown trigger on this page.
-// InputWithLable.jsx uses the same tokens so everything matches.
 const fieldBase =
   "w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 " +
   "placeholder:text-gray-400 shadow-sm transition-colors duration-200 hover:border-gray-400 " +

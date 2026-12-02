@@ -38,10 +38,7 @@ export const InfoRow = ({ label, children }) => (
   </div>
 );
 
-/**
- * PositionCard Component
- * Displays a single position with status, metadata, actions, and details trigger.
- */
+
 const PositionCard = ({
   job,
   canManage = true,

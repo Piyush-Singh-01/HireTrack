@@ -19,12 +19,7 @@ const pickUrlFromItem = (item) => {
   return null;
 };
 
-/**
- * Extracts the resume attachment metadata (url, publicId, fileName) from candidate answers.
- *
- * @param {object} answers - The answers object from the Application model.
- * @returns {{ url: string, publicId: string|null, fileName: string|null } | null}
- */
+
 export const extractResumeAttachment = (answers) => {
   if (!answers || typeof answers !== "object") {
     return null;
@@ -70,27 +65,12 @@ export const extractResumeAttachment = (answers) => {
   return null;
 };
 
-/**
- * Extracts the resume URL from the candidate's application answers.
- * Uses multiple lookup strategies to handle dynamic form structures.
- * 
- * @param {object} answers - The answers object from the Application model.
- * @returns {string|null} The extracted resume URL, or null if not found.
- */
+
 export const extractResumeUrl = (answers) => {
   return extractResumeAttachment(answers)?.url || null;
 };
 
-/**
- * Downloads a resume PDF from a given URL and returns it as a Buffer.
- * Supports authenticated Cloudinary fallback when public PDF delivery is restricted.
- * 
- * @param {string} url - The URL to download the file from.
- * @param {object} [options] - Optional tenant/Cloudinary metadata.
- * @param {string} [options.companyCode] - Tenant companyCode for custom Cloudinary config.
- * @param {string} [options.publicId] - Optional Cloudinary public_id.
- * @returns {Promise<Buffer>} The file content buffer.
- */
+
 export const downloadResume = async (url, options = {}) => {
   if (!url) {
     throw new Error("Cannot download resume: No URL provided.");

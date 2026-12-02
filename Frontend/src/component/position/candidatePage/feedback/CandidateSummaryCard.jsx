@@ -1,11 +1,7 @@
 import React from "react";
 import { Briefcase, Calendar, Clock } from "lucide-react";
 
-/**
- * CandidateSummaryCard Component
- * Renders the Candidate Identity Dossier card displaying initials avatar,
- * name, position, scheduled date, interview time, and assigned recruiter information.
- */
+
 const CandidateSummaryCard = ({
   candidateInfo,
   initials: propInitials,

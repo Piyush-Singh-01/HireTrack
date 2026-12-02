@@ -2,10 +2,7 @@ import React from "react";
 import { FiChevronRight } from "react-icons/fi";
 import { Card, STAT_ACCENTS } from "./DashboardCommon";
 
-/**
- * Dashboard Stat Cards Component.
- * Displays key recruitment metrics with expandable detail breakdowns.
- */
+
 const DashboardStats = ({ stats = [], expanded = {}, onToggleExpand }) => {
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 -mt-4 relative">

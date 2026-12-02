@@ -3,10 +3,7 @@ import { FiChevronDown } from "react-icons/fi";
 
 const STATUS_FILTERS = ["All", "Open", "Closed"];
 
-/**
- * PositionFilters Component
- * Toolbar providing status segment tabs (All, Open, Closed) and role dropdown filter.
- */
+
 const PositionFilters = ({
   activeFilter = "All",
   onFilterChange,

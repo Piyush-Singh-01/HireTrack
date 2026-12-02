@@ -2,10 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { CheckCircle2, ArrowRight, ShieldCheck } from "lucide-react";
 
-/**
- * Presentational Component for Password Updated confirmation.
- * Matches executive UI/UX design language of Login & Signup views.
- */
+
 const PasswordUpdated = ({ onLoginClick }) => {
   const navigate = useNavigate();
 

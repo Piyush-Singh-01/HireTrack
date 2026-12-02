@@ -13,11 +13,7 @@ import {
   getDisplayName,
 } from "./DashboardCommon";
 
-/**
- * Dashboard Schedule Component.
- * Displays today's or selected period's scheduled interviews in both
- * desktop table and mobile card list views.
- */
+
 const DashboardSchedule = ({
   interviewData = [],
   selected = "Today",

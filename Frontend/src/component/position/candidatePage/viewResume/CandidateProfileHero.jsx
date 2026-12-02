@@ -3,11 +3,7 @@ import { HiOutlineCheckCircle } from "react-icons/hi";
 import { RxCrossCircled } from "react-icons/rx";
 import { Avatar, BriefcaseIcon } from "./shared";
 
-/**
- * CandidateProfileHero
- * Displays the candidate's name, applied role, profile status badge,
- * and shortlist/reject action buttons (when in "Applied" status).
- */
+
 const CandidateProfileHero = ({
   displayName,
   appliedRole,

@@ -15,9 +15,7 @@ import Reschedule from "../../schedule/Reschedule";
 import JoiningInstructionsModal from "./JoiningInstructionsModal";
 import { getDisplayName } from "../../../utils/getDisplayName";
 
-/* =========================================================
-   Design tokens & CSS constants
-   ========================================================= */
+
 
 const CARD =
   "rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)]";
@@ -66,9 +64,7 @@ const CLOSED_SORT_KEYS = { "Applied On": "appliedOn" };
 const hours = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
 const minutes = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0"));
 
-/* =========================================================
-   Presentational Helpers & Badges
-   ========================================================= */
+/* Presentational Helpers & Badges */
 
 const Avatar = ({ name }) => {
   const label = (name || "?").trim() || "?";

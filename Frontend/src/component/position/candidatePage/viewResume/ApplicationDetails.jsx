@@ -9,11 +9,7 @@ import {
   formatDateValue,
 } from "./shared";
 
-/**
- * ApplicationDetails
- * Displays the candidate's submitted application data including personal info,
- * education, experience, skills, attachments, and screening questions.
- */
+
 const ApplicationDetails = ({
   primaryAnswers,
   customAnswers,

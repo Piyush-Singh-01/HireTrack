@@ -19,13 +19,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-/**
- * Presentational Component for Reset Password / Email Sent confirmation.
- * - Displays email sent notice if no token is present
- * - Displays new password form if token is present
- * - Displays PasswordUpdated confirmation if isPasswordUpdated is true
- * - Matches executive UI/UX design language of Login, Signup, and Forgot Password
- */
+
 const ResetEmailSent = ({
   token,
   onSubmit,

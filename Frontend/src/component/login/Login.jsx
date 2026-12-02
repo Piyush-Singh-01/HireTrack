@@ -6,11 +6,7 @@ import img3 from "../../assets/login/img3.png";
 import waveImage1 from "../../assets/login/Wave1.png";
 import { Eye, EyeOff, Mail, Lock, ShieldCheck, ArrowRight } from "lucide-react";
 
-/**
- * Presentational Component for the Login View.
- * Handles credential inputs, inline validation, password toggle,
- * remember-me persistence, and the visual illustration carousel.
- */
+
 const Login = ({
   onSubmit,
   isLoading = false,

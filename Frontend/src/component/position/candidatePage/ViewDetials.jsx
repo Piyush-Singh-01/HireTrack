@@ -6,11 +6,7 @@ import { IoArrowBack } from "react-icons/io5";
 import { FileUser } from "lucide-react";
 import JoiningInstructionsModal from "./JoiningInstructionsModal";
 
-/**
- * ViewDetials Component
- * Presentational component rendering the position details, candidate page header,
- * status banner (Open / Closed), job specifications, screening questions, and onboarding modal.
- */
+
 const ViewDetials = ({
   jobId,
   status = "Open",
@@ -58,7 +54,7 @@ const ViewDetials = ({
 
   return (
     <div className="max-w-6xl px-4 md:px-8 py-8 space-y-6">
-      {/* ================= Top Bar Header ================= */}
+      {/*  Top Bar Header  */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-100">
         <div className="flex items-center gap-3">
           <button
@@ -171,7 +167,7 @@ const ViewDetials = ({
         </div>
       </div>
 
-      {/* ================= Position Title & Status Banner ================= */}
+      {/*  Position Title & Status Banner  */}
       <div
         className={
           isClosed
@@ -224,7 +220,7 @@ const ViewDetials = ({
         )}
       </div>
 
-      {/* ================= Main Content Sections ================= */}
+      {/*  Main Content Sections  */}
       <div className="flex flex-col gap-6 max-h-[65vh] hide-scrollbar overflow-auto pr-1">
         {/* Job Description Card */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">

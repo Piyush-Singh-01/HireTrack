@@ -10,7 +10,6 @@ const BackendTest = () => {
     setLoading(true);
     setError(null);
     try {
-      // Endpoint discussed: /api/notifications/v1/get?type=all&isFavourite=true
       const response = await axiosInstance.get("/api/notifications/v1/get", {
         params: {
           type: "all",

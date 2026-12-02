@@ -1,8 +1,6 @@
 import { Bell, Clock, UserCheck, Star } from "lucide-react";
 
-/**
- * Format timestamp into human-readable relative or formatted date
- */
+
 export const formatTime = (data) => {
   const date = data ? new Date(data) : new Date();
   if (isNaN(date.getTime())) return "Just now";

@@ -16,10 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-/**
- * Presentational Component for Reset Password Form screen.
- * Matches executive UI/UX design language of Login, Signup, and Forgot Password views.
- */
+
 const ResetPasswordForm = ({
   token,
   onSubmit,

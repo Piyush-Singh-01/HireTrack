@@ -6,12 +6,7 @@ import FeedbackFormSection from "./feedback/FeedbackFormSection";
 import CandidateSummaryCard from "./feedback/CandidateSummaryCard";
 import FeedbackDecisionPanel from "./feedback/FeedbackDecisionPanel";
 
-/**
- * Feedback Component
- * Main UI composition component that coordinates the candidate evaluation interface:
- * renders page header, interviewer permission alert, two-column layout containing
- * the feedback form, candidate dossier card, and decision panel, plus toast and reschedule modal.
- */
+
 const Feedback = ({
   candidateInfo,
   // Backward compatibility fallback props

@@ -73,11 +73,7 @@ const RATING_OPTIONS = [
   },
 ];
 
-/**
- * FeedbackFormSection Component
- * Renders the Skill Competency Ratings matrix with interactive segmented pills
- * and the Comprehensive Interview Notes textarea with character count.
- */
+
 const FeedbackFormSection = ({
   ratings = {},
   updateRating,
