@@ -1,8 +1,6 @@
 import React from "react";
 
-/* =========================================================
-   Design Tokens
-   ========================================================= */
+/* Design Tokens */
 
 export const AVATAR_TONES = [
   "from-indigo-500 to-blue-400",
@@ -13,9 +11,7 @@ export const AVATAR_TONES = [
   "from-sky-500 to-cyan-400",
 ];
 
-/* =========================================================
-   Shared Presentational Primitives
-   ========================================================= */
+/*  Shared Presentational Primitives */
 
 export const Avatar = ({ name, size = "lg" }) => {
   const label = (name || "?").trim() || "?";
@@ -124,9 +120,6 @@ export const IconCircle = ({ tone = "bg-amber-500", children }) => (
   </div>
 );
 
-/* =========================================================
-   Inline SVG Icons
-   ========================================================= */
 
 export const UserIcon = () => (
   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

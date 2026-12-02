@@ -1,11 +1,7 @@
 import React from "react";
 import { SectionCard, IconCircle, FileIcon, WarningIcon } from "./shared";
 
-/**
- * ResumeViewer
- * Renders the resume PDF/image preview (via authenticated Blob URL, Cloudinary page images,
- * or direct URL), along with loading, error, and empty states.
- */
+
 const ResumeViewer = ({
   resumeUrl,
   previewUrl,

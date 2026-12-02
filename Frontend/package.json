@@ -19,7 +19,6 @@
     "@tailwindcss/vite": "^4.1.11",
     "@tanstack/react-query": "^5.83.0",
     "axios": "^1.11.0",
-    "axois": "^0.0.1-security",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.23.26",
     "i": "^0.3.7",
